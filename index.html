@@ -70,6 +70,11 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261117">
     <style>
+        /* Hero: app link next to the 2026 badge */
+        .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-bottom: var(--space-8); }
+        .hero-badges .hero-badge { margin-bottom: 0; }
+        .hero-app-link { display: inline-flex; align-items: center; gap: var(--space-2); padding: calc(var(--space-2) - 1px) var(--space-5); border: 1px solid var(--color-primary); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-primary); font-size: var(--text-sm); font-weight: 600; text-decoration: none; transition: background var(--transition-fast); }
+        .hero-app-link:hover { background: var(--color-primary-light); }
         /* App promo (Google Play) */
         .app-promo { padding-top: 0; }
         .app-card { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
@@ -108,6 +113,7 @@
                     <a href="/guider/" class="nav-link">Guider</a>
                     <a href="om-oss.html" class="nav-link">Om oss</a>
                     <a href="kontakt.html" class="nav-link">Kontakt</a>
+                    <a href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" class="nav-link" target="_blank" rel="noopener">Android-app</a>
                 </nav>
             </div>
         </div>
@@ -116,7 +122,13 @@
     <!-- HERO -->
     <section class="hero">
         <div class="container">
-            <span class="hero-badge">✨ Oppdatert for 2026</span>
+            <div class="hero-badges">
+                <span class="hero-badge">✨ Oppdatert for 2026</span>
+                <a class="hero-app-link" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" target="_blank" rel="noopener">
+                    <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 0.6C1.2 0.5 1.5 0.5 1.8 0.7L13.1 7.1C13.7 7.5 13.7 8.5 13.1 8.9L1.8 15.3C1.5 15.5 1.2 15.5 1 15.4C0.7 15.2 0.5 14.9 0.5 14.5V1.5C0.5 1.1 0.7 0.8 1 0.6Z"/></svg>
+                    Ny Android-app – last ned
+                </a>
+            </div>
             <h1>Norske Kalkulatorer 2026</h1>
             <p class="hero-subtitle">Gratis og enkle beregningsverktøy for skatt, lønn, feriepenger og mer</p>
             
@@ -293,7 +305,7 @@
             <div class="category-section">
                 <div class="category-header">
                     <svg class="category-icon" width="24" height="24" viewBox="0 0 16 16" fill="none">
-                        <path d="M12.6 0.6L15.4 3.4L3.4 15.4L0.6 12.6L12.6 0.6ZM4 0.5C5.93 0.5 7.5 2.07 7.5 4C7.5 5.93 5.93 7.5 4 7.5C2.07 7.5 0.5 5.93 0.5 4C0.5 2.07 2.07 0.5 4 0.5ZM12 8.5C13.93 8.5 15.5 10.07 15.5 12C15.5 13.93 13.93 15.5 12 15.5C10.07 15.5 8.5 13.93 8.5 12C8.5 10.07 10.07 8.5 12 8.5Z" fill="#C4533A"/>
+                        <path d="M13.3 1.4L14.6 2.7L2.7 14.6L1.4 13.3Z M4 1.4A2.6 2.6 0 1 1 4 6.6A2.6 2.6 0 1 1 4 1.4Z M12 9.4A2.6 2.6 0 1 1 12 14.6A2.6 2.6 0 1 1 12 9.4Z" fill="#C4533A"/>
                     </svg>
                     <h2 class="category-title">Handel & Hverdag</h2>
                 </div>
@@ -312,7 +324,7 @@
                     <!-- Prosent -->
                     <a href="prosent.html" class="calculator-card">
                         <div class="card-icon">
-                            <svg width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M12.6 0.6L15.4 3.4L3.4 15.4L0.6 12.6L12.6 0.6ZM4 0.5C5.93 0.5 7.5 2.07 7.5 4C7.5 5.93 5.93 7.5 4 7.5C2.07 7.5 0.5 5.93 0.5 4C0.5 2.07 2.07 0.5 4 0.5ZM12 8.5C13.93 8.5 15.5 10.07 15.5 12C15.5 13.93 13.93 15.5 12 15.5C10.07 15.5 8.5 13.93 8.5 12C8.5 10.07 10.07 8.5 12 8.5Z" fill="#C4533A"/></svg>
+                            <svg width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M13.3 1.4L14.6 2.7L2.7 14.6L1.4 13.3Z M4 1.4A2.6 2.6 0 1 1 4 6.6A2.6 2.6 0 1 1 4 1.4Z M12 9.4A2.6 2.6 0 1 1 12 14.6A2.6 2.6 0 1 1 12 9.4Z" fill="#C4533A"/></svg>
                         </div>
                         <h3 class="card-title">Prosentkalkulator</h3>
                         <p class="card-description">Regn ut prosent, rabatt, økning og endring</p>
