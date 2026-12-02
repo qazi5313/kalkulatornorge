@@ -69,6 +69,21 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261117">
+    <style>
+        /* App promo (Google Play) */
+        .app-promo { padding-top: 0; }
+        .app-card { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+        .app-card__icon { width: 72px; height: 72px; flex-shrink: 0; border-radius: 18px; box-shadow: var(--shadow-md); }
+        .app-card__text { flex: 1; min-width: 0; }
+        .app-card__eyebrow { display: inline-block; margin-bottom: var(--space-1); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary); }
+        .app-card__title { margin: 0 0 var(--space-1); font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text); }
+        .app-card__desc { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+        .app-card__badge { flex-shrink: 0; display: block; line-height: 0; }
+        .app-card__badge img { height: 64px; width: auto; }
+        @media (max-width: 640px) {
+            .app-card { flex-direction: column; text-align: center; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+        }
+    </style>
     <script src="js/theme.js?v=20261112"></script>
     
     <!-- Cookie Consent -->
@@ -417,6 +432,23 @@
         </div>
     </section>
     
+    <!-- APP PROMO -->
+    <section class="section app-promo" id="app">
+        <div class="container">
+            <div class="app-card">
+                <img class="app-card__icon" src="icon-192.png" width="72" height="72" alt="" loading="lazy">
+                <div class="app-card__text">
+                    <span class="app-card__eyebrow">Ny app for Android</span>
+                    <h2 class="app-card__title">Kalkulator Norge – nå i lomma</h2>
+                    <p class="app-card__desc">12 kalkulatorer for 2026, blant annet lønn etter skatt, feriepenger og sykepenger. Virker uten nett. Gratis, uten reklame og uten innlogging.</p>
+                </div>
+                <a class="app-card__badge" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" target="_blank" rel="noopener">
+                    <img src="icons/google-play-badge-no.svg" alt="Tilgjengelig på Google Play" width="155" height="60" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </section>
+    
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
@@ -426,6 +458,7 @@
                 <a href="om-oss.html" class="footer-link">Om oss</a>
                 <a href="kontakt.html" class="footer-link">Kontakt</a>
                 <a href="personvern.html" class="footer-link">Personvern</a>
+                <a href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" class="footer-link" target="_blank" rel="noopener">Android-app</a>
                 <a href="https://github.com/qazi5313/kalkulatornorge" class="footer-link">GitHub</a>
             </div>
             <p class="footer-copyright">© 2026 Kalkulatornorge.no - Laget med <span class="heart">❤️</span> for norske brukere</p>
