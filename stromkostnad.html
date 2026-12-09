@@ -31,7 +31,7 @@
       "mainEntity": [
         {"@type": "Question", "name": "Hva er Norgespris på strøm?", "acceptedAnswer": {"@type": "Answer", "text": "Norgespris er en valgfri ordning fra oktober 2025 hvor du betaler fast 50 øre/kWh (inkl. mva) uansett spotpris. Bindingstiden er ut 2026. Ordningen passer best for husholdninger i Sør-Norge hvor spotprisen ofte er høyere."}},
         {"@type": "Question", "name": "Hvor mye strøm bruker en gjennomsnittlig norsk husholdning?", "acceptedAnswer": {"@type": "Answer", "text": "En gjennomsnittlig norsk husholdning bruker ca. 16 000 kWh per år. Forbruket varierer med boligtype: leiligheter bruker 8 000-12 000 kWh, mens eneboliger bruker 18 000-25 000 kWh årlig."}},
-        {"@type": "Question", "name": "Hvordan fungerer strømstøtten i 2025?", "acceptedAnswer": {"@type": "Answer", "text": "Strømstøtten dekker 90% av spotprisen som overstiger 75 øre/kWh (eks. mva). Støtten beregnes time for time og trekkes automatisk fra på nettleiefakturaen. Maks støttet forbruk er 5 000 kWh per måned."}}
+        {"@type": "Question", "name": "Hvordan fungerer strømstøtten i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Strømstøtten dekker 90% av spotprisen som overstiger 77 øre/kWh (eks. mva). Støtten beregnes time for time og trekkes automatisk fra på nettleiefakturaen. Maks støttet forbruk er 5 000 kWh per måned."}}
       ]
     }
     </script>
@@ -209,7 +209,7 @@
                         <tr><td>Kraftpris (<span id="priceTypeLabel">spotpris</span>)</td><td id="resultPower">0 kr</td></tr>
                         <tr><td>Nettleie (variabel)</td><td id="resultGridVar">0 kr</td></tr>
                         <tr><td>Nettleie (fast)</td><td id="resultGridFixed">0 kr</td></tr>
-                        <tr><td>Forbruksavgift (4,18 øre/kWh)</td><td id="resultTax">0 kr</td></tr>
+                        <tr><td>Forbruksavgift (7,13 øre/kWh)</td><td id="resultTax">0 kr</td></tr>
                         <tr><td>Enova-avgift (1 øre/kWh)</td><td id="resultEnova">0 kr</td></tr>
                         <tr class="highlight"><td>Sum før mva</td><td id="resultSubtotal">0 kr</td></tr>
                         <tr><td>MVA (<span id="mvaLabel">25%</span>)</td><td id="resultMva">0 kr</td></tr>
@@ -261,7 +261,7 @@
         
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
-            <p>Strømregningen består av <strong>kraftpris</strong>, <strong>nettleie</strong> og <strong>avgifter</strong>. Strømstøtte gis automatisk når spotprisen overstiger 75 øre/kWh (eks. mva).</p>
+            <p>Strømregningen består av <strong>kraftpris</strong>, <strong>nettleie</strong> og <strong>avgifter</strong>. Strømstøtte gis automatisk når spotprisen overstiger 77 øre/kWh (eks. mva).</p>
             <p><strong>Kilde:</strong> <a href="https://www.nve.no/reguleringsmyndigheten/stromkunde/strom-og-nettleiepriser/" target="_blank" rel="noopener">NVE – Strøm og nettleiepriser</a></p>
         </div>
         
@@ -284,7 +284,7 @@
                     <tr><td><strong>Kraftpris (spotpris)</strong></td><td>50-80 øre/kWh</td><td><span class="rate-badge">40-45%</span></td></tr>
                     <tr><td><strong>Nettleie (variabel)</strong></td><td>33-40 øre/kWh</td><td>25-30%</td></tr>
                     <tr><td><strong>Nettleie (fast)</strong></td><td>300-400 kr/mnd</td><td>—</td></tr>
-                    <tr><td><strong>Forbruksavgift</strong></td><td>4,18 øre/kWh</td><td>3-5%</td></tr>
+                    <tr><td><strong>Forbruksavgift</strong></td><td>7,13 øre/kWh</td><td>3-5%</td></tr>
                     <tr><td><strong>Enova-avgift</strong></td><td>1,00 øre/kWh</td><td>1%</td></tr>
                     <tr><td><strong>MVA (25%)</strong></td><td>På alt</td><td>20%</td></tr>
                 </tbody>
@@ -317,7 +317,7 @@
                         <li><strong>Time-for-time:</strong> Støtten beregnes for hver time hvor spotprisen overstiger terskelen</li>
                         <li><strong>Automatisk:</strong> Du trenger ikke søke — støtten trekkes fra på nettleiefakturaen</li>
                         <li><strong>Maks forbruk:</strong> 5 000 kWh/mnd for bolig, 1 000 kWh/mnd for fritidsbolig</li>
-                        <li><strong>Terskel:</strong> 75 øre/kWh (eks. mva) = 93,75 øre/kWh (inkl. mva)</li>
+                        <li><strong>Terskel:</strong> 77 øre/kWh (eks. mva) = 96,25 øre/kWh (inkl. mva)</li>
                         <li><strong>Støttesats:</strong> 90% av prisen over terskelen</li>
                     </ul>
                 </div>
@@ -341,7 +341,7 @@
             <h2>❓ Ofte stilte spørsmål</h2>
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Hva er forskjellen på Norgespris og vanlig strømstøtte?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-                <div class="collapsible-content"><p>Med Norgespris betaler du fast 50 øre/kWh uansett spotpris, med bindingstid ut 2026. Vanlig strømstøtte gir deg 90% dekket av det som overstiger 75 øre/kWh, men du betaler spotpris resten.</p></div>
+                <div class="collapsible-content"><p>Med Norgespris betaler du fast 50 øre/kWh uansett spotpris, med bindingstid ut 2026. Vanlig strømstøtte gir deg 90% dekket av det som overstiger 77 øre/kWh, men du betaler spotpris resten.</p></div>
             </div>
             
             <div class="collapsible" onclick="toggleCollapsible(this)">
@@ -416,9 +416,9 @@
     
     <script>
         // Constants
-        const CONSUMPTION_TAX = 0.0418; // 4.18 øre/kWh
+        const CONSUMPTION_TAX = 0.0713; // 7,13 øre/kWh (Skatteetaten, alminnelig sats 2026)
         const ENOVA_TAX = 0.01; // 1 øre/kWh
-        const SUPPORT_THRESHOLD = 75; // øre/kWh eks. mva
+        const SUPPORT_THRESHOLD = 77; // øre/kWh eks. mva (Regjeringen, fra 1. januar 2026)
         const SUPPORT_RATE = 0.90; // 90% over terskel
         const NORGESPRIS = 50; // øre/kWh inkl. mva (= 40 øre eks. mva)
 

@@ -46,7 +46,7 @@
           "name": "Hvor mye får jeg utbetalt av 500 000 kr i årslønn?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Med en bruttolønn på 500 000 kr i 2026, vil du få utbetalt omtrent 378 000 kr netto per år, eller ca. 31 500 kr per måned. Dette tilsvarer en gjennomsnittlig skatteprosent på ca. 24%."
+            "text": "Med en bruttolønn på 500 000 kr i 2026 får du utbetalt omtrent 389 400 kr netto per år, eller ca. 32 450 kr per måned. Dette tilsvarer en gjennomsnittlig skatteprosent på ca. 22 %."
           }
         },
         {
@@ -283,7 +283,7 @@
                 </svg>
             </div>
             <h1>Brutto/Netto Lønnskalkulator 2026</h1>
-            <p>Se hva du faktisk får utbetalt etter skatt og avgifter</p>
+            <p>Se hva du faktisk får utbetalt etter skatt og avgifter · Oppdatert <time datetime="2026-12-09">9. desember 2026</time></p>
         </div>
         
         <!-- Calculator Box -->
@@ -409,7 +409,7 @@
                 </svg>
                 <h3>Om beregningen</h3>
             </div>
-            <p>Kalkulatoren bruker 2026-satser og inkluderer minstefradrag (46%, maks 95 700 kr) og personfradrag (73 100 kr). Andre fradrag som pensjon, fagforening og BSU er ikke inkludert.</p>
+            <p>Kalkulatoren bruker 2026-satser og inkluderer minstefradrag (46%, maks 95 700 kr) og personfradrag (114 540 kr). Andre fradrag som pensjon, fagforening og BSU er ikke inkludert.</p>
             <p><strong>Kilder:</strong></p>
             <ul>
                 <li><a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noopener">Skatteetaten - Satser</a></li>
@@ -434,7 +434,7 @@
                 </div>
                 <div class="comparison-card netto">
                     <h3>📉 Nettolønn</h3>
-                    <div class="amount">~412 000 kr</div>
+                    <div class="amount">~422 600 kr</div>
                     <p>Det du faktisk får <strong>utbetalt</strong> etter skatt og avgifter.</p>
                 </div>
             </div>
@@ -447,7 +447,7 @@
                 </svg>
                 <div class="callout-content">
                     <div class="callout-title">Hvorfor er forskjellen så stor?</div>
-                    <p class="callout-text">Mellom brutto og netto trekkes det skatt på alminnelig inntekt (22%), trygdeavgift (7,6%) og trinnskatt (1,7-17,8%). Totalt kan skatten utgjøre 25-45% av lønnen din.</p>
+                    <p class="callout-text">Mellom brutto og netto trekkes det skatt på alminnelig inntekt (22%), trygdeavgift (7,6%) og trinnskatt (1,7-17,8%). For de fleste utgjør skatten totalt ca. 15–35 % av lønnen.</p>
                 </div>
             </div>
             
@@ -521,7 +521,7 @@
                     <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>Personfradraget er et bunnfradrag som trekkes fra alminnelig inntekt før skatten beregnes. I 2026 er personfradraget <strong>73 100 kr</strong>.</p>
+                    <p>Personfradraget er et bunnfradrag som trekkes fra alminnelig inntekt før skatten beregnes. I 2026 er personfradraget <strong>114 540 kr</strong>.</p>
                     <p>Dette betyr at du betaler 22% skatt kun på inntekt over dette beløpet (etter minstefradrag).</p>
                 </div>
             </div>
@@ -580,7 +580,7 @@
                     <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>Med en bruttolønn på 500 000 kr i 2026, vil du få utbetalt omtrent <strong>378 000 kr netto per år</strong>, eller ca. <strong>31 500 kr per måned</strong>. Dette tilsvarer en gjennomsnittlig skatteprosent på ca. 24%.</p>
+                    <p>Med en bruttolønn på 500 000 kr i 2026 får du utbetalt omtrent <strong>389 400 kr netto per år</strong>, eller ca. <strong>32 450 kr per måned</strong>. Dette tilsvarer en gjennomsnittlig skatteprosent på ca. 22 %.</p>
                 </div>
             </div>
             
@@ -618,7 +618,7 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Satser for 2026 · sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Satser for 2026 · sist kontrollert <time datetime="2026-12-09">9. desember 2026</time></span>
                 </div>
                 <ul>
                 <li><a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noopener">Skatteetaten: Satser</a> – trinnskatt, trygdeavgift og fradrag</li>
@@ -719,8 +719,16 @@
             skattAlminneligInntekt: 0.22,
             minstefradragRate: 0.46,
             minstefradragMax: 95700,
-            personfradrag: 73100
+            personfradrag: 114540,
+            trygdeavgiftNedreGrense: 99650,
+            trygdeavgiftOpptrapping: 0.25
         };
+
+        // Trygdeavgift: ingen avgift under nedre grense, og maks 25 % av inntekten over grensen
+        function calculateTrygdeavgift(income) {
+            if (income <= TAX_RATES.trygdeavgiftNedreGrense) return 0;
+            return Math.min(income * TAX_RATES.trygdeavgift, (income - TAX_RATES.trygdeavgiftNedreGrense) * TAX_RATES.trygdeavgiftOpptrapping);
+        }
 
         let calculationMode = 'bruttoToNetto';
 
@@ -772,7 +780,7 @@
             const taxableAlminnelig = Math.max(0, alminneligInntekt - TAX_RATES.personfradrag);
             const skattAlminnelig = taxableAlminnelig * TAX_RATES.skattAlminneligInntekt;
             const trinnskatt = calculateTrinnskatt(brutto);
-            const trygdeavgift = brutto * TAX_RATES.trygdeavgift;
+            const trygdeavgift = calculateTrygdeavgift(brutto);
             const totalSkatt = skattAlminnelig + trinnskatt + trygdeavgift;
             
             return {
@@ -1103,6 +1111,8 @@
   "name": "Brutto Netto Kalkulator 2026",
   "description": "Beregn netto lønn fra brutto eller brutto fra netto. Se hvor mye du får utbetalt etter skatt og trekk.",
   "url": "https://kalkulatornorge.no/brutto-netto.html",
+  "datePublished": "2025-10-11",
+  "dateModified": "2026-12-09",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "nb-NO",

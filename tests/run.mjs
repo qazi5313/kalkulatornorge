@@ -1,0 +1,87 @@
+// Kalkulatortest: åpner hver kalkulator i en ekte nettleser, fyller inn tall,
+// trykker på beregn-knappen og sammenligner resultatet med fasiten i cases.json.
+// Kjør: npm test   (første gang: npm install && npx playwright install chromium)
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const TOLERANCE = 1; // kr, for avrunding
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
+
+const server = createServer(async (req, res) => {
+  try {
+    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    const file = normalize(join(ROOT, path));
+    if (!file.startsWith(ROOT)) throw new Error('outside root');
+    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
+    res.end(await readFile(file));
+  } catch {
+    res.writeHead(404); res.end();
+  }
+});
+await new Promise((r) => server.listen(0, r));
+const base = `http://localhost:${server.address().port}/`;
+
+// "144 183 kr" -> 144183, "−2 012 kr" -> -2012, "10,2 %" -> 10.2
+function parseNumber(text) {
+  const t = text.replace(/[−–]/g, '-').replace(/[\s  ]/g, '');
+  const m = t.match(/-?\d+(?:[.,]\d+)?/);
+  return m ? Number(m[0].replace(',', '.')) : NaN;
+}
+
+const { cases } = JSON.parse(await readFile(join(ROOT, 'tests', 'cases.json'), 'utf8'));
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+let failed = 0;
+
+for (const c of cases) {
+  const page = await browser.newPage();
+  page.on('dialog', (d) => d.dismiss());
+  // Annonser og analyse er ikke nødvendig for testen
+  await page.route('**/*', (route) => {
+    const u = route.request().url();
+    return /googlesyndication|googletagmanager|google-analytics|doubleclick/.test(u) ? route.abort() : route.continue();
+  });
+  const problems = [];
+  try {
+    await page.goto(base + c.page, { waitUntil: 'domcontentloaded' });
+    for (const [id, value] of Object.entries(c.set)) {
+      const el = page.locator('#' + id);
+      const tag = await el.evaluate((n) => n.tagName + ':' + (n.type || ''));
+      if (tag.startsWith('SELECT')) await el.selectOption(String(value));
+      else if (tag.endsWith(':checkbox')) await el.setChecked(Boolean(value));
+      else await el.fill(String(value));
+    }
+    await page.locator('button.calc-btn').first().click();
+    await page.waitForTimeout(150);
+    for (const [id, want] of Object.entries(c.expect)) {
+      const text = (await page.locator('#' + id).textContent()) ?? '';
+      if (typeof want === 'object' && want.contains) {
+        if (!text.includes(want.contains)) problems.push(`${id}: viste "${text.trim()}", ventet tekst med "${want.contains}"`);
+      } else {
+        const got = parseNumber(text);
+        if (!(Math.abs(got - want) <= TOLERANCE)) problems.push(`${id}: viste ${text.trim() || '(tomt)'}, fasit ${want}`);
+      }
+    }
+  } catch (e) {
+    problems.push('Feil under testen: ' + e.message.split('\n')[0]);
+  }
+  await page.close();
+  if (problems.length) {
+    failed++;
+    console.log(`✗ ${c.page} – ${c.name}\n    ${problems.join('\n    ')}\n    Kilde: ${c.kilde}`);
+  } else {
+    console.log(`✓ ${c.page} – ${c.name}`);
+  }
+}
+
+await browser.close();
+server.close();
+console.log(`\n${cases.length - failed} av ${cases.length} tester OK`);
+if (failed) {
+  console.log('IKKE PUBLISER: minst én kalkulator viser feil tall.');
+  process.exit(1);
+}

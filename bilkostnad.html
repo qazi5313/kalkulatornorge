@@ -376,7 +376,7 @@
                     <ul style="margin: 8px 0; padding-left: 20px; line-height: 1.7;">
                         <li><strong>Elbil moms:</strong> Senket fra 500k til 300k - populære familiebiler blir 50 000+ kr dyrere</li>
                         <li><strong>Bensin/diesel:</strong> 20-30k prisøkning pga nye vektavgiftsregler (260 kr/kg over 1200 kg)</li>
-                        <li><strong>Trafikkforsikringsavgift:</strong> Elbil 3 270 kr, fossilbil 2 329 kr</li>
+                        <li><strong>Trafikkforsikringsavgift:</strong> Elbil 3 343 kr, fossilbil 2 380 kr (fra 1. mars 2026)</li>
                     </ul>
                     <small style="color: var(--color-text-secondary); display: block; margin-top: 8px;">
                         Kilde: <a href="https://ofv.no/aktuelt/2025/ofvs-avgiftskalkulator-for-2026" target="_blank" style="color: var(--color-warning-text);">OFV Avgiftskalkulator 2026</a>
@@ -599,7 +599,7 @@
                     </tr>
                     <tr>
                         <td><strong>Trafikkforsikringsavgift</strong></td>
-                        <td>2 329 kr*</td>
+                        <td>2 380 kr*</td>
                         <td>2%</td>
                     </tr>
                     <tr>
@@ -614,7 +614,7 @@
                     </tr>
                 </tbody>
             </table>
-            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">*Elbil: 3 270 kr i trafikkforsikringsavgift</p>
+            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">*Elbil: 3 343 kr i trafikkforsikringsavgift</p>
             
             <div class="collapsible open" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="true">
@@ -630,7 +630,7 @@
                     
                     <p><strong>Forsikring:</strong> Varierer med bilens verdi, førerens alder/erfaring og bonus. Ansvarsforsikring er lovpålagt. Kaskoforsikring dekker skade på egen bil og koster typisk 8 000-15 000 kr årlig.</p>
                     
-                    <p><strong>Trafikkforsikringsavgift:</strong> Erstattet årsavgiften i 2018. Betales sammen med bilforsikringen. 2 329 kr for personbil, 3 270 kr for elbil (2026).</p>
+                    <p><strong>Trafikkforsikringsavgift:</strong> Erstattet årsavgiften i 2018. Betales sammen med bilforsikringen. 2 380 kr for bensin- og dieselbil med partikkelfilter, 3 343 kr for elbil (fra 1. mars 2026).</p>
                     
                     <p><strong>Service og vedlikehold:</strong> Elbiler har lavere servicekostnader (ca. 4 000 kr/år) sammenlignet med fossil (6 000-8 000 kr/år) fordi de har færre bevegelige deler og ikke trenger oljeskift.</p>
                 </div>
@@ -685,8 +685,8 @@
                             </tr>
                             <tr>
                                 <td><strong>Avgifter (2026)</strong></td>
-                                <td>3 270 kr + moms over 300k</td>
-                                <td>2 329 kr + vektavgift</td>
+                                <td>3 343 kr + moms over 300k</td>
+                                <td>2 380 kr + vektavgift</td>
                             </tr>
                         </tbody>
                     </table>
@@ -858,8 +858,9 @@
         };
         
         const TAX_2026 = {
-            elbil: { trafficFee: 3270, momsThreshold: 300000 },
-            fossil: { trafficFee: 2329 }
+            // Trafikkforsikringsavgift fra 1. mars 2026 (9,16 / 6,52 kr per døgn)
+            elbil: { trafficFee: 3343, momsThreshold: 300000 },
+            fossil: { trafficFee: 2380 }
         };
         
         const CHARGING = { home: 2.0, public: 6.0, consumption: 0.2 };

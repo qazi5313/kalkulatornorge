@@ -31,7 +31,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "Får jeg reisefradrag selv om jeg sykler til jobb?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, reisefradraget gis uavhengig av transportmiddel. Du får fradrag basert på avstanden mellom hjem og jobb, uansett om du sykler, går, kjører bil eller tar kollektivt."}},
-        {"@type": "Question", "name": "Hvor mye kan jeg få i reisefradrag i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "I 2026 er satsen 1,90 kr per km med et bunnfradrag på 12 000 kr. Maksimalt fradrag er 120 000 kr. En person som bor 35 km fra jobb og jobber 230 dager kan få ca. 18 590 kr i fradrag."}},
+        {"@type": "Question", "name": "Hvor mye kan jeg få i reisefradrag i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "I 2026 er satsen 1,90 kr per km med et bunnfradrag på 12 000 kr. Øvre grense er 120 000 kr før bunnfradraget trekkes fra, så maksimalt fradrag er 108 000 kr. En person som bor 35 km fra jobb og jobber 230 dager kan få ca. 18 590 kr i fradrag."}},
         {"@type": "Question", "name": "Får begge ektefeller fradrag hvis de kjører sammen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, hvis to personer kjører sammen til jobb, får begge fullt reisefradrag. Dette gjelder også for ektefeller og samboere."}}
       ]
     }
@@ -342,7 +342,7 @@
         
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
-            <p>Pendlerfradrag (reisefradrag) beregnes med <strong>1,90 kr per kilometer</strong> for 2026. Bunnfradraget er <strong>12 000 kr</strong>, og maksimalt fradrag er <strong>120 000 kr</strong>.</p>
+            <p>Pendlerfradrag (reisefradrag) beregnes med <strong>1,90 kr per kilometer</strong> for 2026. Bunnfradraget er <strong>12 000 kr</strong>. Øvre grense er <strong>120 000 kr</strong> før bunnfradraget trekkes fra, så du kan maksimalt få <strong>108 000 kr</strong> i fradrag.</p>
             <p><strong>Kilde:</strong> <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/arbeid-trygd-og-pensjon/reise/reise-mellom-hjem-og-arbeid/" target="_blank" rel="noopener">Skatteetaten – Reisefradrag</a></p>
         </div>
         
@@ -364,7 +364,7 @@
                 <tbody>
                     <tr><td><strong>Kilometersats</strong></td><td>1,83 kr</td><td><span class="rate-badge">1,90 kr</span></td><td class="change-positive">+0,07 kr</td></tr>
                     <tr><td><strong>Bunnfradrag</strong></td><td>15 250 kr</td><td><span class="rate-badge">12 000 kr</span></td><td class="change-negative">−3 250 kr</td></tr>
-                    <tr><td><strong>Maksimalt fradrag</strong></td><td>100 880 kr</td><td><span class="rate-badge">120 000 kr</span></td><td class="change-positive">+19 120 kr</td></tr>
+                    <tr><td><strong>Øvre grense (før bunnfradrag)</strong></td><td>100 880 kr</td><td><span class="rate-badge">120 000 kr</span></td><td class="change-positive">+19 120 kr</td></tr>
                     <tr><td><strong>Minsteavstand</strong></td><td>2,5 km</td><td>2,5 km</td><td>Uendret</td></tr>
                     <tr><td><strong>Standard arbeidsdager</strong></td><td>230</td><td>230</td><td>Uendret</td></tr>
                 </tbody>
@@ -524,8 +524,8 @@
             const totalCost = travelCost + extraCosts;
             
             // Deduction with threshold and max
-            let deduction = Math.max(0, totalCost - THRESHOLD);
-            deduction = Math.min(deduction, MAX_DEDUCTION);
+            // Øvre grense (120 000 kr) gjelder før bunnfradraget trekkes fra (Skatteetaten 2026)
+            const deduction = Math.max(0, Math.min(totalCost, MAX_DEDUCTION) - THRESHOLD);
             
             // Tax savings
             const taxSavings = deduction * TAX_RATE;

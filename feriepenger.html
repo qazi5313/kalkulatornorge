@@ -378,7 +378,7 @@
             
             <div class="checkbox-group">
                 <input type="checkbox" id="over60">
-                <label for="over60">Jeg er over 60 år (+2,3% ekstra feriepenger)</label>
+                <label for="over60">Jeg er over 60 år (+2,3% ekstra feriepenger av lønn opp til 6G)</label>
             </div>
             
             <button class="calc-btn" onclick="calculate()">
@@ -672,7 +672,7 @@
                         <td><strong>Over 60 år</strong></td>
                         <td><span class="rate-badge">+2,3%</span></td>
                         <td>+6 virkedager</td>
-                        <td>Arbeidstakere over 60</td>
+                        <td>Arbeidstakere over 60 (av lønn opp til 6G = 819 294 kr)</td>
                     </tr>
                 </tbody>
             </table>
@@ -963,9 +963,10 @@
             let totalRate = rate;
             
             // Add 60+ bonus if applicable
+            // Tillegget for 60+ beregnes bare av feriepengegrunnlag opp til 6G (G = 136 549 kr fra 1. mai 2026)
             if (over60) {
-                bonusPay = salary * 0.023;
-                totalRate += 0.023;
+                bonusPay = Math.min(salary, 819294) * 0.023;
+                totalRate = (basePay + bonusPay) / salary;
             }
             
             const totalPay = basePay + bonusPay;

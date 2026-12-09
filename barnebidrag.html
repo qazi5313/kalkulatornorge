@@ -30,7 +30,7 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Hvor mye er vanlig barnebidrag i Norge?", "acceptedAnswer": {"@type": "Answer", "text": "Barnebidrag varierer mye basert på inntekt, barnets alder og samværsordning. Typisk ligger det mellom 2 000 og 6 000 kr per måned per barn. NAV bruker underholdskostnader fra ca. 6 500 kr (0-5 år) til 11 500 kr (15-18 år) per måned som utgangspunkt."}},
+        {"@type": "Question", "name": "Hvor mye er vanlig barnebidrag i Norge?", "acceptedAnswer": {"@type": "Answer", "text": "Barnebidrag varierer mye basert på inntekt, barnets alder og samværsordning. Fra 1. juli 2026 er underholdskostnaden etter fradrag for barnetrygd 7 669 kr (0-5 år) til 11 563 kr (15 år og eldre) per måned. Den fordeles mellom foreldrene etter inntekt, og samværsfradrag trekkes fra."}},
         {"@type": "Question", "name": "Til hvilken alder betales barnebidrag?", "acceptedAnswer": {"@type": "Answer", "text": "Barnebidrag betales normalt til barnet fyller 18 år. Hvis barnet går på videregående skole, kan bidraget forlenges til fullført utdanning, vanligvis til 19-20 år."}},
         {"@type": "Question", "name": "Er barnebidrag skattefritt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, barnebidrag er skattefritt for mottakeren og ikke fradragsberettiget for den som betaler. Dette gjelder uansett om bidraget er privat avtalt eller fastsatt av NAV."}}
       ]
@@ -214,7 +214,7 @@
                     <thead><tr><th>Beregning</th><th>Beløp</th></tr></thead>
                     <tbody>
                         <tr><td>Underholdskostnad (<span id="ageLabel">6-10 år</span>)</td><td id="resultCost">0 kr/mnd</td></tr>
-                        <tr class="deduction"><td>− Ordinær barnetrygd</td><td id="resultBarnetrygd">−1 766 kr</td></tr>
+                        <tr class="deduction"><td>− Ordinær barnetrygd</td><td id="resultBarnetrygd">−2 012 kr</td></tr>
                         <tr><td>= Netto underholdskostnad</td><td id="resultNetCost">0 kr/mnd</td></tr>
                         <tr><td>Bidragspliktiges andel (<span id="shareLabel">60%</span>)</td><td id="resultShare">0 kr</td></tr>
                         <tr class="deduction"><td>− Samværsfradrag (<span id="custodyLabel">klasse 2</span>)</td><td id="resultCustody">0 kr</td></tr>
@@ -356,9 +356,10 @@
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
             <p>1. NAV fastsetter <strong>underholdskostnaden</strong> basert på barnets alder</p>
-            <p>2. Ordinær <strong>barnetrygd</strong> (1 766 kr/mnd) trekkes fra</p>
+            <p>2. Ordinær <strong>barnetrygd</strong> (2 012 kr/mnd fra 1. februar 2026) trekkes fra</p>
             <p>3. Kostnaden <strong>fordeles mellom foreldrene</strong> etter inntekt</p>
-            <p>4. <strong>Samværsfradrag</strong> gis til den som betaler</p>
+            <p>4. Bidraget begrenses til <strong>5/6 av underholdskostnaden</strong> og <strong>25 % av bruttoinntekten</strong>, og deretter trekkes <strong>samværsfradraget</strong> fra</p>
+                <p>Kalkulatoren tar ikke med tilsynsutgifter (barnehage/SFO) eller NAVs kontroll av bidragsevne.</p>
         </div>
         
         <div class="seo-content">
@@ -369,22 +370,22 @@
             <table class="info-table">
                 <thead><tr><th>Barnets alder</th><th>Månedlig kostnad</th><th>Årlig kostnad</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>0-5 år</strong></td><td><span class="rate-badge">ca. 7 000 kr</span></td><td>84 000 kr</td></tr>
-                    <tr><td><strong>6-10 år</strong></td><td><span class="rate-badge">ca. 8 500 kr</span></td><td>102 000 kr</td></tr>
-                    <tr><td><strong>11-14 år</strong></td><td><span class="rate-badge">ca. 10 000 kr</span></td><td>120 000 kr</td></tr>
-                    <tr><td><strong>15-18 år</strong></td><td><span class="rate-badge">ca. 11 000 kr</span></td><td>132 000 kr</td></tr>
+                    <tr><td><strong>0-5 år</strong></td><td><span class="rate-badge">9 681 kr</span></td><td>116 172 kr</td></tr>
+                    <tr><td><strong>6-10 år</strong></td><td><span class="rate-badge">11 334 kr</span></td><td>136 008 kr</td></tr>
+                    <tr><td><strong>11-14 år</strong></td><td><span class="rate-badge">12 600 kr</span></td><td>151 200 kr</td></tr>
+                    <tr><td><strong>15-18 år</strong></td><td><span class="rate-badge">13 575 kr</span></td><td>162 900 kr</td></tr>
                 </tbody>
             </table>
-            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Satsene justeres 1. juli hvert år. Sjekk nav.no for gjeldende satser.</p>
+            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Forbruksutgifter + boutgifter (3 811 kr) etter NAVs satser fra 1. juli 2026, før barnetrygd og tilsynsutgifter. Satsene justeres 1. juli hvert år.</p>
             
             <h2>🏠 Samværsfradrag</h2>
             <table class="info-table">
-                <thead><tr><th>Samværsklasse</th><th>Dager per måned</th><th>Fradrag per måned</th></tr></thead>
+                <thead><tr><th>Samværsklasse</th><th>Netter per måned</th><th>Fradrag per måned (0–5 år til 15+ år)</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Klasse 1</strong></td><td>2-3 dager</td><td>ca. 500 kr</td></tr>
-                    <tr><td><strong>Klasse 2</strong></td><td>4-8 dager</td><td>ca. 1 200 kr</td></tr>
-                    <tr><td><strong>Klasse 3</strong></td><td>9-13 dager</td><td>ca. 2 200 kr</td></tr>
-                    <tr><td><strong>Klasse 4</strong></td><td>14-15 dager</td><td>ca. 3 200 kr</td></tr>
+                    <tr><td><strong>Klasse 1</strong></td><td>2-3 netter</td><td>386 – 696 kr</td></tr>
+                    <tr><td><strong>Klasse 2</strong></td><td>4-8 netter</td><td>1 277 – 2 306 kr</td></tr>
+                    <tr><td><strong>Klasse 3</strong></td><td>9-13 netter</td><td>3 249 – 4 684 kr</td></tr>
+                    <tr><td><strong>Klasse 4</strong></td><td>14-15 netter</td><td>4 078 – 5 880 kr</td></tr>
                 </tbody>
             </table>
             
@@ -401,7 +402,7 @@
                 <button class="collapsible-header" aria-expanded="true"><span class="collapsible-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Privat avtale vs. NAV-fastsettelse</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <div class="collapsible-content">
                     <p><strong>Privat avtale:</strong> Dere avtaler selv, gratis, høy fleksibilitet, enkelt å endre, innkreving selv eller via Skatteetaten.</p>
-                    <p><strong>NAV-fastsettelse:</strong> NAV beregner, gebyr 1 314 kr per forelder, følger regelverk, søknad til NAV for endring, innkreving via Skatteetaten.</p>
+                    <p><strong>NAV-fastsettelse:</strong> NAV beregner, gebyr 1 345 kr per forelder, følger regelverk, søknad til NAV for endring, innkreving via Skatteetaten.</p>
                 </div>
             </div>
             
@@ -482,25 +483,29 @@
     </footer>
     
     <script>
-        // Underholdskostnad per aldersgruppe (midtpunkt av NAVs satser)
+        // NAVs sjablonger fra 1. juli 2026 (forskrift om fastsetjing og endring av fostringstilskot, vedlegg)
+        const FORBRUKSUTGIFTER = { '0-5': 5870, '6-10': 7523, '11-14': 8789, '15-18': 9764 };
+        const BOUTGIFTER = 3811;
+
+        // Underholdskostnad før barnetrygd = forbruksutgifter + boutgifter (uten tilsynsutgifter)
         const maintenanceCost = {
-            '0-5': 7000,
-            '6-10': 8500,
-            '11-14': 10000,
-            '15-18': 11000
+            '0-5': FORBRUKSUTGIFTER['0-5'] + BOUTGIFTER,
+            '6-10': FORBRUKSUTGIFTER['6-10'] + BOUTGIFTER,
+            '11-14': FORBRUKSUTGIFTER['11-14'] + BOUTGIFTER,
+            '15-18': FORBRUKSUTGIFTER['15-18'] + BOUTGIFTER
         };
         
-        // Barnetrygd (ordinær sats 2025)
-        const barnetrygd = 1766;
+        // Ordinær barnetrygd fra 1. februar 2026 (NAV)
+        const barnetrygd = 2012;
         
-        // Samværsfradrag per klasse
-        const custodyDeduction = {
-            '0': 0,
-            '1': 500,
-            '2': 1200,
-            '3': 2200,
-            '4': 3200
+        // Samværsfradrag per klasse og barnets alder, fra 1. juli 2026 (NAV-sjablong)
+        const SAMVAERSFRADRAG = {
+            '0-5':   { '0': 0, '1': 386, '2': 1277, '3': 3249, '4': 4078 },
+            '6-10':  { '0': 0, '1': 510, '2': 1690, '3': 3825, '4': 4801 },
+            '11-14': { '0': 0, '1': 627, '2': 2078, '3': 4366, '4': 5481 },
+            '15-18': { '0': 0, '1': 696, '2': 2306, '3': 4684, '4': 5880 }
         };
+        let custodyDeduction = SAMVAERSFRADRAG['6-10'];
         
         const custodyLabels = {
             '0': 'ingen samvær',
@@ -535,6 +540,7 @@
             
             // Get maintenance cost for age group
             const cost = maintenanceCost[childAge];
+            custodyDeduction = SAMVAERSFRADRAG[childAge];
             
             // Calculate net cost after barnetrygd
             const netCost = cost - barnetrygd;
@@ -550,20 +556,15 @@
             // Apply custody deduction
             const deduction = custodyDeduction[custody];
             
-            // Calculate final contribution
-            let monthlyContribution = payerCostShare - deduction;
-            
-            // Apply maximum limits
-            // Max 83.3% (5/6) of maintenance cost
-            const maxFromCost = cost * (5/6);
-            // Max 25% of payer's monthly income
+            // Maksgrenser (gjelder før samværsfradrag):
+            // maks 5/6 av underholdskostnaden (etter barnetrygd), og maks 25 % av bidragspliktiges bruttoinntekt
+            const maxFromCost = netCost * (5/6);
             const maxFromIncome = (payerIncome / 12) * 0.25;
-            
-            // Apply the lower of the two maximums
             const effectiveMax = Math.min(maxFromCost, maxFromIncome);
+            const bidragBeforeCustody = Math.min(payerCostShare, effectiveMax);
             
-            // Ensure contribution is within limits and not negative
-            monthlyContribution = Math.max(0, Math.min(monthlyContribution, effectiveMax));
+            // Samværsfradrag trekkes fra til slutt, og bidraget kan ikke bli negativt
+            const monthlyContribution = Math.max(0, bidragBeforeCustody - deduction);
             
             // Update labels
             document.getElementById('ageLabel').textContent = childAge + ' år';
@@ -593,12 +594,12 @@
             
             // Create charts
             createBidragPieChart(cost, payerCostShare, netCost - payerCostShare);
-            createCustodyComparisonChart(netCost, payerShare, childAge);
+            createCustodyComparisonChart(netCost, payerShare, childAge, effectiveMax);
             
             // Populate savings scenarios
-            const class1Bidrag = Math.max(0, Math.min(payerCostShare - custodyDeduction['1'], effectiveMax));
-            const class2Bidrag = Math.max(0, Math.min(payerCostShare - custodyDeduction['2'], effectiveMax));
-            const class3Bidrag = Math.max(0, Math.min(payerCostShare - custodyDeduction['3'], effectiveMax));
+            const class1Bidrag = Math.max(0, bidragBeforeCustody - custodyDeduction['1']);
+            const class2Bidrag = Math.max(0, bidragBeforeCustody - custodyDeduction['2']);
+            const class3Bidrag = Math.max(0, bidragBeforeCustody - custodyDeduction['3']);
             
             document.getElementById('savingsClass1').textContent = formatNumber(class1Bidrag) + ' kr';
             document.getElementById('savingsClass2').textContent = formatNumber(class2Bidrag) + ' kr';
@@ -697,7 +698,7 @@
         }
         
         // Custody Comparison Chart
-        function createCustodyComparisonChart(netCost, payerShare, childAge) {
+        function createCustodyComparisonChart(netCost, payerShare, childAge, effectiveMax) {
             const ctx = document.getElementById('custodyComparisonChart');
             if (!ctx) return;
             
@@ -705,14 +706,13 @@
                 window.custodyComparisonChart.destroy();
             }
             
-            const cost = maintenanceCost[childAge];
-            const maxFromCost = cost * (5/6);
             const payerCostShare = netCost * payerShare;
+            const bidragBeforeCustody = Math.min(payerCostShare, effectiveMax);
+            const fradragForAge = SAMVAERSFRADRAG[childAge];
             
             const classes = ['Klasse 0', 'Klasse 1', 'Klasse 2', 'Klasse 3', 'Klasse 4'];
             const bidragAmounts = ['0', '1', '2', '3', '4'].map(c => {
-                const deduction = custodyDeduction[c];
-                return Math.max(0, Math.min(payerCostShare - deduction, maxFromCost));
+                return Math.max(0, bidragBeforeCustody - fradragForAge[c]);
             });
             
             window.custodyComparisonChart = new Chart(ctx, {

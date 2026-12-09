@@ -1,0 +1,179 @@
+{
+  "_info": "Fasit for kalkulatorene. Hvert forventet tall er regnet ut fra de offisielle reglene (kildene står i 'kilde'), uavhengig av koden på sidene. Testen godtar maks 1 kr avvik (avrunding). Når satser endres: oppdater tallene her FØRST, fra offisiell kilde, og deretter sidene.",
+  "cases": [
+    {
+      "page": "skatt.html", "name": "Skatt 600 000 kr",
+      "set": { "income": 600000, "deductions": 0 },
+      "expect": { "resultTotalSkatt": 144183, "resultTrygdeavgift": 45600, "resultNettoMaaned": 37985, "resultPersonfradrag": -114540 },
+      "kilde": "Skatteetaten trinnskatt 2026; Regjeringen skattesatser 2026 (personfradrag 114 540, minstefradrag 46 % maks 95 700, trygdeavgift 7,6 %). Kryssjekk: Gratis Kalkulator viser 144 183 kr for 600 000 kr."
+    },
+    {
+      "page": "skatt.html", "name": "Skatt 450 000 kr",
+      "set": { "income": 450000, "deductions": 0 },
+      "expect": { "resultTotalSkatt": 93783 },
+      "kilde": "Som over. Kryssjekk: Smartepenger viser 93 782 kr (avrunding)."
+    },
+    {
+      "page": "skatt.html", "name": "Skatt 1 000 000 kr",
+      "set": { "income": 1000000, "deductions": 0 },
+      "expect": { "resultTotalSkatt": 305870 },
+      "kilde": "Som over. Kryssjekk: Smartepenger viser 305 869 kr (avrunding)."
+    },
+    {
+      "page": "skatt.html", "name": "Skatt lav inntekt 120 000 kr (opptrapping trygdeavgift)",
+      "set": { "income": 120000, "deductions": 0 },
+      "expect": { "resultTotalSkatt": 5088, "resultTrygdeavgift": 5088 },
+      "kilde": "Trygdeavgift: nedre grense 99 650 kr, maks 25 % av inntekt over grensen (Regjeringen skattesatser 2026)."
+    },
+    {
+      "page": "skatt.html", "name": "Skatt under nedre grense 80 000 kr",
+      "set": { "income": 80000, "deductions": 0 },
+      "expect": { "resultTotalSkatt": 0, "resultTrygdeavgift": 0 },
+      "kilde": "Ingen trygdeavgift under 99 650 kr; alminnelig inntekt under personfradraget."
+    },
+    {
+      "page": "brutto-netto.html", "name": "Brutto/netto 600 000 kr",
+      "set": { "salary": 600000 },
+      "expect": { "resultTotalSkatt": 144183, "resultNettoMaaned": 37985 },
+      "kilde": "Samme regler som skatt.html."
+    },
+    {
+      "page": "brutto-netto.html", "name": "Brutto/netto 500 000 kr",
+      "set": { "salary": 500000 },
+      "expect": { "resultTotalSkatt": 110583, "resultTrygdeavgift": 38000, "resultNettoMaaned": 32451 },
+      "kilde": "Samme regler som skatt.html."
+    },
+    {
+      "page": "feriepenger.html", "name": "Feriepenger 10,2 % av 500 000 kr",
+      "set": { "salary": 500000, "rate": "0.102", "over60": false },
+      "expect": { "resultTotal": 51000 },
+      "kilde": "Ferieloven § 10: 10,2 %."
+    },
+    {
+      "page": "feriepenger.html", "name": "Feriepenger 12 % av 500 000 kr",
+      "set": { "salary": 500000, "rate": "0.12", "over60": false },
+      "expect": { "resultTotal": 60000 },
+      "kilde": "Tariff/avtalt 5 uker: 12 %."
+    },
+    {
+      "page": "feriepenger.html", "name": "Feriepenger over 60, lønn over 6G",
+      "set": { "salary": 900000, "rate": "0.102", "over60": true },
+      "expect": { "resultTotal": 110644, "resultBonus": 18844 },
+      "kilde": "Ferieloven § 10 (4): tillegg 2,3 % for 60+ beregnes bare av grunnlag opp til 6G. G = 136 549 kr fra 1. mai 2026 (NAV), 6G = 819 294 kr."
+    },
+    {
+      "page": "sykepenger.html", "name": "Sykepenger ansatt 50 000/mnd, 20 dager",
+      "set": { "salary": 50000, "sickDays": 20, "employmentType": "employee" },
+      "expect": { "resultTotal": 46154, "resultArbeidsgiver": 36923, "resultNAV": 9231 },
+      "kilde": "NAV: 100 % opp til 6G, arbeidsgiverperiode 16 dager, dagsats = årslønn / 260."
+    },
+    {
+      "page": "sykepenger.html", "name": "Sykepenger ansatt over 6G (80 000/mnd)",
+      "set": { "salary": 80000, "sickDays": 20, "employmentType": "employee" },
+      "expect": { "resultTotal": 63023 },
+      "kilde": "NAV: grunnlag maks 6G = 819 294 kr fra 1. mai 2026."
+    },
+    {
+      "page": "sykepenger.html", "name": "Sykepenger selvstendig 50 000/mnd, 20 dager",
+      "set": { "salary": 50000, "sickDays": 20, "employmentType": "selfEmployed" },
+      "expect": { "resultTotal": 7385 },
+      "kilde": "NAV: selvstendig næringsdrivende får 80 % fra dag 17 (uten forsikring)."
+    },
+    {
+      "page": "overtid.html", "name": "Overtid 50 000/mnd, 10 timer, 40 %",
+      "set": { "salary": 50000, "hoursPerWeek": 37.5, "overtimeHours": 10, "overtimeType": "40" },
+      "expect": { "resultTotal": 4308 },
+      "kilde": "Arbeidsmiljøloven § 10-6 (11): minst 40 % tillegg. Timelønn = månedslønn × 12 / 52 / timer per uke."
+    },
+    {
+      "page": "pendlerfradrag.html", "name": "Pendler 35 km, 230 dager",
+      "set": { "distance": 35, "workdays": 230, "extraCosts": 0 },
+      "expect": { "resultDeduction": 18590, "resultSavings": 4090 },
+      "kilde": "Skatteetaten 2026: 1,90 kr/km, bunnfradrag 12 000 kr, skattesats 22 %."
+    },
+    {
+      "page": "pendlerfradrag.html", "name": "Pendler over øvre grense",
+      "set": { "distance": 300, "workdays": 230, "extraCosts": 0 },
+      "expect": { "resultDeduction": 108000, "resultSavings": 23760 },
+      "kilde": "Skatteetaten 2026: øvre grense 120 000 kr gjelder FØR egenandelen på 12 000 kr er trukket fra."
+    },
+    {
+      "page": "arbeidsgiveravgift.html", "name": "AGA sone 1, 600 000 kr",
+      "set": { "salary": 600000, "zone": "1", "employees": 1 },
+      "expect": { "resultAGA": 84600 },
+      "kilde": "Skatteetaten 2026: sone 1 14,1 %."
+    },
+    {
+      "page": "arbeidsgiveravgift.html", "name": "AGA sone 4a, 600 000 kr",
+      "set": { "salary": 600000, "zone": "4a", "employees": 1 },
+      "expect": { "resultAGA": 47400 },
+      "kilde": "Skatteetaten 2026: sone 4a 7,9 %."
+    },
+    {
+      "page": "stromkostnad.html", "name": "Strøm 1 000 kWh, spot 150 øre (med strømstøtte)",
+      "set": { "consumption": 1000, "spotPrice": 150, "gridVariable": 30, "gridFixed": 300, "region": "south", "useNorgespris": false },
+      "expect": { "resultTax": 71, "resultMva": 545, "resultSupport": -821, "resultTotal": 1905 },
+      "kilde": "Skatteetaten: elavgift 7,13 øre/kWh i 2026. Regjeringen: strømstøtte 90 % over 77 øre/kWh eks. mva fra 1. januar 2026. Enova-påslag 1 øre/kWh. Mva 25 %."
+    },
+    {
+      "page": "stromkostnad.html", "name": "Strøm 1 000 kWh, spot 70 øre (under terskel)",
+      "set": { "consumption": 1000, "spotPrice": 70, "gridVariable": 30, "gridFixed": 300, "region": "south", "useNorgespris": false },
+      "expect": { "resultTotal": 1727 },
+      "kilde": "Som over; ingen strømstøtte under 77 øre."
+    },
+    {
+      "page": "bilkostnad.html", "name": "Trafikkforsikringsavgift elbil",
+      "set": { "biltype": "elbil", "kjopspris": 500000, "kmAar": 15000 },
+      "expect": { "resultAvgift": 3343 },
+      "kilde": "Fra 1. mars 2026: 9,16 kr per døgn = 3 343 kr per år (Skatteetaten / NAF)."
+    },
+    {
+      "page": "bilkostnad.html", "name": "Trafikkforsikringsavgift bensinbil",
+      "set": { "biltype": "bensin", "kjopspris": 400000, "kmAar": 15000 },
+      "expect": { "resultAvgift": 2380 },
+      "kilde": "Fra 1. mars 2026: 6,52 kr per døgn = 2 380 kr per år (Skatteetaten / NAF)."
+    },
+    {
+      "page": "barnebidrag.html", "name": "Barnebidrag 6-10 år, 600k/400k, klasse 2",
+      "set": { "childAge": "6-10", "payerIncome": 600000, "receiverIncome": 400000, "custody": "2" },
+      "expect": { "resultNetCost": 9322, "resultShare": 5593, "resultCustody": -1690, "resultMonthly": 3903 },
+      "kilde": "NAV-sjablong fra 1. juli 2026 (Lovdata, vedlegg 1 til barnelova): forbruk 7 523 + bo 3 811; barnetrygd 2 012 (NAV, fra 1. feb 2026); samværsfradrag klasse 2, 6-10 år: 1 690. Kryssjekk: 9 322 kr er også oppgitt av fokusnorge.com."
+    },
+    {
+      "page": "barnebidrag.html", "name": "Barnebidrag 0-5 år, 25 %-regelen",
+      "set": { "childAge": "0-5", "payerIncome": 300000, "receiverIncome": 0, "custody": "0" },
+      "expect": { "resultNetCost": 7669, "resultMonthly": 6250 },
+      "kilde": "Bidraget kan ikke overstige 25 % av bidragspliktiges bruttoinntekt (300 000 / 12 × 25 % = 6 250)."
+    },
+    {
+      "page": "barnebidrag.html", "name": "Barnebidrag 11-14 år, 700k/300k, klasse 1",
+      "set": { "childAge": "11-14", "payerIncome": 700000, "receiverIncome": 300000, "custody": "1" },
+      "expect": { "resultNetCost": 10588, "resultMonthly": 6785 },
+      "kilde": "Forbruk 8 789 + bo 3 811 − barnetrygd 2 012 = 10 588; 70 % = 7 412; samværsfradrag klasse 1, 11-14 år: 627."
+    },
+    {
+      "page": "barnebidrag.html", "name": "Barnebidrag 15+ år, lik inntekt, klasse 4",
+      "set": { "childAge": "15-18", "payerIncome": 500000, "receiverIncome": 500000, "custody": "4" },
+      "expect": { "resultNetCost": 11563, "resultMonthly": 0 },
+      "kilde": "50 % av 11 563 = 5 782; samværsfradrag klasse 4, 15+ år: 5 880 → 0."
+    },
+    {
+      "page": "tilhengervekt.html", "name": "Klasse B, lett tilhenger",
+      "set": { "license": "B", "carWeight": 1800, "maxTrailerWeight": 1500, "trailerWeight": 750 },
+      "expect": { "resultTitle": { "contains": "Lovlig" } },
+      "kilde": "Statens vegvesen: klasse B kan alltid trekke tilhenger med tillatt totalvekt inntil 750 kg."
+    },
+    {
+      "page": "tilhengervekt.html", "name": "Klasse B, samlet over 3 500 kg",
+      "set": { "license": "B", "carWeight": 2000, "maxTrailerWeight": 2000, "trailerWeight": 1600 },
+      "expect": { "resultTitle": { "contains": "høyere førerkortklasse" } },
+      "kilde": "Statens vegvesen: over 750 kg krever samlet tillatt totalvekt maks 3 500 kg med klasse B; B96 gir inntil 4 250 kg."
+    },
+    {
+      "page": "tilhengervekt.html", "name": "Klasse B96, samlet 3 600 kg",
+      "set": { "license": "B96", "carWeight": 2000, "maxTrailerWeight": 2000, "trailerWeight": 1600 },
+      "expect": { "resultTitle": { "contains": "Lovlig" } },
+      "kilde": "Statens vegvesen: B96 gir samlet tillatt totalvekt inntil 4 250 kg."
+    }
+  ]
+}
