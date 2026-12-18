@@ -6,6 +6,10 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kalkulator">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Norske Kalkulatorer 2026 | Gratis beregningsverktøy</title>
@@ -85,6 +89,13 @@
         .app-card__desc { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
         .app-card__badge { flex-shrink: 0; display: block; line-height: 0; }
         .app-card__badge img { height: 64px; width: auto; }
+        .app-card__ios { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius-lg); text-align: left; }
+        .app-card__ios-title { margin: 0 0 var(--space-1); font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
+        .app-card__ios-text { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--color-text-secondary); }
+        .app-card__ios-steps { margin: 0; padding-left: 1.25rem; font-size: var(--text-sm); color: var(--color-text-secondary); }
+        .app-card__ios-steps li { margin: 2px 0; }
+        .app-card__ios-share { vertical-align: -3px; color: var(--color-primary); }
+        @media (display-mode: standalone) { .app-card__ios { display: none; } }
         @media (max-width: 640px) {
             .app-card { flex-direction: column; text-align: center; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
         }
@@ -113,7 +124,7 @@
                     <a href="/guider/" class="nav-link">Guider</a>
                     <a href="om-oss.html" class="nav-link">Om oss</a>
                     <a href="kontakt.html" class="nav-link">Kontakt</a>
-                    <a href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" class="nav-link" target="_blank" rel="noopener">Android-app</a>
+                    <a href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app&amp;referrer=utm_source%3Dkalkulatornorge%26utm_medium%3Dmeny%26utm_campaign%3Dnettsted" class="nav-link" target="_blank" rel="noopener">Android-app</a>
                 </nav>
             </div>
         </div>
@@ -123,8 +134,8 @@
     <section class="hero">
         <div class="container">
             <div class="hero-badges">
-                <span class="hero-badge">✨ Oppdatert for 2026</span>
-                <a class="hero-app-link" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" target="_blank" rel="noopener">
+                <span class="hero-badge">✨ Oppdatert med skatt for 2027</span>
+                <a class="hero-app-link" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app&amp;referrer=utm_source%3Dkalkulatornorge%26utm_medium%3Dhero%26utm_campaign%3Dnettsted" target="_blank" rel="noopener">
                     <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 0.6C1.2 0.5 1.5 0.5 1.8 0.7L13.1 7.1C13.7 7.5 13.7 8.5 13.1 8.9L1.8 15.3C1.5 15.5 1.2 15.5 1 15.4C0.7 15.2 0.5 14.9 0.5 14.5V1.5C0.5 1.1 0.7 0.8 1 0.6Z"/></svg>
                     Ny Android-app – last ned
                 </a>
@@ -450,11 +461,20 @@
             <div class="app-card">
                 <img class="app-card__icon" src="icon-192.png" width="72" height="72" alt="" loading="lazy">
                 <div class="app-card__text">
-                    <span class="app-card__eyebrow">Ny app for Android</span>
+                    <span class="app-card__eyebrow">App for Android · snarvei for iPhone</span>
                     <h2 class="app-card__title">Kalkulator Norge – nå i lomma</h2>
-                    <p class="app-card__desc">12 kalkulatorer for 2026, blant annet lønn etter skatt, feriepenger og sykepenger. Virker uten nett. Gratis, uten reklame og uten innlogging.</p>
+                    <p class="app-card__desc">12 kalkulatorer, blant annet skatt for 2027 og 2026, lønn etter skatt, feriepenger og sykepenger. Android-appen virker uten nett. Gratis, uten reklame og uten innlogging.</p>
+                    <div class="app-card__ios" id="iphone">
+                        <p class="app-card__ios-title">Har du iPhone?</p>
+                        <p class="app-card__ios-text">App Store-versjonen kommer. Til da kan du legge Kalkulatornorge.no på Hjem-skjermen, så åpnes den som en app:</p>
+                        <ol class="app-card__ios-steps">
+                            <li>Åpne <strong>kalkulatornorge.no</strong> i <strong>Safari</strong>.</li>
+                            <li>Trykk på <strong>•••</strong> (tre prikker) ved adressefeltet, og deretter <strong>Del</strong> <svg class="app-card__ios-share" width="14" height="17" viewBox="0 0 14 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1v10M3.5 4.5 7 1l3.5 3.5"/><path d="M4.5 7.5H2.5a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V8.5a1 1 0 0 0-1-1h-2"/></svg>. (På eldre iPhone: Del-knappen nederst.)</li>
+                            <li>Bla ned, velg <strong>«Legg til på Hjem-skjerm»</strong>, la bryteren for webapp stå på, og trykk <strong>Legg til</strong>.</li>
+                        </ol>
+                    </div>
                 </div>
-                <a class="app-card__badge" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" target="_blank" rel="noopener">
+                <a class="app-card__badge" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app&amp;referrer=utm_source%3Dkalkulatornorge%26utm_medium%3Dappkort%26utm_campaign%3Dnettsted" target="_blank" rel="noopener">
                     <img src="icons/google-play-badge-no.svg" alt="Tilgjengelig på Google Play" width="155" height="60" loading="lazy">
                 </a>
             </div>
@@ -470,7 +490,7 @@
                 <a href="om-oss.html" class="footer-link">Om oss</a>
                 <a href="kontakt.html" class="footer-link">Kontakt</a>
                 <a href="personvern.html" class="footer-link">Personvern</a>
-                <a href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app" class="footer-link" target="_blank" rel="noopener">Android-app</a>
+                <a href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app&amp;referrer=utm_source%3Dkalkulatornorge%26utm_medium%3Dbunntekst%26utm_campaign%3Dnettsted" class="footer-link" target="_blank" rel="noopener">Android-app</a>
                 <a href="https://github.com/qazi5313/kalkulatornorge" class="footer-link">GitHub</a>
             </div>
             <p class="footer-copyright">© 2026 Kalkulatornorge.no - Laget med <span class="heart">❤️</span> for norske brukere</p>
