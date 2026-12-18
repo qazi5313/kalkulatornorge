@@ -81,23 +81,31 @@
         .hero-app-link:hover { background: var(--color-primary-light); }
         /* App promo (Google Play) */
         .app-promo { padding-top: 0; }
-        .app-card { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+        .app-card { display: flex; align-items: flex-start; gap: var(--space-6); padding: var(--space-6) var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
         .app-card__icon { width: 72px; height: 72px; flex-shrink: 0; border-radius: 18px; box-shadow: var(--shadow-md); }
         .app-card__text { flex: 1; min-width: 0; }
         .app-card__eyebrow { display: inline-block; margin-bottom: var(--space-1); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary); }
         .app-card__title { margin: 0 0 var(--space-1); font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text); }
         .app-card__desc { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
-        .app-card__badge { flex-shrink: 0; display: block; line-height: 0; }
+        .app-card__badge { flex-shrink: 0; display: block; line-height: 0; margin-top: var(--space-2); }
         .app-card__badge img { height: 64px; width: auto; }
-        .app-card__ios { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius-lg); text-align: left; }
-        .app-card__ios-title { margin: 0 0 var(--space-1); font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
+        .app-card__ios { margin-top: var(--space-3); border-top: 1px solid var(--color-border); text-align: left; }
+        .app-card__ios-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-3); list-style: none; cursor: pointer; font-size: var(--text-sm); color: var(--color-text-secondary); }
+        .app-card__ios-summary::-webkit-details-marker { display: none; }
+        .app-card__ios-summary strong { color: var(--color-text); font-weight: 600; }
+        .app-card__ios-summary:hover strong, .app-card__ios-summary:focus-visible strong { color: var(--color-primary); }
+        .app-card__ios-chevron { flex-shrink: 0; color: var(--color-primary); transition: transform 0.2s ease; }
+        .app-card__ios[open] .app-card__ios-chevron { transform: rotate(180deg); }
+        .app-card__ios-body { padding-top: var(--space-2); }
         .app-card__ios-text { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--color-text-secondary); }
         .app-card__ios-steps { margin: 0; padding-left: 1.25rem; font-size: var(--text-sm); color: var(--color-text-secondary); }
-        .app-card__ios-steps li { margin: 2px 0; }
+        .app-card__ios-steps li { margin: 3px 0; }
         .app-card__ios-share { vertical-align: -3px; color: var(--color-primary); }
         @media (display-mode: standalone) { .app-card__ios { display: none; } }
         @media (max-width: 640px) {
-            .app-card { flex-direction: column; text-align: center; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+            .app-card { flex-direction: column; align-items: center; text-align: center; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+            .app-card__text { width: 100%; }
+            .app-card__badge { margin-top: 0; }
         }
     </style>
     <script src="js/theme.js?v=20261112"></script>
@@ -464,16 +472,18 @@
                     <span class="app-card__eyebrow">App for Android · snarvei for iPhone</span>
                     <h2 class="app-card__title">Kalkulator Norge – nå i lomma</h2>
                     <p class="app-card__desc">12 kalkulatorer, blant annet skatt for 2027 og 2026, lønn etter skatt, feriepenger og sykepenger. Android-appen virker uten nett. Gratis, uten reklame og uten innlogging.</p>
-                    <div class="app-card__ios" id="iphone">
-                        <p class="app-card__ios-title">Har du iPhone?</p>
-                        <p class="app-card__ios-text">App Store-versjonen kommer. Til da kan du legge Kalkulatornorge.no på Hjem-skjermen, så åpnes den som en app:</p>
-                        <ol class="app-card__ios-steps">
+                    <details class="app-card__ios" id="iphone">
+                        <summary class="app-card__ios-summary"><span><strong>Har du iPhone?</strong> Slik legger du den på Hjem-skjermen</span><svg class="app-card__ios-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                        <div class="app-card__ios-body">
+                            <p class="app-card__ios-text">App Store-versjonen kommer. Til da åpnes Kalkulatornorge.no som en app fra Hjem-skjermen:</p>
+                            <ol class="app-card__ios-steps">
                             <li>Åpne <strong>kalkulatornorge.no</strong> i <strong>Safari</strong>.</li>
                             <li>Trykk på menyknappen i adresselinjen nederst (<strong>≡</strong> eller <strong>•••</strong>) og velg <strong>Del</strong> <svg class="app-card__ios-share" width="14" height="17" viewBox="0 0 14 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1v10M3.5 4.5 7 1l3.5 3.5"/><path d="M4.5 7.5H2.5a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V8.5a1 1 0 0 0-1-1h-2"/></svg>. På eldre iPhone trykker du rett på Del-knappen.</li>
                             <li>Velg <strong>«Legg til på Hjem-skjerm»</strong>. Ser du den ikke, trykk <strong>«Vis mer»</strong> først.</li>
                             <li>La bryteren for webapp være på, og trykk <strong>Legg til</strong>.</li>
                         </ol>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <a class="app-card__badge" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app&amp;referrer=utm_source%3Dkalkulatornorge%26utm_medium%3Dappkort%26utm_campaign%3Dnettsted" target="_blank" rel="noopener">
                     <img src="icons/google-play-badge-no.svg" alt="Tilgjengelig på Google Play" width="155" height="60" loading="lazy">
@@ -627,5 +637,17 @@
     })();
     </script>
     
+    <script>
+    (function () {
+        var box = document.getElementById('iphone');
+        if (!box) return;
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        function check() { if (location.hash === '#iphone') { box.open = true; } }
+        if (isIOS) box.open = true;
+        check();
+        window.addEventListener('hashchange', check);
+    })();
+    </script>
 </body>
 </html>
