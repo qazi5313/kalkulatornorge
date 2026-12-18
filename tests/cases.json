@@ -115,7 +115,7 @@
         "resultPersonfradrag": -121155,
         "resultNettoMaaned": 38264
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Utregning: alminnelig inntekt 600 000 − 99 550 = 500 450; (500 450 − 121 155) × 22 % = 83 445; trinnskatt 95 900 × 1,7 % + 268 950 × 4,0 % = 12 388; trygdeavgift 45 000."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Utregning: alminnelig inntekt 600 000 − 99 550 = 500 450; (500 450 − 121 155) × 22 % = 83 445; trinnskatt 95 900 × 1,7 % + 268 950 × 4,0 % = 12 388; trygdeavgift 45 000."
     },
     {
       "page": "skatt.html",
@@ -128,7 +128,7 @@
       "expect": {
         "resultTotalSkatt": 90583
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
     },
     {
       "page": "skatt.html",
@@ -142,7 +142,7 @@
         "resultTotalSkatt": 298690,
         "resultTrinnskatt": 52245
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
     },
     {
       "page": "skatt.html",
@@ -157,7 +157,7 @@
         "resultTrinnskatt": 153769,
         "resultTrygdeavgift": 120000
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Tester de nye satsene 16,9 % og 17,9 %."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Tester de nye satsene 16,9 % og 17,9 %."
     },
     {
       "page": "skatt.html",
@@ -170,7 +170,7 @@
       "expect": {
         "resultTotalSkatt": 136433
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Egne fradrag reduserer alminnelig inntekt: 140 833 − 20 000 × 22 % = 136 433."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Egne fradrag reduserer alminnelig inntekt: 140 833 − 20 000 × 22 % = 136 433."
     },
     {
       "page": "skatt.html",
@@ -184,7 +184,7 @@
         "resultTotalSkatt": 5088,
         "resultTrygdeavgift": 5088
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. (120 000 − 99 650) × 25 % = 5 088 < 7,5 % × 120 000 = 9 000."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. (120 000 − 99 650) × 25 % = 5 088 < 7,5 % × 120 000 = 9 000."
     },
     {
       "page": "skatt.html",
@@ -198,7 +198,7 @@
         "resultTotalSkatt": 0,
         "resultTrygdeavgift": 0
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
     },
     {
       "page": "brutto-netto.html",
@@ -212,7 +212,7 @@
         "resultTrygdeavgift": 37500,
         "resultNettoMaaned": 32722
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
     },
     {
       "page": "brutto-netto.html",
@@ -225,7 +225,7 @@
         "resultTotalSkatt": 191083,
         "resultNettoMaaned": 46576
       },
-      "kilde": "Regjeringen, Skattesatser 2027 etter budsjettenigheten, vedtatt av Stortinget des. 2026 (Innst. 3 S (2026–2027)): personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. 750 000 er under innslagspunktet for trinn 3 i 2027 (754 050)."
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. 750 000 er under innslagspunktet for trinn 3 i 2027 (754 050)."
     },
     {
       "page": "feriepenger.html",

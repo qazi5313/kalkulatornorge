@@ -12,8 +12,11 @@
  */
 
 const SATSER = {
-  // Inntektsåret 2027 – skatt. Vedtatt av Stortinget i desember 2026 (Innst. 3 S (2026–2027),
-  // sak "Skatter og avgifter 2027" ferdigbehandlet). Kilder:
+  // Inntektsåret 2027 – skatt. PRIMÆRKILDE (vedtatt lovtekst):
+  //   Stortingets skattevedtak 2027, vedtatt 14.12.2026 (Lovdata FOR-2026-12-14-2922): § 3-1 trinnskatt,
+  //   § 6-1 minstefradrag, § 6-3 personfradrag. Vedtak om avgifter til folketrygden 2027 § 7 (trygdeavgift).
+  //   Nedre grense 99 650 / 25 %: folketrygdloven § 23-3 fjerde ledd (ikke endret for 2027).
+  // Kontrollert mot (offisielle kilder):
   //   Regjeringen, Skattesatser 2027 (etter budsjettenigheten):
   //   https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/
   //   Regjeringen, Endringer i lover og regler fra 1. januar 2027 (18.12.2026)
