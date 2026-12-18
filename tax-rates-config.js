@@ -1,5 +1,5 @@
 /**
- * SATSARK FOR KALKULATORNORGE.NO – kontrollert 9. desember 2026
+ * SATSARK FOR KALKULATORNORGE.NO – kontrollert 9. desember 2026, 2027-skatt lagt til 18. desember 2026
  *
  * Dette er fasiten for alle satser på nettstedet og i appen (qazi5313/kalkulator-norge).
  * Hver sats har offisiell kilde. Regler:
@@ -12,6 +12,33 @@
  */
 
 const SATSER = {
+  // Inntektsåret 2027 – skatt. Vedtatt av Stortinget i desember 2026 (Innst. 3 S (2026–2027),
+  // sak "Skatter og avgifter 2027" ferdigbehandlet). Kilder:
+  //   Regjeringen, Skattesatser 2027 (etter budsjettenigheten):
+  //   https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/
+  //   Regjeringen, Endringer i lover og regler fra 1. januar 2027 (18.12.2026)
+  // Andre 2027-satser (G, barnetrygd, barnebidrag, trafikkforsikringsavgift, strøm) er IKKE lagt inn ennå –
+  // se datoene i CALCULATION-ACCURACY-RULES.md. Sidene bruker 2026-tallene under for disse.
+  2027: {
+    skatt: {
+      alminneligInntekt: 0.22,
+      personfradrag: 121155,
+      minstefradrag: { sats: 0.46, maks: 99550 },
+      trinnskatt: [
+        { fra: 235150, sats: 0.017 },
+        { fra: 331050, sats: 0.040 },
+        { fra: 754050, sats: 0.137 },
+        { fra: 1019300, sats: 0.169 },
+        { fra: 1525900, sats: 0.179 }
+      ],
+      trygdeavgift: { lonn: 0.075, naering: 0.107, pensjonOgUnder17Over69: 0.051, nedreGrense: 99650, opptrapping: 0.25 }
+    },
+    // Uendret fra 2026 (Regjeringen, Skattesatser 2027)
+    reisefradrag: { satsPerKm: 1.90, egenandel: 12000, ovreGrenseForEgenandel: 120000 },
+    // Vedtatt 2027-sats, gjelder fra 1. januar 2027 (Regjeringen, Avgiftssatser 2027). Ikke i bruk på strøm-siden ennå.
+    elavgiftKrPerKwh: 0.0732
+  },
+
   2026: {
     skatt: {
       // Regjeringen, Skattesatser 2026: https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skattesatser-2026/id3121978/

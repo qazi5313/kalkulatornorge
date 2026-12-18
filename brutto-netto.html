@@ -4,9 +4,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brutto/Netto Lønnskalkulator 2026 – Lønn etter skatt</title>
-    <meta name="description" content="Gratis brutto/netto kalkulator for 2026. Se hvor mye du får utbetalt etter skatt. Beregn nettolønn fra bruttolønn med oppdaterte norske skattesatser.">
-    <meta name="keywords" content="brutto netto kalkulator, lønnskalkulator, lønn etter skatt, nettolønn, bruttolønn, hva får jeg utbetalt, lønn norge 2026">
+    <title>Brutto/Netto Lønnskalkulator 2027 og 2026 – Lønn etter skatt</title>
+    <meta name="description" content="Gratis brutto/netto kalkulator for 2027 og 2026. Se hvor mye du får utbetalt etter skatt. Beregn nettolønn fra bruttolønn med oppdaterte norske skattesatser.">
+    <meta name="keywords" content="brutto netto kalkulator, lønnskalkulator, lønn etter skatt, nettolønn, bruttolønn, hva får jeg utbetalt, lønn norge 2027, lønn norge 2026">
     <link rel="canonical" href="https://kalkulatornorge.no/brutto-netto.html">
     
     <!-- Favicon -->
@@ -30,7 +30,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Brutto/Netto Lønnskalkulator 2026 | Kalkulatornorge.no">
+    <meta property="og:title" content="Brutto/Netto Lønnskalkulator 2027 og 2026 | Kalkulatornorge.no">
     <meta property="og:description" content="Se hvor mye du får utbetalt etter skatt med vår gratis brutto/netto kalkulator.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/brutto-netto.html">
@@ -46,7 +46,7 @@
           "name": "Hvor mye får jeg utbetalt av 500 000 kr i årslønn?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Med en bruttolønn på 500 000 kr i 2026 får du utbetalt omtrent 389 400 kr netto per år, eller ca. 32 450 kr per måned. Dette tilsvarer en gjennomsnittlig skatteprosent på ca. 22 %."
+            "text": "Med en bruttolønn på 500 000 kr i 2027 får du utbetalt omtrent 392 700 kr netto per år, eller ca. 32 720 kr per måned (2026: 389 400 kr, ca. 32 450 kr per måned). Det tilsvarer en gjennomsnittlig skatteprosent på ca. 21,5 %."
           }
         },
         {
@@ -282,8 +282,8 @@
                     <path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"/>
                 </svg>
             </div>
-            <h1>Brutto/Netto Lønnskalkulator 2026</h1>
-            <p>Se hva du faktisk får utbetalt etter skatt og avgifter · Oppdatert <time datetime="2026-12-09">9. desember 2026</time></p>
+            <h1>Brutto/Netto Lønnskalkulator 2027 og 2026</h1>
+            <p>Se hva du faktisk får utbetalt etter skatt og avgifter · Oppdatert med 2027-satser <time datetime="2026-12-18">18. desember 2026</time></p>
         </div>
         
         <!-- Calculator Box -->
@@ -294,6 +294,15 @@
                 <button class="toggle-btn" id="btnNettoToBrutto" onclick="setMode('nettoToBrutto')">Netto → Brutto</button>
             </div>
             
+            <div class="form-group">
+                <label class="form-label" for="taxYear">Inntektsår</label>
+                <select class="form-input" id="taxYear">
+                    <option value="2027" selected>2027</option>
+                    <option value="2026">2026</option>
+                </select>
+                <span class="form-hint">2027-satsene gjelder fra 1. januar 2027.</span>
+            </div>
+
             <div class="form-group">
                 <label class="form-label" for="salary" id="salaryLabel">Årlig bruttolønn (kr)</label>
                 <input type="number" class="form-input" id="salary" placeholder="f.eks. 550000" min="0" step="1000">
@@ -333,7 +342,7 @@
                             <td id="resultSkattAlm">0 kr</td>
                         </tr>
                         <tr class="tax-row">
-                            <td>Trygdeavgift (7,6%)</td>
+                            <td id="labelTrygdeavgift">Trygdeavgift (7,5%)</td>
                             <td id="resultTrygdeavgift">0 kr</td>
                         </tr>
                         <tr class="subtotal">
@@ -409,9 +418,10 @@
                 </svg>
                 <h3>Om beregningen</h3>
             </div>
-            <p>Kalkulatoren bruker 2026-satser og inkluderer minstefradrag (46%, maks 95 700 kr) og personfradrag (114 540 kr). Andre fradrag som pensjon, fagforening og BSU er ikke inkludert.</p>
+            <p>Kalkulatoren bruker satsene for det inntektsåret du velger. 2027: minstefradrag 46% (maks 99 550 kr), personfradrag 121 155 kr, trygdeavgift 7,5%. 2026: minstefradrag maks 95 700 kr, personfradrag 114 540 kr, trygdeavgift 7,6%. Andre fradrag som pensjon, fagforening og BSU er ikke inkludert.</p>
             <p><strong>Kilder:</strong></p>
             <ul>
+                <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/" target="_blank" rel="noopener">Regjeringen - Skattesatser 2027</a></li>
                 <li><a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noopener">Skatteetaten - Satser</a></li>
             </ul>
         </div>
@@ -447,7 +457,7 @@
                 </svg>
                 <div class="callout-content">
                     <div class="callout-title">Hvorfor er forskjellen så stor?</div>
-                    <p class="callout-text">Mellom brutto og netto trekkes det skatt på alminnelig inntekt (22%), trygdeavgift (7,6%) og trinnskatt (1,7-17,8%). For de fleste utgjør skatten totalt ca. 15–35 % av lønnen.</p>
+                    <p class="callout-text">Mellom brutto og netto trekkes det skatt på alminnelig inntekt (22%), trygdeavgift (7,5% i 2027) og trinnskatt (1,7-17,9%). For de fleste utgjør skatten totalt ca. 15–35 % av lønnen.</p>
                 </div>
             </div>
             
@@ -457,7 +467,7 @@
                 <thead>
                     <tr>
                         <th>Type trekk</th>
-                        <th>Sats 2026</th>
+                        <th>Sats 2027</th>
                         <th>Hva det finansierer</th>
                     </tr>
                 </thead>
@@ -469,23 +479,23 @@
                     </tr>
                     <tr>
                         <td><strong>Trygdeavgift</strong></td>
-                        <td><span class="rate-badge">7,6%</span></td>
+                        <td><span class="rate-badge">7,5%</span></td>
                         <td>Folketrygden (pensjon, sykepenger)</td>
                     </tr>
                     <tr>
                         <td><strong>Trinnskatt trinn 1</strong></td>
                         <td><span class="rate-badge">1,7%</span></td>
-                        <td>Inntekt 226 101 - 318 300 kr</td>
+                        <td>Inntekt 235 151 - 331 050 kr</td>
                     </tr>
                     <tr>
                         <td><strong>Trinnskatt trinn 2</strong></td>
                         <td><span class="rate-badge">4,0%</span></td>
-                        <td>Inntekt 318 301 - 725 050 kr</td>
+                        <td>Inntekt 331 051 - 754 050 kr</td>
                     </tr>
                     <tr>
                         <td><strong>Trinnskatt trinn 3-5</strong></td>
-                        <td><span class="rate-badge">13,7-17,8%</span></td>
-                        <td>Høyere inntekter</td>
+                        <td><span class="rate-badge">13,7-17,9%</span></td>
+                        <td>Inntekt over 754 050 kr</td>
                     </tr>
                 </tbody>
             </table>
@@ -505,9 +515,9 @@
                     <p>Alle lønnsmottakere får automatisk <strong>minstefradrag</strong> som reduserer skatten:</p>
                     <ul>
                         <li><strong>Sats:</strong> 46% av lønnsinntekt</li>
-                        <li><strong>Maksimalt:</strong> 95 700 kr</li>
+                        <li><strong>Maksimalt:</strong> 99 550 kr i 2027 (95 700 kr i 2026)</li>
                     </ul>
-                    <p>Med en lønn på 550 000 kr får du maks minstefradrag på 95 700 kr (siden 46% × 550 000 = 253 000 kr overstiger maks).</p>
+                    <p>Med en lønn på 550 000 kr får du maks minstefradrag, 99 550 kr i 2027 (siden 46% × 550 000 = 253 000 kr overstiger maks).</p>
                 </div>
             </div>
             
@@ -521,7 +531,7 @@
                     <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>Personfradraget er et bunnfradrag som trekkes fra alminnelig inntekt før skatten beregnes. I 2026 er personfradraget <strong>114 540 kr</strong>.</p>
+                    <p>Personfradraget er et bunnfradrag som trekkes fra alminnelig inntekt før skatten beregnes. I 2027 er personfradraget <strong>121 155 kr</strong> (114 540 kr i 2026).</p>
                     <p>Dette betyr at du betaler 22% skatt kun på inntekt over dette beløpet (etter minstefradrag).</p>
                 </div>
             </div>
@@ -580,7 +590,7 @@
                     <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>Med en bruttolønn på 500 000 kr i 2026 får du utbetalt omtrent <strong>389 400 kr netto per år</strong>, eller ca. <strong>32 450 kr per måned</strong>. Dette tilsvarer en gjennomsnittlig skatteprosent på ca. 22 %.</p>
+                    <p>Med en bruttolønn på 500 000 kr i 2027 får du utbetalt omtrent <strong>392 700 kr netto per år</strong>, eller ca. <strong>32 720 kr per måned</strong> (2026: 389 400 kr, ca. 32 450 kr per måned). Det tilsvarer en gjennomsnittlig skatteprosent på ca. 21,5 %.</p>
                 </div>
             </div>
             
@@ -618,10 +628,11 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Satser for 2026 · sist kontrollert <time datetime="2026-12-09">9. desember 2026</time></span>
+                    <span class="sources-updated">Satser for 2027 og 2026 · sist kontrollert <time datetime="2026-12-18">18. desember 2026</time></span>
                 </div>
                 <ul>
                 <li><a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noopener">Skatteetaten: Satser</a> – trinnskatt, trygdeavgift og fradrag</li>
+                <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/" target="_blank" rel="noopener">Regjeringen: Skattesatser 2027</a> – satsene etter budsjettenigheten, vedtatt av Stortinget i desember 2026</li>
                 <li><a href="https://www.skatteetaten.no/en/rettskilder/type/uttalelser/uttalelser/forskuddsutskrivingen-2026/" target="_blank" rel="noopener">Skatteetaten: Forskuddsutskrivingen 2026</a> – sentrale skattesatser for 2026</li>
                 </ul>
                 <p class="sources-box-footer">Kalkulatornorge.no er ikke tilknyttet Skatteetaten, NAV eller andre offentlige etater, og resultatene er estimater. Fant du en feil? <a href="kontakt.html">Gi beskjed</a> · <a href="om-oss.html">Slik lages kalkulatorene</a></p>
@@ -705,24 +716,37 @@
     
     <!-- JavaScript -->
     <script>
-        // Tax rates for 2026
-        const TAX_RATES = {
-            trinnskatt: [
-                { threshold: 226100, rate: 0 },
-                { threshold: 318300, rate: 0.017 },
-                { threshold: 725050, rate: 0.040 },
-                { threshold: 980100, rate: 0.137 },
-                { threshold: 1467200, rate: 0.168 },
-                { threshold: Infinity, rate: 0.178 }
-            ],
-            trygdeavgift: 0.076,
-            skattAlminneligInntekt: 0.22,
-            minstefradragRate: 0.46,
-            minstefradragMax: 95700,
-            personfradrag: 114540,
-            trygdeavgiftNedreGrense: 99650,
-            trygdeavgiftOpptrapping: 0.25
+        // Skattesatser per inntektsår. Kilder: Regjeringen, Skattesatser 2026 og 2027;
+        // 2027 = vedtatt av Stortinget i desember 2026 (Innst. 3 S (2026–2027)).
+        // Se også tax-rates-config.js (satsark) og tests/cases.json (fasit).
+        const TAX_RATES_BY_YEAR = {
+            2026: {
+                trinnskatt: [
+                    { threshold: 226100, rate: 0 },
+                    { threshold: 318300, rate: 0.017 },
+                    { threshold: 725050, rate: 0.040 },
+                    { threshold: 980100, rate: 0.137 },
+                    { threshold: 1467200, rate: 0.168 },
+                    { threshold: Infinity, rate: 0.178 }
+                ],
+                trygdeavgift: 0.076, skattAlminneligInntekt: 0.22, minstefradragRate: 0.46, minstefradragMax: 95700,
+                personfradrag: 114540, trygdeavgiftNedreGrense: 99650, trygdeavgiftOpptrapping: 0.25
+            },
+            2027: {
+                trinnskatt: [
+                    { threshold: 235150, rate: 0 },
+                    { threshold: 331050, rate: 0.017 },
+                    { threshold: 754050, rate: 0.040 },
+                    { threshold: 1019300, rate: 0.137 },
+                    { threshold: 1525900, rate: 0.169 },
+                    { threshold: Infinity, rate: 0.179 }
+                ],
+                trygdeavgift: 0.075, skattAlminneligInntekt: 0.22, minstefradragRate: 0.46, minstefradragMax: 99550,
+                personfradrag: 121155, trygdeavgiftNedreGrense: 99650, trygdeavgiftOpptrapping: 0.25
+            }
         };
+        let TAX_YEAR = 2027;
+        let TAX_RATES = TAX_RATES_BY_YEAR[TAX_YEAR];
 
         // Trygdeavgift: ingen avgift under nedre grense, og maks 25 % av inntekten over grensen
         function calculateTrygdeavgift(income) {
@@ -812,6 +836,9 @@
         }
 
         function calculate() {
+            TAX_YEAR = Number(document.getElementById('taxYear').value) || 2027;
+            TAX_RATES = TAX_RATES_BY_YEAR[TAX_YEAR];
+            document.getElementById('labelTrygdeavgift').textContent = 'Trygdeavgift (' + (Math.round(TAX_RATES.trygdeavgift * 1000) / 10).toLocaleString('nb-NO') + '%)';
             const inputValue = parseFloat(document.getElementById('salary').value) || 0;
             
             if (inputValue <= 0) {
@@ -876,6 +903,9 @@
         // Enter key to calculate
         document.getElementById('salary').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') calculate();
+        });
+        document.getElementById('taxYear').addEventListener('change', function() {
+            if (document.getElementById('results').style.display === 'block') calculate();
         });
 
         // Generate Savings Content with BigMac Index and Regional Comparison
@@ -966,7 +996,7 @@
             // Set title
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(16);
-            doc.text('Brutto/Netto Kalkulator 2026 - Resultat', 20, 20);
+            doc.text('Brutto/Netto Kalkulator ' + TAX_YEAR + ' - Resultat', 20, 20);
             
             // Add date
             doc.setFont('helvetica', 'normal');
@@ -989,7 +1019,7 @@
             yPosition += 8;
             doc.text('Skatt på alminnelig inntekt (22%): ' + skattAlm, 25, yPosition);
             yPosition += 8;
-            doc.text('Trygdeavgift (7,6%): ' + trygdeavgift, 25, yPosition);
+            doc.text('Trygdeavgift: ' + trygdeavgift, 25, yPosition);
             yPosition += 8;
             
             doc.setFont('helvetica', 'bold');
@@ -1011,12 +1041,12 @@
             doc.text('Beregnet med Kalkulatornorge.no', 20, doc.internal.pageSize.height - 10);
             
             // Download
-            doc.save('brutto-netto-2026.pdf');
+            doc.save('brutto-netto-' + TAX_YEAR + '.pdf');
         }
 
         // Social Sharing Functions
         function shareToTwitter() {
-            const text = 'Jeg har beregnet min brutto/netto lønn for 2026 med Kalkulatornorge.no - gratis og enkelt!';
+            const text = 'Jeg har beregnet min brutto/netto lønn for ' + TAX_YEAR + ' med Kalkulatornorge.no - gratis og enkelt!';
             const url = 'https://kalkulatornorge.no/brutto-netto.html';
             const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
             window.open(twitterUrl, '_blank');
@@ -1029,14 +1059,14 @@
         }
 
         function shareToLinkedIn() {
-            const text = 'Jeg har beregnet min brutto/netto lønn for 2026 med Kalkulatornorge.no';
+            const text = 'Jeg har beregnet min brutto/netto lønn for ' + TAX_YEAR + ' med Kalkulatornorge.no';
             const url = 'https://kalkulatornorge.no/brutto-netto.html';
             const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
             window.open(linkedinUrl, '_blank');
         }
 
         function copyToClipboard() {
-            const text = 'Beregn din brutto/netto lønn for 2026 med Kalkulatornorge.no - gratis og enkelt! https://kalkulatornorge.no/brutto-netto.html';
+            const text = 'Beregn din brutto/netto lønn for 2027 med Kalkulatornorge.no - gratis og enkelt! https://kalkulatornorge.no/brutto-netto.html';
             navigator.clipboard.writeText(text).then(() => {
                 alert('Teksten er kopiert til utklippstavlen!');
             }).catch(err => {
@@ -1056,7 +1086,7 @@
             const nettoMaaned = document.getElementById('resultNettoMaaned').textContent;
 
             const emailContent = 
-                'Brutto/Netto Kalkulator 2026\n\n' +
+                'Brutto/Netto Kalkulator ' + TAX_YEAR + '\n\n' +
                 'LØNN:\n' +
                 'Bruttolønn årlig: ' + brutto + '\n\n' +
                 'SKATT OG TREKK:\n' +
@@ -1108,11 +1138,11 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Brutto Netto Kalkulator 2026",
+  "name": "Brutto Netto Kalkulator 2027 og 2026",
   "description": "Beregn netto lønn fra brutto eller brutto fra netto. Se hvor mye du får utbetalt etter skatt og trekk.",
   "url": "https://kalkulatornorge.no/brutto-netto.html",
   "datePublished": "2025-10-11",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-18",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "nb-NO",
