@@ -36,7 +36,12 @@
     }
 
     function syncToggles(theme) {
-        var label = theme === 'dark' ? 'Bytt til lys modus' : 'Bytt til mørk modus';
+        var lang = (root.getAttribute('lang') || 'no').slice(0, 2);
+        var labels = {
+            en: ['Switch to light mode', 'Switch to dark mode'],
+            uk: ['Увімкнути світлу тему', 'Увімкнути темну тему']
+        }[lang] || ['Bytt til lys modus', 'Bytt til mørk modus'];
+        var label = theme === 'dark' ? labels[0] : labels[1];
         document.querySelectorAll('.theme-toggle').forEach(function (btn) {
             btn.setAttribute('aria-label', label);
             btn.setAttribute('title', label);

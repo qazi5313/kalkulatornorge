@@ -8,6 +8,10 @@
     <meta name="description" content="600 000 kr i lønn gir 140 833 kr i skatt i 2027 (144 183 kr i 2026) og 38 264 kr netto per måned. Regn ut skatten gratis med vedtatte satser. Også som app.">
     <meta name="keywords" content="skattekalkulator, skatt 2027, skatt 2026, trinnskatt, trygdeavgift, norsk skatt, skatteberegning">
     <link rel="canonical" href="https://kalkulatornorge.no/skatt.html">
+    <link rel="alternate" hreflang="nb" href="https://kalkulatornorge.no/skatt.html">
+    <link rel="alternate" hreflang="en" href="https://kalkulatornorge.no/en/tax-calculator.html">
+    <link rel="alternate" hreflang="uk" href="https://kalkulatornorge.no/uk/tax-calculator.html">
+    <link rel="alternate" hreflang="x-default" href="https://kalkulatornorge.no/skatt.html">
     
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -26,9 +30,10 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
-    <link rel="stylesheet" href="css/components.css?v=20261117">
+    <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
-    <script src="js/theme.js?v=20261112"></script>
+    <script src="js/theme.js?v=20261222"></script>
+    <script src="/js/lang.js?v=20261222" defer></script>
     
     <!-- Chart.js Library -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
@@ -829,87 +834,20 @@
     </footer>
     
     <!-- JavaScript -->
+    <script src="/js/kalk-core.js?v=20261222"></script>
     <script>
-        // Skattesatser per inntektsår. Kilder: Regjeringen, Skattesatser 2025, 2026 og 2027;
-        // 2027 = vedtatt av Stortinget i desember 2026 (Innst. 3 S (2026–2027)).
-        // Se også tax-rates-config.js (satsark) og tests/cases.json (fasit).
-        const TAX_RATES_BY_YEAR = {
-            2025: {
-                trinnskatt: [
-                    { threshold: 217400, rate: 0 },
-                    { threshold: 306050, rate: 0.017 },
-                    { threshold: 697150, rate: 0.040 },
-                    { threshold: 942400, rate: 0.137 },
-                    { threshold: 1410750, rate: 0.167 },
-                    { threshold: Infinity, rate: 0.177 }
-                ],
-                trygdeavgift: 0.077, trygdeavgiftNedreGrense: 99650, trygdeavgiftOpptrapping: 0.25,
-                skattAlminneligInntekt: 0.22, minstefradragRate: 0.46, minstefradragMax: 92000, personfradrag: 108550
-            },
-            2026: {
-                trinnskatt: [
-                    { threshold: 226100, rate: 0 },
-                    { threshold: 318300, rate: 0.017 },
-                    { threshold: 725050, rate: 0.040 },
-                    { threshold: 980100, rate: 0.137 },
-                    { threshold: 1467200, rate: 0.168 },
-                    { threshold: Infinity, rate: 0.178 }
-                ],
-                trygdeavgift: 0.076, trygdeavgiftNedreGrense: 99650, trygdeavgiftOpptrapping: 0.25,
-                skattAlminneligInntekt: 0.22, minstefradragRate: 0.46, minstefradragMax: 95700, personfradrag: 114540
-            },
-            2027: {
-                trinnskatt: [
-                    { threshold: 235150, rate: 0 },
-                    { threshold: 331050, rate: 0.017 },
-                    { threshold: 754050, rate: 0.040 },
-                    { threshold: 1019300, rate: 0.137 },
-                    { threshold: 1525900, rate: 0.169 },
-                    { threshold: Infinity, rate: 0.179 }
-                ],
-                trygdeavgift: 0.075, trygdeavgiftNedreGrense: 99650, trygdeavgiftOpptrapping: 0.25,
-                skattAlminneligInntekt: 0.22, minstefradragRate: 0.46, minstefradragMax: 99550, personfradrag: 121155
-            }
-        };
-        let TAX_YEAR = 2027;
-        let TAX_RATES = TAX_RATES_BY_YEAR[TAX_YEAR];
-
-        // Trygdeavgift: ingen avgift under nedre grense, og maks 25 % av inntekten over grensen
-        function calculateTrygdeavgift(income, rate, nedreGrense, opptrapping) {
-            if (income <= nedreGrense) return 0;
-            return Math.min(income * rate, (income - nedreGrense) * opptrapping);
-        }
+        // Satsene og regnestykket ligger i js/kalk-core.js, felles for alle språkversjoner.
+        const TAX_RATES_BY_YEAR = KalkCore.TAX_RATES_BY_YEAR;
+        let TAX_YEAR = KalkCore.DEFAULT_TAX_YEAR;
+        let TAX_RATES = KalkCore.rates(TAX_YEAR);
 
         function formatNumber(num) {
             return Math.round(num).toLocaleString('no-NO') + ' kr';
         }
 
-        function calculateTrinnskatt(income, rates) {
-            let trinnskatt = 0;
-            const brackets = (rates || TAX_RATES).trinnskatt;
-            
-            for (let i = 1; i < brackets.length; i++) {
-                const lowerThreshold = brackets[i - 1].threshold;
-                const upperThreshold = brackets[i].threshold;
-                const rate = brackets[i].rate;
-                
-                if (income > lowerThreshold) {
-                    const taxableInThisBracket = Math.min(income, upperThreshold) - lowerThreshold;
-                    trinnskatt += taxableInThisBracket * rate;
-                }
-            }
-            
-            return trinnskatt;
-        }
-
         // Samlet skatt for et inntektsår (brukes til sammenligningen med året før)
         function totalTaxForYear(year, income, extraDeductions) {
-            const r = TAX_RATES_BY_YEAR[year];
-            const minstefradrag = Math.min(income * r.minstefradragRate, r.minstefradragMax);
-            const alminnelig = Math.max(0, income - minstefradrag - (extraDeductions || 0));
-            const skattAlminnelig = Math.max(0, alminnelig - r.personfradrag) * r.skattAlminneligInntekt;
-            return skattAlminnelig + calculateTrinnskatt(income, r) +
-                calculateTrygdeavgift(income, r.trygdeavgift, r.trygdeavgiftNedreGrense, r.trygdeavgiftOpptrapping);
+            return KalkCore.skatt(income, extraDeductions, year).total;
         }
 
         function formatPercent(rate) {
@@ -918,7 +856,7 @@
 
         function calculateTax() {
             TAX_YEAR = Number(document.getElementById('taxYear').value) || 2027;
-            TAX_RATES = TAX_RATES_BY_YEAR[TAX_YEAR];
+            TAX_RATES = KalkCore.rates(TAX_YEAR);
             document.getElementById('labelMinstefradrag').textContent = 'Minstefradrag (46%, maks ' + TAX_RATES.minstefradragMax.toLocaleString('nb-NO') + ' kr)';
             document.getElementById('labelTrygdeavgift').textContent = 'Trygdeavgift (' + formatPercent(TAX_RATES.trygdeavgift) + ')';
             const income = parseFloat(document.getElementById('income').value) || 0;
@@ -929,13 +867,13 @@
                 return;
             }
             
-            const minstefradrag = Math.min(income * TAX_RATES.minstefradragRate, TAX_RATES.minstefradragMax);
-            const alminneligInntekt = Math.max(0, income - minstefradrag - extraDeductions);
-            const taxableAlminnelig = Math.max(0, alminneligInntekt - TAX_RATES.personfradrag);
-            const skattAlminnelig = taxableAlminnelig * TAX_RATES.skattAlminneligInntekt;
-            const trinnskatt = calculateTrinnskatt(income);
-            const trygdeavgift = calculateTrygdeavgift(income, TAX_RATES.trygdeavgift, TAX_RATES.trygdeavgiftNedreGrense, TAX_RATES.trygdeavgiftOpptrapping);
-            const totalSkatt = skattAlminnelig + trinnskatt + trygdeavgift;
+            const s = KalkCore.skatt(income, extraDeductions, TAX_YEAR);
+            const minstefradrag = s.minstefradrag;
+            const alminneligInntekt = s.alminnelig;
+            const skattAlminnelig = s.skattAlminnelig;
+            const trinnskatt = s.trinnskatt;
+            const trygdeavgift = s.trygdeavgift;
+            const totalSkatt = s.total;
             const nettoAar = income - totalSkatt;
             const nettoMaaned = nettoAar / 12;
             

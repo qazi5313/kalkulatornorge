@@ -33,7 +33,12 @@ function parseNumber(text) {
   return m ? Number(m[0].replace(',', '.')) : NaN;
 }
 
-const { cases } = JSON.parse(await readFile(join(ROOT, 'tests', 'cases.json'), 'utf8'));
+const { cases: baseCases } = JSON.parse(await readFile(join(ROOT, 'tests', 'cases.json'), 'utf8'));
+// Hver fasit kjøres også på den engelske og ukrainske versjonen av siden (samme regnekjerne, samme svar)
+const { PAGE_SLUGS, LANGS } = await import('../tools/i18n/pages.mjs');
+const cases = baseCases.flatMap((c) => [c, ...(PAGE_SLUGS[c.page]
+  ? LANGS.map((l) => ({ ...c, page: `${l}/${PAGE_SLUGS[c.page]}`, name: `${l.toUpperCase()}: ${c.name}` }))
+  : [])]);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 let failed = 0;
 
