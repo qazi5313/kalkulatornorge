@@ -12,12 +12,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Norske Kalkulatorer 2026 | Gratis beregningsverktøy</title>
-    <meta name="description" content="Gratis norske kalkulatorer for skatt, lønn, feriepenger, sykepenger, mva, prosent, strøm og mer. Raske beregninger med 2026-satser, uten registrering.">
+    <title>Norske kalkulatorer | Skatt 2027, lønn og feriepenger</title>
+    <meta name="description" content="Gratis norske kalkulatorer for skatt, lønn, feriepenger, sykepenger, mva, prosent, strøm og mer. Skatt med satsene for 2027 og 2026. Gratis, uten registrering.">
     <link rel="canonical" href="https://kalkulatornorge.no/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/">
-    <meta property="og:title" content="Norske Kalkulatorer 2026 | Gratis beregningsverktøy">
+    <meta property="og:title" content="Norske kalkulatorer | Skatt 2027, lønn og feriepenger">
     <meta property="og:description" content="Gratis kalkulatorer for skatt, lønn, feriepenger, sykepenger, mva, prosent, strøm og mer.">
     <meta property="og:locale" content="nb_NO">
     <script type="application/ld+json">
@@ -77,6 +77,9 @@
         /* Hero: app link next to the 2026 badge */
         .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-bottom: var(--space-8); }
         .hero-badges .hero-badge { margin-bottom: 0; }
+        .hero-badge--link { text-decoration: none; }
+        .hero-badge--link:hover { background: var(--color-primary-hover, var(--color-primary)); text-decoration: underline; text-underline-offset: 3px; }
+        .hero-badge--link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
         .hero-app-link { display: inline-flex; align-items: center; gap: var(--space-2); padding: calc(var(--space-2) - 1px) var(--space-5); border: 1px solid var(--color-primary); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-primary); font-size: var(--text-sm); font-weight: 600; text-decoration: none; transition: background var(--transition-fast); }
         .hero-app-link:hover { background: var(--color-primary-light); }
         /* App promo (Google Play) */
@@ -149,14 +152,14 @@
     <section class="hero">
         <div class="container">
             <div class="hero-badges">
-                <span class="hero-badge">✨ Oppdatert med skatt for 2027</span>
+                <a class="hero-badge hero-badge--link" href="/guider/skattesatser-2027.html">✨ Nytt: skattesatsene for 2027</a>
                 <a class="hero-app-link" href="https://play.google.com/store/apps/details?id=no.kalkulatornorge.app&amp;referrer=utm_source%3Dkalkulatornorge%26utm_medium%3Dhero%26utm_campaign%3Dnettsted" target="_blank" rel="noopener">
                     <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 0.6C1.2 0.5 1.5 0.5 1.8 0.7L13.1 7.1C13.7 7.5 13.7 8.5 13.1 8.9L1.8 15.3C1.5 15.5 1.2 15.5 1 15.4C0.7 15.2 0.5 14.9 0.5 14.5V1.5C0.5 1.1 0.7 0.8 1 0.6Z"/></svg>
                     Ny Android-app – last ned
                 </a>
             </div>
-            <h1>Norske Kalkulatorer 2026</h1>
-            <p class="hero-subtitle">Gratis og enkle beregningsverktøy for skatt, lønn, feriepenger og mer</p>
+            <h1>Norske kalkulatorer</h1>
+            <p class="hero-subtitle">Gratis og enkle beregningsverktøy for skatt (2027 og 2026), lønn, feriepenger og mer</p>
             
             <!-- Feature Pills -->
             <div class="feature-pills">
@@ -232,8 +235,8 @@
                     <div class="stat-label">Gratis</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-number">2026</div>
-                    <div class="stat-label">Oppdatert</div>
+                    <div class="stat-number">2027</div>
+                    <div class="stat-label">Skattesatser</div>
                 </div>
             </div>
         </div>

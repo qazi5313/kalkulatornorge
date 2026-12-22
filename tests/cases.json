@@ -201,6 +201,58 @@
       "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
     },
     {
+      "page": "skatt.html",
+      "name": "Skatt 400 000 kr (2027, guide-eksempel)",
+      "set": {
+        "taxYear": "2027",
+        "income": 400000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 73833
+      },
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
+    },
+    {
+      "page": "skatt.html",
+      "name": "Skatt 800 000 kr (2027, guide-eksempel)",
+      "set": {
+        "taxYear": "2027",
+        "income": 800000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 212290
+      },
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %."
+    },
+    {
+      "page": "skatt.html",
+      "name": "Skatt 400 000 kr (2026, guide-eksempel)",
+      "set": {
+        "taxYear": "2026",
+        "income": 400000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 76983
+      },
+      "kilde": "Skatteetaten trinnskatt 2026; Regjeringen skattesatser 2026 (personfradrag 114 540, minstefradrag 46 % maks 95 700, trygdeavgift 7,6 %). Kryssjekk: Gratis Kalkulator viser 144 183 kr for 600 000 kr."
+    },
+    {
+      "page": "skatt.html",
+      "name": "Skatt 800 000 kr (2026, guide-eksempel)",
+      "set": {
+        "taxYear": "2026",
+        "income": 800000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 218653
+      },
+      "kilde": "Skatteetaten trinnskatt 2026; Regjeringen skattesatser 2026 (personfradrag 114 540, minstefradrag 46 % maks 95 700, trygdeavgift 7,6 %). Kryssjekk: Gratis Kalkulator viser 144 183 kr for 600 000 kr."
+    },
+    {
       "page": "brutto-netto.html",
       "name": "Brutto/netto 500 000 kr (2027)",
       "set": {
