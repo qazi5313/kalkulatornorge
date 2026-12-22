@@ -8,6 +8,10 @@
     <meta name="description" content="Gratis feriepengekalkulator for 2026. Beregn hvor mye du får i feriepenger med 10,2% eller 12% sats. Se feriepengegrunnlag, utbetalingstidspunkt og regler.">
     <meta name="keywords" content="feriepengekalkulator, feriepenger 2026, beregn feriepenger, feriepengesats, 10.2 prosent, 12 prosent feriepenger, feriepengegrunnlag">
     <link rel="canonical" href="https://kalkulatornorge.no/feriepenger.html">
+    <link rel="alternate" hreflang="nb" href="https://kalkulatornorge.no/feriepenger.html">
+    <link rel="alternate" hreflang="en" href="https://kalkulatornorge.no/en/holiday-pay.html">
+    <link rel="alternate" hreflang="uk" href="https://kalkulatornorge.no/uk/holiday-pay.html">
+    <link rel="alternate" hreflang="x-default" href="https://kalkulatornorge.no/feriepenger.html">
     
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -26,9 +30,10 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
-    <link rel="stylesheet" href="css/components.css?v=20261117">
+    <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
-    <script src="js/theme.js?v=20261112"></script>
+    <script src="js/theme.js?v=20261222"></script>
+    <script src="/js/lang.js?v=20261222" defer></script>
     
     <!-- Chart.js for visualizations -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
@@ -922,6 +927,7 @@
     </footer>
     
     <!-- JavaScript -->
+    <script src="/js/kalk-core.js?v=20261222"></script>
     <script>
         // ============================================
         // CONSTANTS
@@ -962,18 +968,10 @@
             }
             
             // Calculate base holiday pay
-            let basePay = salary * rate;
-            let bonusPay = 0;
-            let totalRate = rate;
-            
-            // Add 60+ bonus if applicable
-            // Tillegget for 60+ beregnes bare av feriepengegrunnlag opp til 6G (G = 136 549 kr fra 1. mai 2026)
-            if (over60) {
-                bonusPay = Math.min(salary, 819294) * 0.023;
-                totalRate = (basePay + bonusPay) / salary;
-            }
-            
-            const totalPay = basePay + bonusPay;
+            const f = KalkCore.feriepenger(salary, rate, over60);
+            const bonusPay = f.bonus;
+            const totalRate = f.totalRate;
+            const totalPay = f.total;
             const vacationDays = rate === 0.102 ? 25 : 30;
             
             // Update basic results
