@@ -1,49 +1,1100 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
+<!DOCTYPE html><html lang="uk"><head>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Податковий калькулятор Норвегії 2027 і 2026 – податок і зарплата на руки</title>
-    <meta name="description" content="Розрахуйте податок на дохід у Норвегії за 2027 і 2026 роки за ставками, ухваленими Стортингом. Із зарплати 600 000 kr у 2027 році податок становить 140 833 kr, на руки 38 264 kr на місяць.">
+    <title>Податковий калькулятор 2027 і 2026 – податок і зарплата на руки щомісяця</title>
+    <meta name="description" content="Із зарплати 600 000 kr податок у 2027 році становить 140 833 kr (144 183 kr у 2026), а на руки – 38 264 kr на місяць. Безкоштовний розрахунок за ухваленими ставками. Також як додаток.">
+    <meta name="keywords" content="skattekalkulator, skatt 2027, skatt 2026, trinnskatt, trygdeavgift, norsk skatt, skatteberegning">
     <link rel="canonical" href="https://kalkulatornorge.no/uk/tax-calculator.html">
     <link rel="alternate" hreflang="nb" href="https://kalkulatornorge.no/skatt.html">
     <link rel="alternate" hreflang="en" href="https://kalkulatornorge.no/en/tax-calculator.html">
     <link rel="alternate" hreflang="uk" href="https://kalkulatornorge.no/uk/tax-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://kalkulatornorge.no/skatt.html">
-
+    
+    <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Kalkulator">
+    <meta name="apple-mobile-web-app-title" content="Калькулятор">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/site.webmanifest">
-
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
-    <link rel="stylesheet" href="/css/i18n.css?v=20261222">
+    <link rel="stylesheet" href="/css/skatt-forklaring.css?v=20261222">
     <script src="/js/theme.js?v=20261222"></script>
-    <script src="/js/lang.js?v=20261222" defer></script>
-
-    <meta property="og:title" content="Податковий калькулятор Норвегії 2027 і 2026 – податок і зарплата на руки">
-    <meta property="og:description" content="Розрахуйте податок на дохід у Норвегії за 2027 і 2026 роки за ставками, ухваленими Стортингом. Із зарплати 600 000 kr у 2027 році податок становить 140 833 kr, на руки 38 264 kr на місяць.">
+    <script src="/js/lang.js?v=20261222" defer=""></script>
+    
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer=""></script>
+    
+    <!-- jsPDF Library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer=""></script>
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Податковий калькулятор 2027 і 2026 – податок і зарплата на руки | Kalkulatornorge.no">
+    <meta property="og:description" content="Дізнайтеся, скільки податку ви сплачуєте у 2027 і 2026 роках і скільки отримуєте щомісяця. Прогресивний податок, соцстрахування й податок на загальний дохід за ставками Skatteetaten.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/uk/tax-calculator.html">
     <meta property="og:locale" content="uk_UA">
-    <meta property="og:site_name" content="Kalkulatornorge.no">
+    
+    <style>
+        .form-input { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; }
+        .form-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+        .results-table tr.tax-row td { background: rgba(196, 83, 58, 0.04); }
+        .results-table tr.tax-row td:last-child { color: var(--color-primary); }
+        .results-table tr.subtotal td { font-weight: 600; background: var(--color-background); border-top: 2px solid var(--color-border); }
+        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
+        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+        .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
+        .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+        @media (max-width: 480px) {
+            .results-total { flex-direction: column; text-align: center; gap: 16px; }
+            .total-value { font-size: 1.75rem; }
+        }
+        .info-box-header svg { color: var(--color-primary); }
+        .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
+        .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
+        .info-box a { color: var(--color-primary); text-decoration: none; }
+        .info-box a:hover { text-decoration: underline; }
+        .info-box ul { margin: 12px 0; padding-left: 20px; }
+        .info-box li { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 6px; }
+        .seo-content h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--color-text); margin: 24px 0 12px 0; }
+        .seo-content p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .seo-content a { color: var(--color-primary); text-decoration: none; }
+        .seo-content a:hover { text-decoration: underline; }
+        .callout { border-radius: 12px; padding: 20px 24px; margin: 24px 0; display: flex; gap: 16px; }
+        .callout-text { margin: 0; font-size: 0.9rem; }
+        .callout.tip { background: var(--color-success-bg); border-left: 4px solid var(--color-success); }
+        .callout.tip .callout-icon { color: var(--color-success); }
+        .callout.warning .callout-icon { color: var(--color-warning-text); }
+        .callout.info .callout-icon { color: var(--color-primary); }
+        .tax-visual-table { width: 100%; border-collapse: collapse; margin: 24px 0; background: var(--color-surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--color-border); }
+        .tax-visual-table th { background: var(--color-primary); color: white; padding: 14px 16px; text-align: left; font-weight: 600; font-size: 0.9rem; }
+        .tax-visual-table td { padding: 14px 16px; border-bottom: 1px solid var(--color-border); font-size: 0.9rem; }
+        .tax-visual-table tr:last-child td { border-bottom: none; }
+        .tax-visual-table .rate-badge { display: inline-block; background: var(--color-primary-light); color: var(--color-primary); padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
+        @media (max-width: 600px) { .tax-visual-table { display: block; overflow-x: auto; } }
+        .tax-visual-table tr:hover td { background: var(--color-background); }
+        .collapsible { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; margin: 16px 0; overflow: hidden; }
+        .collapsible-header { width: 100%; padding: 18px 24px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; text-align: left; }
+        .collapsible-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--color-text); display: flex; align-items: center; gap: 10px; }
+        .collapsible-icon { transition: transform 0.3s; color: var(--color-text-secondary); }
+        .collapsible-content { display: none; padding: 0 24px 24px 24px; }
+        .collapsible.open .collapsible-content { display: block; }
+        .collapsible-content p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.7; margin: 0 0 12px 0; }
+        .collapsible-content ul { margin: 12px 0; padding-left: 20px; }
+        .collapsible-content li { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 8px; line-height: 1.5; }
+        .related-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px; text-decoration: none; transition: all 0.2s; display: flex; align-items: flex-start; gap: 14px; }
+        .related-card-icon { width: 40px; height: 40px; background: var(--color-primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .related-card-icon svg { width: 20px; height: 20px; }
+        .related-card-text h4 { font-size: 0.95rem; font-weight: 600; color: var(--color-text); margin: 0 0 4px 0; }
+        .related-card-text p { font-size: 0.8rem; color: var(--color-text-secondary); margin: 0; }
+        .disclaimer p { margin: 0; color: var(--color-text); font-size: 0.9rem; }
+        .dropdown-btn:hover { border-color: var(--color-primary); background: var(--color-background); }
+        .dropdown-btn svg:last-child { transition: transform 0.2s; }
+        .dropdown-menu.open .dropdown-btn svg:last-child { transform: rotate(180deg); }
+        .dropdown-content { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s; z-index: 1000; max-height: 70vh; overflow-y: auto; }
+        .dropdown-menu.open .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-category { padding: 12px 16px 6px 16px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-secondary); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; text-decoration: none; color: var(--color-text); font-size: 0.9rem; transition: background 0.15s; }
+        .dropdown-item.active { background: var(--color-primary-light); color: var(--color-primary); font-weight: 500; }
+        .dropdown-item-icon svg { width: 14px; height: 14px; }
+        .dropdown-item.active .dropdown-item-icon { background: var(--color-primary); }
+        .dropdown-item.active .dropdown-item-icon svg path { fill: white; }
+        .calc-page .header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+        .calc-page .header-content { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+    </style>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Скільки податку із зарплати 500 000 kr?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Із зарплати 500 000 kr на рік ви сплачуєте близько 107 300 kr податку у 2027 році (110 600 kr у 2026), без урахування власних відрахувань. Це середня ставка близько 21,5% і приблизно 32 720 kr на руки щомісяця."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Що таке гранична ставка податку?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Гранична ставка – це податок, який ви сплачуєте з останньої заробленої крони. У Норвегії вона може сягати близько 47% для найвищих доходів. Для більшості звичайних працівників вона становить близько 34–43%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи сплачую я податок із відпускних?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так, відпускні – це оподатковуваний дохід. Але на практиці податок не утримують, коли виплачують відпускні (зазвичай у червні), бо податок уже розподілено на інші місяці."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body class="calc-page">
+    
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/uk/" class="logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="17" viewBox="0 0 18 15" fill="none">
+                            <path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="white"></path>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Kalkulatornorge.no</span>
+                </a>
+                
+                <!-- Dropdown Menu -->
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <button class="dropdown-btn" onclick="toggleDropdown()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Інші калькулятори
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-category">Робота й зарплата</div>
+                        <a href="/uk/tax-calculator.html" class="dropdown-item active">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 17 16" fill="none"><path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Податковий калькулятор
+                        </a>
+                        <a href="/uk/gross-to-net-salary.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 18 15" fill="none"><path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Зарплата брутто/нетто
+                        </a>
+                        <a href="/uk/holiday-pay.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 19 19" fill="none"><path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Відпускні
+                        </a>
+                        <a href="/uk/overtime-pay.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Понаднормові
+                        </a>
+                        <a href="/arbeidsgiveravgift.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 18 15" fill="none"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Внесок роботодавця (норвезькою)
+                        </a>
+                        
+                        <div class="dropdown-category">Домогосподарство</div>
+                        <a href="/stromkostnad.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 16 18" fill="none"><path d="M5.07715 4.44238H10.1543V0H11.8457V4.44238H15.2305V6.21973H14.3848V8.33496C14.3847 11.7866 11.8007 14.6321 8.46191 15.0488V17.7695H6.76953V15.0498C3.43037 14.6335 0.845797 11.7869 0.845703 8.33496V6.21973H0V4.44238H3.38477V0H5.07715V4.44238Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Вартість електроенергії (норвезькою)
+                        </a>
+                        <a href="/bilkostnad.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 20 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 5H20V7H19V15.5H16V13H4V15.5H1V7H0V5H3L5 0H15L17 5ZM5 8C4.44772 8 4 8.44772 4 9C4 9.55228 4.44772 10 5 10C5.55228 10 6 9.55228 6 9C6 8.44772 5.55228 8 5 8ZM15 8C14.4477 8 14 8.44772 14 9C14 9.55228 14.4477 10 15 10C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8ZM5 5H15L14 2H6L5 5Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Витрати на авто (норвезькою)
+                        </a>
+                        
+                        <div class="dropdown-category">Сім’я й здоров’я</div>
+                        <a href="/barnebidrag.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 16 18" fill="none"><path d="M1.5 15C2.32843 15 3 15.6716 3 16.5C3 17.3284 2.32843 18 1.5 18C0.671573 18 0 17.3284 0 16.5C0 15.6716 0.671573 15 1.5 15ZM12.5 15C13.3284 15 14 15.6716 14 16.5C14 17.3284 13.3284 18 12.5 18C11.6716 18 11 17.3284 11 16.5C11 15.6716 11.6716 15 12.5 15ZM16 6H14V14H0V7H12.5V4.5H16V6ZM8.5 6H0.5C0.5 2.68629 3.18629 0 6.5 0H8.5V6Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Аліменти (норвезькою)
+                        </a>
+                        <a href="/uk/sick-pay.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 18 16" fill="none"><path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Лікарняні
+                        </a>
+                        
+                        <div class="dropdown-category">Транспорт</div>
+                        <a href="/pendlerfradrag.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 20 14" fill="none"><path d="M16.5 5L20 5.5V12H17.8262C17.4141 13.1647 16.3059 14 15 14C13.6941 14 12.5859 13.1647 12.1738 12H7.80762C7.3955 13.1647 6.2873 14 4.98145 14C3.67559 14 2.56739 13.1647 2.15527 12H0V5H1.5L3.5 0H12.5L16.5 5ZM5.05664 9.6123C4.24394 9.6125 3.58516 10.2713 3.58496 11.084C3.58496 11.4303 3.70513 11.7486 3.90527 12H3.86621C3.95827 12.1026 4.06492 12.1913 4.18164 12.2656C4.42641 12.4473 4.72841 12.5566 5.05664 12.5566C5.86963 12.5566 6.5293 11.897 6.5293 11.084C6.5291 10.2712 5.86951 9.6123 5.05664 9.6123ZM15.0088 9.6123C14.1959 9.6123 13.5373 10.2712 13.5371 11.084C13.5371 11.897 14.1958 12.5566 15.0088 12.5566C15.8217 12.5566 16.4805 11.8969 16.4805 11.084C16.4803 10.2712 15.8216 9.61237 15.0088 9.6123ZM4 5H7.5V2H5L4 5ZM9 5H14L11.5 2H9V5Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Відрахування на дорогу (норвезькою)
+                        </a>
+                        <a href="/tilhengervekt.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 20 16" fill="none"><path d="M17 11H20V13H8.98145C8.98145 14.6569 7.6383 16 5.98145 16C4.32459 16 2.98145 14.6569 2.98145 13H0V0H17V11ZM5.98145 11.6211C5.21976 11.6211 4.60254 12.2383 4.60254 13C4.60254 13.7617 5.21976 14.3789 5.98145 14.3789C6.74313 14.3789 7.36035 13.7617 7.36035 13C7.36035 12.2383 6.74313 11.6211 5.98145 11.6211ZM2.98145 10H3.98145V2H2.98145V10ZM5.98145 10H6.98145V2H5.98145V10ZM8.98145 10H9.98145V2H8.98145V10ZM11.9814 10H12.9814V2H11.9814V10Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Вага причепа (норвезькою)
+                        </a>
+                        
+                        <div class="dropdown-category">Самозайняті</div>
+                        <a href="/timelonn-frilanser.html" class="dropdown-item">
+                            <span class="dropdown-item-icon">
+                                <svg viewBox="0 0 18 16" fill="none">
+                                <path d="M0 0H2V14H18V16H0V0ZM4 6H7V12H4V6ZM8 2H11V12H8V2ZM12 8H15V12H12V8Z" fill="#C4533A"></path></svg>
+                            </span>
+                            Погодинна ставка для фрилансерів (норвезькою)
+                        </a>
+                        <a href="/mva.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H16V18L13.33 16.5L10.67 18L8 16.5L5.33 18L2.67 16.5L0 18V0ZM3 4H13V5.6H3V4ZM3 7.6H13V9.2H3V7.6ZM3 11.2H9V12.8H3V11.2Z" fill="#C4533A"></path></svg></span>Калькулятор ПДВ (норвезькою)</a>
+                        <div class="dropdown-category">Побут</div>
+                        <a href="/prosent.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M13.3 1.4L14.6 2.7L2.7 14.6L1.4 13.3Z M4 1.4A2.6 2.6 0 1 1 4 6.6A2.6 2.6 0 1 1 4 1.4Z M12 9.4A2.6 2.6 0 1 1 12 14.6A2.6 2.6 0 1 1 12 9.4Z" fill="#C4533A"></path></svg></span>Калькулятор відсотків (норвезькою)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT -->
+    <main class="calc-container">
+        
+        <!-- Back Link -->
+        <a href="/uk/" class="back-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            Назад до всіх калькуляторів
+        </a>
+        
+        <!-- Calculator Header -->
+        <div class="calc-header">
+            <div class="calc-icon">
+                <svg viewBox="0 0 17 16" fill="none">
+                    <path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"></path>
+                </svg>
+            </div>
+            <h1>Податковий калькулятор 2027 і 2026</h1>
+            <p>Розрахуйте податок за ставками, ухваленими Стортингом · Оновлено зі ставками 2027 року <time datetime="2026-12-18">18 грудня 2026</time></p>
+        </div>
+        
+        <!-- Calculator Box -->
+        <div class="calc-box">
+            <div class="form-group">
+                <label class="form-label" for="taxYear">Рік доходу</label>
+                <select class="form-input" id="taxYear">
+                    <option value="2027" selected="">2027</option>
+                    <option value="2026">2026</option>
+                </select>
+                <span class="form-hint">Ставки 2027 року діють з 1 січня 2027. Оберіть 2026 для податку цього року й декларації наступної весни.</span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="income">Валовий річний дохід (kr)</label>
+                <input type="number" class="form-input" id="income" placeholder="напр. 550000" min="0" step="1000">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="deductions">Власні відрахування понад стандартне (kr)</label>
+                <input type="number" class="form-input" id="deductions" placeholder="Необов’язково" min="0" step="1000" value="0">
+                <span class="form-hint">Відсотки за кредитами, профспілкові внески, відрахування на дорогу тощо.</span>
+            </div>
+            
+            <button class="calc-btn" onclick="calculateTax()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="8" y1="10" x2="16" y2="10"></line>
+                    <line x1="8" y1="14" x2="12" y2="14"></line>
+                </svg>
+                Розрахувати податок
+            </button>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="results">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Опис</th>
+                            <th>Сума</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Валовий дохід</td>
+                            <td id="resultBrutto">0 kr</td>
+                        </tr>
+                        <tr>
+                            <td id="labelMinstefradrag">Стандартне відрахування (46%, макс. 99 550 kr)</td>
+                            <td id="resultMinstefradrag">0 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Неоподатковувана сума</td>
+                            <td id="resultPersonfradrag">0 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Власні відрахування</td>
+                            <td id="resultEgneFradrag">0 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Загальний дохід</td>
+                            <td id="resultAlminnelig">0 kr</td>
+                        </tr>
+                        <tr class="tax-row">
+                            <td>Прогресивний податок</td>
+                            <td id="resultTrinnskatt">0 kr</td>
+                        </tr>
+                        <tr class="tax-row">
+                            <td>Податок на загальний дохід (22%)</td>
+                            <td id="resultKommuneskatt">0 kr</td>
+                        </tr>
+                        <tr class="tax-row">
+                            <td id="labelTrygdeavgift">Внесок на соцстрахування (7,5%)</td>
+                            <td id="resultTrygdeavgift">0 kr</td>
+                        </tr>
+                        <tr class="subtotal">
+                            <td>Податок разом</td>
+                            <td id="resultTotalSkatt">0 kr</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="results-total">
+                    <div class="total-left">
+                        <div class="total-label">Зарплата на руки за рік</div>
+                        <div class="total-value" id="resultNettoAar">0 kr</div>
+                    </div>
+                    <div class="total-right">
+                        <div class="monthly-label">На місяць</div>
+                        <div class="monthly-value" id="resultNettoMaaned">0 kr</div>
+                    </div>
+                </div>
+                <!-- AD UNIT 1 GOES HERE -->
+                <div class="ad-container">
+                    <span class="ad-label">Реклама</span>
+                    <!-- Calculator - Below Results -->
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4100900262694764" data-ad-slot="6014935858" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+<!-- Add this right after your main tax result display -->
+<div id="tax-breakdown-section" class="tax-breakdown-container" style="display: none;">
+    <h3 style="font-family: 'Source Serif 4', serif; color: var(--color-primary); margin-top: 2rem; margin-bottom: 1rem;">
+        📊 Ваш податок детально
+    </h3>
+    <div style="max-width: 400px; margin: 0 auto; padding: 1.5rem; background: var(--color-surface); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <canvas id="taxBreakdownChart"></canvas>
+    </div>
+    <div id="breakdown-details" style="margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--color-text);">
+        <!-- Breakdown text will appear here -->
+    </div>
+
+    <!-- Action Buttons Section -->
+    <div id="action-buttons-section" class="share-bar">
+        <h3 class="share-bar-title">Поширити й зберегти</h3>
+        <div class="share-bar-actions">
+            <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Завантажити PDF</button>
+            <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Надіслати електронною поштою</button>
+        </div>
+        <p class="share-bar-hint">Поділіться калькулятором з іншими:</p>
+        <div class="share-bar-social">
+            <button type="button" class="share-btn" onclick="shareToX()">X</button>
+            <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
+            <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
+            <button type="button" class="share-btn" onclick="copyToClipboard()">Копіювати</button>
+        </div>
+    </div>
+</div>
+        
+        <!-- Hva betyr skatten for 2027 for deg? (tall fra js/kalk-core.js via js/skatt-forklaring.js) -->
+        <section class="skf" id="skatt-2027-for-deg" aria-labelledby="skf-tittel" data-t-more="Із зарплатою {lonn} ви отримуєте <strong>на {mnd} більше</strong> на місяць у 2027 році." data-t-less="Із зарплатою {lonn} ви отримуєте <strong>на {mnd} менше</strong> на місяць у 2027 році." data-t-sub-less="Це на {aar} менше податку на рік, ніж у 2026, за однакової зарплати в обидва роки." data-t-sub-more="Це на {aar} більше податку на рік, ніж у 2026, за однакової зарплати в обидва роки." data-t-bar="Із {lonn} вам залишається {behold}, а {skatt} іде на податок." data-t-hundred="З кожних 100 крон, які ви заробляєте, вам залишається <strong>{kr} крон</strong>." data-l-keep="Залишається вам" data-l-t22="Податок на загальний дохід (22 %)" data-l-tryg="Соцстрахування (7,5 %)" data-l-trinn="Прогресивний податок">
+            <h2 id="skf-tittel">Що означає податок 2027 року для вас?</h2>
+            <p class="lead">Оберіть зарплату, схожу на вашу. Розрахунок за ставками, ухваленими Стортингом.</p>
+            <div class="skf-card">
+                <fieldset class="skf-pick">
+                    <legend>Річна зарплата до податків</legend>
+                    <label><input type="radio" name="skf-lonn" value="300000"><span>300 000 kr</span></label>
+                    <label><input type="radio" name="skf-lonn" value="400000"><span>400 000 kr</span></label>
+                    <label><input type="radio" name="skf-lonn" value="500000" checked=""><span>500 000 kr</span></label>
+                    <label><input type="radio" name="skf-lonn" value="600000"><span>600 000 kr</span></label>
+                    <label><input type="radio" name="skf-lonn" value="800000"><span>800 000 kr</span></label>
+                    <label><input type="radio" name="skf-lonn" value="1000000"><span>1 000 000 kr</span></label>
+                </fieldset>
+                <p class="skf-answer" data-skf="answer" aria-live="polite">Із зарплатою 500 000 kr ви отримуєте <strong>на 271 kr більше</strong> на місяць у 2027 році.</p>
+                <p class="skf-sub" data-skf="sub">Це на 3 250 kr менше податку на рік, ніж у 2026, за однакової зарплати в обидва роки.</p>
+                <hr class="skf-rule">
+                <h3>Куди йде ваша зарплата?</h3>
+                <div class="skf-bar" data-skf="bar" role="img" aria-label="Із 500 000 kr вам залишається 392 667 kr, а 107 333 kr іде на податок."><i class="keep" style="width:78.5%"></i><i class="t22" style="width:12.3%"></i><i class="tryg" style="width:7.5%"></i><i class="trinn" style="width:1.7%"></i></div>
+                <ul class="skf-legend" data-skf="legend">
+                    <li><span class="dot" style="background:var(--skf-keep)"></span>Залишається вам<b>392 667 kr</b></li>
+                    <li><span class="dot" style="background:var(--skf-t22)"></span>Податок на загальний дохід (22 %)<b>61 445 kr</b></li>
+                    <li><span class="dot" style="background:var(--skf-tryg)"></span>Соцстрахування (7,5 %)<b>37 500 kr</b></li>
+                    <li><span class="dot" style="background:var(--skf-trinn)"></span>Прогресивний податок<b>8 388 kr</b></li>
+                </ul>
+                <p class="skf-hundred" data-skf="hundred">З кожних 100 крон, які ви заробляєте, вам залишається <strong>79 крон</strong>.</p>
+                <hr class="skf-rule">
+                <div class="skf-stairs">
+                    <div>
+                        <h3>Підвищення зарплати ніколи не зменшує суму на руки</h3>
+                        <p>Прогресивний податок (trinnskatt) має п’ять ступенів. Вища ставка діє лише для крон понад кожен ступінь, а не для всієї зарплати. Коли ви переходите ступінь, вищий податок сплачується лише з нових крон.</p>
+                        <p><a href="#income" data-skf="calc">Розрахуйте зі своєю зарплатою</a></p>
+                    </div>
+                    <svg viewBox="0 0 220 130" role="img" aria-label="П’ять ступенів прогресивного податку: 1,7, 4,0, 13,7, 16,9 і 17,9 відсотка"><rect x="0" y="110" width="42" height="18" rx="4"></rect><text x="21" y="104" text-anchor="middle">1,7&nbsp;%</text><rect x="44" y="88" width="42" height="40" rx="4"></rect><text x="65" y="82" text-anchor="middle">4,0&nbsp;%</text><rect x="88" y="66" width="42" height="62" rx="4"></rect><text x="109" y="60" text-anchor="middle">13,7&nbsp;%</text><rect x="132" y="44" width="42" height="84" rx="4"></rect><text x="153" y="38" text-anchor="middle">16,9&nbsp;%</text><rect x="176" y="22" width="42" height="106" rx="4"></rect><text x="197" y="16" text-anchor="middle">17,9&nbsp;%</text></svg>
+                </div>
+            </div>
+            <details class="skf-more">
+                <summary><span>Усі ставки на 2027 і 2026 роки <small>для тих, хто хоче подробиць</small></span></summary>
+                <div class="in">
+                    <table class="rt">
+                        <caption class="visually-hidden">Податкові ставки на 2026 і 2027 роки</caption>
+                        <colgroup><col><col><col class="c27"></colgroup>
+                        <thead><tr><th scope="col">Ставка або межа</th><th scope="col"><span class="yr">2026</span>цього року</th><th scope="col" class="c27"><span class="yr">2027</span>з 1 січ<span class="long">ня</span></th></tr></thead>
+                        <tbody>
+                            <tr class="g"><th scope="rowgroup" colspan="3">Податок і відрахування</th></tr>
+                            <tr><th scope="row">Податок на загальний дохід</th><td class="o">22&nbsp;%</td><td class="n">22&nbsp;%</td></tr>
+                            <tr><th scope="row">Неоподатковувана сума</th><td class="o">114 540 kr</td><td class="n"><span class="chg">+6&nbsp;615</span>121 155 kr</td></tr>
+                            <tr><th scope="row">Стандартне відрахування, макс. (зарплата)</th><td class="o">95 700 kr</td><td class="n"><span class="chg">+3&nbsp;850</span>99 550 kr</td></tr>
+                            <tr class="g"><th scope="rowgroup" colspan="3">Внесок на соцстрахування</th></tr>
+                            <tr><th scope="row">На зарплату</th><td class="o">7,6&nbsp;%</td><td class="n"><span class="chg">−0,1 п. п.</span>7,5&nbsp;%</td></tr>
+                            <tr><th scope="row">Без внеску до суми включно</th><td class="o">99 650 kr</td><td class="n">99 650 kr</td></tr>
+                            <tr class="g"><th scope="rowgroup" colspan="3">Прогресивний податок <span>ставка на дохід понад поріг</span></th></tr>
+                            <tr><th scope="row">Ступінь 1<span class="rate">1,7&nbsp;%</span></th><td class="o">226 100 kr</td><td class="n"><span class="chg">+9&nbsp;050</span>235 150 kr</td></tr>
+                            <tr><th scope="row">Ступінь 2<span class="rate">4,0&nbsp;%</span></th><td class="o">318 300 kr</td><td class="n"><span class="chg">+12&nbsp;750</span>331 050 kr</td></tr>
+                            <tr><th scope="row">Ступінь 3<span class="rate">13,7&nbsp;%</span></th><td class="o">725 050 kr</td><td class="n"><span class="chg">+29&nbsp;000</span>754 050 kr</td></tr>
+                            <tr><th scope="row">Ступінь 4<span class="rate"><s>16,8</s>16,9&nbsp;%</span></th><td class="o">980 100 kr</td><td class="n"><span class="chg">+39&nbsp;200</span>1 019 300 kr</td></tr>
+                            <tr><th scope="row">Ступінь 5<span class="rate"><s>17,8</s>17,9&nbsp;%</span></th><td class="o">1 467 200 kr</td><td class="n"><span class="chg">+58&nbsp;700</span>1 525 900 kr</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="skf-note">Стосується зарплати в податковому класі 1, без відрахування для Фіннмарку та без відрахування для молодих працівників. Сірі позначки показують зміну порівняно з 2026, а закреслена ставка – це ставка 2026 року.</p>
+                </div>
+            </details>
+        </section>
+        
+        <!-- ==================== -->
+        <!-- SEO CONTENT          -->
+        <!-- ==================== -->
+        <div class="seo-content">
+            
+            <h2>📊 Як розрахувати податок у 2027 році</h2>
+            
+            <p>Цікаво, скільки податку ви сплатите у 2027 році? Наш <strong>безкоштовний податковий калькулятор</strong> дає приблизний розрахунок за податковими ставками, які Стортинг ухвалив у грудні 2026. Можна також обрати 2026, щоб порахувати дохід цього року.</p>
+            <p><strong>Що змінюється у 2027 році:</strong> неоподатковувана сума зростає зі 114 540 до 121 155 kr, верхня межа стандартного відрахування – з 95 700 до 99 550 kr, внесок на соцстрахування із зарплати знижується з 7,6% до 7,5%, а пороги прогресивного податку зростають. Ставка на 4-му і 5-му ступенях зростає на 0,1 процентного пункту.</p>
+            
+            <div class="callout info">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div class="callout-content">
+                    <div class="callout-title">Прогресивна система оподаткування</div>
+                    <p class="callout-text">У Норвегії що більше ви заробляєте, то більшу частку сплачуєте як податок. Це забезпечує прогресивний податок (trinnskatt) із п’ятьма ставками.</p>
+                </div>
+            </div>
+            
+            <h2>🧩 З чого складається ваш податок?</h2>
+            
+            <!-- Collapsible: Trinnskatt -->
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+                        1. Прогресивний податок (trinnskatt)
+                    </span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Прогресивний податок означає, що люди з вищими доходами сплачують більшу частку. Ви <strong>не сплачуєте прогресивного податку</strong> з перших 235 150 крон, які заробляєте у 2027 році (226 100 kr у 2026).</p>
+                    <p>Із зарплати 600 000 kr прогресивний податок становить близько 12 400 kr у 2027 році (12 800 kr у 2026).</p>
+                </div>
+            </div>
+            
+            <!-- Collapsible: Skatt alminnelig inntekt -->
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        2. Податок на загальний дохід (22%)
+                    </span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Усі працівники сплачують <strong>фіксований податок 22%</strong> на загальний дохід (alminnelig inntekt). Його рахують після того, як із валового доходу віднімають стандартне відрахування й неоподатковувану суму.</p>
+                    <p>Цей податок розподіляється між муніципалітетом, фюльке (областю) і державою.</p>
+                </div>
+            </div>
+            
+            <!-- Collapsible: Trygdeavgift -->
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        3. Внесок на соцстрахування (7,5%)
+                    </span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Внесок на соцстрахування (trygdeavgift) фінансує державну систему страхування й дає вам право на:</p>
+                    <ul>
+                        <li>лікарняні, коли ви хворієте</li>
+                        <li>допомогу з безробіття, якщо втратите роботу</li>
+                        <li>пенсію в старшому віці</li>
+                        <li>допомогу батькам, коли народжується дитина</li>
+                    </ul>
+                    <p>Ставка становить <strong>7,5%</strong> для працівників віком від 17 до 69 років у 2027 році (7,6% у 2026). Якщо ваш дохід 99 650 kr або менше, внесок не сплачується.</p>
+                </div>
+            </div>
+            
+            <!-- Collapsible: Minstefradrag -->
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8M12 8v8"></path></svg>
+                        4. Стандартне відрахування (автоматично)
+                    </span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Стандартне відрахування (minstefradrag) автоматично отримують усі працівники. Воно зменшує ваш оподатковуваний дохід.</p>
+                    <ul>
+                        <li><strong>Ставка:</strong> 46% доходу від зарплати</li>
+                        <li><strong>Максимум:</strong> 99 550 kr у 2027 році (95 700 kr у 2026)</li>
+                        <li><strong>Неоподатковувана сума:</strong> 121 155 kr у 2027 році (114 540 kr у 2026), віднімається від загального доходу</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>💡 Як законно зменшити податок</h2>
+            
+            <div class="callout warning">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <div class="callout-content">
+                    <div class="callout-title">Варто знати</div>
+                    <p class="callout-text">Багато людей у Норвегії не користуються відрахуваннями, на які мають право. Перевірте, чи стосуються вас ці:</p>
+                </div>
+            </div>
+            
+            <!-- Collapsible: Fradrag -->
+            <div class="collapsible open" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="true">
+                    <span class="collapsible-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Поширені відрахування, на які ви можете мати право
+                    </span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <ul>
+                        <li><strong>Відрахування на дорогу:</strong> Далеко до роботи? Витрати на дорогу понад 12 000 kr на рік дають відрахування. <a href="/pendlerfradrag.html">Розрахувати тут (норвезькою) →</a></li>
+                        <li><strong>Профспілкові внески:</strong> Відрахування до 8 950 kr у 2027 році (8 700 kr у 2026)</li>
+                        <li><strong>BSU (до 34 років):</strong> До 27 500 kr дають податкову знижку 10%</li>
+                        <li><strong>Відсотки за кредитами:</strong> Відсотки за іпотекою дають відрахування 22%</li>
+                        <li><strong>Відрахування на догляд за дітьми:</strong> Витрати на дитячий садок і продовжений день (SFO)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>❓ Поширені запитання</h2>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">Скільки податку із зарплати 500 000 kr?</span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Із зарплати 500 000 kr на рік ви сплачуєте близько <strong>107 300 kr</strong> податку у 2027 році (110 600 kr у 2026), без урахування власних відрахувань. Це середня ставка близько 21,5% і приблизно 32 720 kr на руки щомісяця.</p>
+                </div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">Що таке гранична ставка податку?</span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Гранична ставка – це податок, який ви сплачуєте з <em>останньої</em> крони, яку заробляєте. У Норвегії гранична ставка може сягати близько <strong>47%</strong> для найвищих доходів. Для більшості звичайних працівників вона становить близько 34–43%.</p>
+                </div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <span class="collapsible-title">Чи сплачую я податок із відпускних?</span>
+                    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Так, відпускні – це оподатковуваний дохід. Але на практиці податок не утримують, коли виплачують відпускні (зазвичай у червні), бо податок уже розподілено на інші місяці.</p>
+                    <p><a href="/uk/holiday-pay.html">Детальніше про відпускні →</a></p>
+                </div>
+            </div>
+            
+            <a class="guide-teaser" href="/guider/skattesatser-2027.html">
+                <div><small>Посібник (норвезькою)</small><span>Податкові ставки 2027: що змінюється для вас</span></div>
+            </a>
+
+            <!-- Kilder og sist oppdatert -->
+            <section class="sources-box" aria-labelledby="kilder-tittel">
+                <div class="sources-box-header">
+                    <h2 id="kilder-tittel">Джерела</h2>
+                    <span class="sources-updated">Ставки на 2027 і 2026 роки · востаннє перевірено <time datetime="2026-12-18">18 грудня 2026</time></span>
+                </div>
+                <ul>
+                <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?p=200450" target="_blank" rel="noopener">Стортинг: рішення про податки й збори 2027 (норвезькою)</a> – ставки на 2027 рік, ухвалені 14 грудня 2026</li>
+                <li><a href="https://www.skatteetaten.no/satser/trinnskatt/" target="_blank" rel="noopener">Skatteetaten: прогресивний податок (норвезькою)</a> – ступені й ставки</li>
+                <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/" target="_blank" rel="noopener">Уряд Норвегії: податкові ставки 2027 (норвезькою)</a> – ставки після бюджетної угоди, ухвалені Стортингом у грудні 2026</li>
+                <li><a href="https://www.skatteetaten.no/en/rettskilder/type/uttalelser/uttalelser/forskuddsutskrivingen-2026/" target="_blank" rel="noopener">Skatteetaten: попередній розрахунок податку 2026</a> – основні податкові ставки на 2026 рік</li>
+                <li><a href="https://www.skatteetaten.no/person/skatt/skattekort/skatteberegning/" target="_blank" rel="noopener">Skatteetaten: як розраховується податок (норвезькою)</a> – як рахують податок</li>
+                </ul>
+                <p class="sources-box-footer">Kalkulatornorge.no не пов’язаний зі Skatteetaten, NAV чи іншими державними установами, а результати є приблизними. Знайшли помилку? <a href="/kontakt.html">Повідомте нам</a> · <a href="/om-oss.html">Як створюються калькулятори</a></p>
+            </section>
+
+            <h2>🔗 Пов’язані калькулятори</h2>
+            
+            <div class="related-grid">
+                <a href="/uk/gross-to-net-salary.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 18 15" fill="none"><path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"></path></svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Калькулятор брутто/нетто</h4>
+                        <p>Скільки ви отримаєте після податків</p>
+                    </div>
+                </a>
+                <a href="/uk/holiday-pay.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 19 19" fill="none"><path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"></path></svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Калькулятор відпускних</h4>
+                        <p>Розрахуйте відпускні за 2026 рік</p>
+                    </div>
+                </a>
+                <a href="/pendlerfradrag.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 20 14" fill="none"><path d="M16.5 5L20 5.5V12H17.8262C17.4141 13.1647 16.3059 14 15 14C13.6941 14 12.5859 13.1647 12.1738 12H7.80762C7.3955 13.1647 6.2873 14 4.98145 14C3.67559 14 2.56739 13.1647 2.15527 12H0V5H1.5L3.5 0H12.5L16.5 5ZM5.05664 9.6123C4.24394 9.6125 3.58516 10.2713 3.58496 11.084C3.58496 11.4303 3.70513 11.7486 3.90527 12H3.86621C3.95827 12.1026 4.06492 12.1913 4.18164 12.2656C4.42641 12.4473 4.72841 12.5566 5.05664 12.5566C5.86963 12.5566 6.5293 11.897 6.5293 11.084C6.5291 10.2712 5.86951 9.6123 5.05664 9.6123ZM15.0088 9.6123C14.1959 9.6123 13.5373 10.2712 13.5371 11.084C13.5371 11.897 14.1958 12.5566 15.0088 12.5566C15.8217 12.5566 16.4805 11.8969 16.4805 11.084C16.4803 10.2712 15.8216 9.61237 15.0088 9.6123ZM4 5H7.5V2H5L4 5ZM9 5H14L11.5 2H9V5Z" fill="#C4533A"></path></svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Відрахування на дорогу (норвезькою)</h4>
+                        <p>Відрахування на довгу дорогу до роботи</p>
+                    </div>
+                </a>
+                <a href="/uk/overtime-pay.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"></path></svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Калькулятор понаднормових</h4>
+                        <p>Розрахуйте оплату понаднормових</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="disclaimer">
+                <p><strong>Важливо:</strong> Цей калькулятор дає приблизний розрахунок за стандартними правилами. Для точного розрахунку податку скористайтеся <a href="https://www.skatteetaten.no/person/skatt/skattekort/skatteberegning/" target="_blank" rel="noopener">офіційним калькулятором Skatteetaten</a> або зверніться до сертифікованого бухгалтера.</p>
+            </div>
+            <!-- AD UNIT 2 GOES HERE -->
+            <div class="ad-container">
+                <span class="ad-label">Реклама</span>
+                <!-- Calculator - Bottom Page -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4100900262694764" data-ad-slot="7800443206" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </div>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="/uk/" class="footer-link">Усі калькулятори</a>
+                <a href="/guider/" class="footer-link">Посібники (норвезькою)</a>
+                <a href="/om-oss.html" class="footer-link">Про нас</a>
+                <a href="/kontakt.html" class="footer-link">Контакти</a>
+                <a href="/personvern.html" class="footer-link">Конфіденційність</a>
+                <a href="https://github.com/qazi5313/kalkulatornorge" class="footer-link">GitHub</a>
+            </div>
+            <p class="footer-copyright">© 2026 Kalkulatornorge.no – зроблено з <span class="heart">❤️</span> для людей у Норвегії</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="/js/kalk-core.js?v=20261222"></script>
+    <script src="/js/skatt-forklaring.js?v=20261222" defer=""></script>
+    <script>
+        // Satsene og regnestykket ligger i js/kalk-core.js, felles for alle språkversjoner.
+        const TAX_RATES_BY_YEAR = KalkCore.TAX_RATES_BY_YEAR;
+        let TAX_YEAR = KalkCore.DEFAULT_TAX_YEAR;
+        let TAX_RATES = KalkCore.rates(TAX_YEAR);
+
+        function formatNumber(num) {
+            return Math.round(num).toLocaleString('no-NO') + ' kr';
+        }
+
+        // Samlet skatt for et inntektsår (brukes til sammenligningen med året før)
+        function totalTaxForYear(year, income, extraDeductions) {
+            return KalkCore.skatt(income, extraDeductions, year).total;
+        }
+
+        function formatPercent(rate) {
+            return (Math.round(rate * 1000) / 10).toLocaleString('nb-NO') + '%';
+        }
+
+        function calculateTax() {
+            TAX_YEAR = Number(document.getElementById('taxYear').value) || 2027;
+            TAX_RATES = KalkCore.rates(TAX_YEAR);
+            document.getElementById('labelMinstefradrag').textContent = 'Стандартне відрахування (46%, макс. ' + TAX_RATES.minstefradragMax.toLocaleString('nb-NO') + ' kr)';
+            document.getElementById('labelTrygdeavgift').textContent = 'Внесок на соцстрахування (' + formatPercent(TAX_RATES.trygdeavgift) + ')';
+            const income = parseFloat(document.getElementById('income').value) || 0;
+            const extraDeductions = parseFloat(document.getElementById('deductions').value) || 0;
+            
+            if (income <= 0) {
+                alert('Введіть, будь ласка, правильний річний дохід');
+                return;
+            }
+            
+            const s = KalkCore.skatt(income, extraDeductions, TAX_YEAR);
+            const minstefradrag = s.minstefradrag;
+            const alminneligInntekt = s.alminnelig;
+            const skattAlminnelig = s.skattAlminnelig;
+            const trinnskatt = s.trinnskatt;
+            const trygdeavgift = s.trygdeavgift;
+            const totalSkatt = s.total;
+            const nettoAar = income - totalSkatt;
+            const nettoMaaned = nettoAar / 12;
+            
+            document.getElementById('resultBrutto').textContent = formatNumber(income);
+            document.getElementById('resultMinstefradrag').textContent = '-' + formatNumber(minstefradrag);
+            document.getElementById('resultPersonfradrag').textContent = '-' + formatNumber(TAX_RATES.personfradrag);
+            document.getElementById('resultEgneFradrag').textContent = extraDeductions > 0 ? '-' + formatNumber(extraDeductions) : '0 kr';
+            document.getElementById('resultAlminnelig').textContent = formatNumber(alminneligInntekt);
+            document.getElementById('resultTrinnskatt').textContent = formatNumber(trinnskatt);
+            document.getElementById('resultKommuneskatt').textContent = formatNumber(skattAlminnelig);
+            document.getElementById('resultTrygdeavgift').textContent = formatNumber(trygdeavgift);
+            document.getElementById('resultTotalSkatt').textContent = formatNumber(totalSkatt);
+            document.getElementById('resultNettoAar').textContent = formatNumber(nettoAar);
+            document.getElementById('resultNettoMaaned').textContent = formatNumber(nettoMaaned);
+            
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('tax-breakdown-section').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Sammenligning med året før (2027 mot 2026, eller 2026 mot 2025)
+            const tax2025 = totalTaxForYear(TAX_YEAR - 1, income, extraDeductions);
+            const difference = totalSkatt - tax2025;
+            const percentChange = ((difference / tax2025) * 100).toFixed(1);
+
+            // Add chart visualization
+            showTaxBreakdown(skattAlminnelig, trinnskatt, trygdeavgift, tax2025, difference, percentChange, income, totalSkatt);
+            
+        }
+
+        // Dropdown toggle
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('dropdownMenu');
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+
+        // Collapsible sections
+        function toggleCollapsible(element) {
+            // Only the question line opens/closes the box; clicks inside the answer do nothing
+            var e = window.event;
+            if (e && e.target && e.target.closest && !e.target.closest('.collapsible-header')) return;
+            var isOpen = element.classList.toggle('open');
+            var header = element.querySelector('.collapsible-header');
+            if (header) header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        // Enter key to calculate
+        document.getElementById('income').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateTax();
+        });
+        document.getElementById('deductions').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateTax();
+        });
+        document.getElementById('taxYear').addEventListener('change', function() {
+            if (document.getElementById('results').style.display === 'block') calculateTax();
+        });
+
+        // Chart visualization function
+        function showTaxBreakdown(kommuneskatt, trinnskatt, trygdeavgift, tax2025, difference, percentChange, income, totalSkatt) {
+            // Destroy existing chart if it exists
+            if (window.taxChart) {
+                window.taxChart.destroy();
+            }
+            
+            // Create the chart
+            const ctx = document.getElementById('taxBreakdownChart').getContext('2d');
+            window.taxChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Kommuneskatt', 'Trinnskatt', 'Trygdeavgift'],
+                    datasets: [{
+                        data: [kommuneskatt, trinnskatt, trygdeavgift],
+                        backgroundColor: KalkTheme.segmentColor,
+                        borderWidth: 2,
+                        borderColor: KalkTheme.surfaceColor
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 13
+                                },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#333',
+                            titleFont: {
+                                family: "'Inter', sans-serif",
+                                size: 14
+                            },
+                            bodyFont: {
+                                family: "'Inter', sans-serif",
+                                size: 13
+                            },
+                            padding: 12,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return label + ': ' + value.toLocaleString('nb-NO') + ' kr (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Add text breakdown below chart
+            const totalTax = kommuneskatt + trinnskatt + trygdeavgift;
+            const breakdownHTML = `
+                <div style="text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;">
+                    <div style="margin-bottom: 0.5rem;">
+                        <strong>Податок на загальний дохід:</strong> ${kommuneskatt.toLocaleString('nb-NO')} kr 
+                        <span style="color: var(--color-text-secondary);">(${((kommuneskatt/totalTax)*100).toFixed(1)}%)</span>
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <strong>Прогресивний податок:</strong> ${trinnskatt.toLocaleString('nb-NO')} kr 
+                        <span style="color: var(--color-text-secondary);">(${((trinnskatt/totalTax)*100).toFixed(1)}%)</span>
+                    </div>
+                    <div>
+                        <strong>Соцстрахування:</strong> ${trygdeavgift.toLocaleString('nb-NO')} kr 
+                        <span style="color: var(--color-text-secondary);">(${((trygdeavgift/totalTax)*100).toFixed(1)}%)</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('breakdown-details').innerHTML = breakdownHTML;
+
+            // Add year-over-year comparison
+            const comparisonHTML = `<div style="margin-top: 1.5rem; padding: 1rem; background: ${difference > 0 ? 'var(--color-error-bg)' : 'var(--color-success-bg)'}; border-left: 4px solid ${difference > 0 ? 'var(--color-primary)' : 'var(--color-success)'}; border-radius: 4px;">
+                <strong style="color: ${difference > 0 ? 'var(--color-primary)' : 'var(--color-success)'}; font-family: Inter, sans-serif;">
+                    ${difference > 0 ? 'Вищий податок у ' + TAX_YEAR : 'Нижчий податок у ' + TAX_YEAR} ніж у ${TAX_YEAR - 1} (той самий дохід)
+                </strong>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary); font-family: Inter, sans-serif;">
+                    ${TAX_YEAR - 1}: ${Math.round(tax2025).toLocaleString('nb-NO')} kr | ${TAX_YEAR}: ${Math.round(kommuneskatt + trinnskatt + trygdeavgift).toLocaleString('nb-NO')} kr
+                    <br><strong>${difference > 0 ? '+' : ''}${Math.round(difference).toLocaleString('nb-NO')} kr (${percentChange}%)</strong>
+                </p>
+            </div>`;
+            document.getElementById('breakdown-details').innerHTML += comparisonHTML;
+
+        }
+
+        function downloadPDF() {
+            const income = parseFloat(document.getElementById('income').value) || 0;
+            const brutto = document.getElementById('resultBrutto').textContent;
+            const trinnskatt = document.getElementById('resultTrinnskatt').textContent;
+            const kommuneskatt = document.getElementById('resultKommuneskatt').textContent;
+            const trygdeavgift = document.getElementById('resultTrygdeavgift').textContent;
+            const totalSkatt = document.getElementById('resultTotalSkatt').textContent;
+            const nettoAar = document.getElementById('resultNettoAar').textContent;
+            const nettoMaaned = document.getElementById('resultNettoMaaned').textContent;
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Set title
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.text('Податковий калькулятор ' + TAX_YEAR + ' – результат', 20, 20);
+            
+            // Add date
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.text('Створено: ' + new Date().toLocaleDateString('nb-NO'), 20, 30);
+            
+            // Add results
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(11);
+            let yPosition = 45;
+            
+            doc.text('ДОХІД І ВІДРАХУВАННЯ:', 20, yPosition);
+            yPosition += 8;
+            doc.text('Валовий дохід: ' + brutto, 25, yPosition);
+            yPosition += 8;
+            
+            doc.text('ПОДАТОК:', 20, yPosition);
+            yPosition += 8;
+            doc.text('Прогресивний податок: ' + trinnskatt, 25, yPosition);
+            yPosition += 8;
+            doc.text('Податок на загальний дохід: ' + kommuneskatt, 25, yPosition);
+            yPosition += 8;
+            doc.text('Соцстрахування: ' + trygdeavgift, 25, yPosition);
+            yPosition += 8;
+            
+            doc.setFont('helvetica', 'bold');
+            doc.text('Податок разом: ' + totalSkatt, 25, yPosition);
+            yPosition += 12;
+            
+            doc.setFont('helvetica', 'normal');
+            doc.text('ДОХІД НА РУКИ:', 20, yPosition);
+            yPosition += 8;
+            doc.text('На рік: ' + nettoAar, 25, yPosition);
+            yPosition += 8;
+            doc.text('На місяць: ' + nettoMaaned, 25, yPosition);
+            
+            // Add footer
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.text('Розраховано на Kalkulatornorge.no', 20, doc.internal.pageSize.height - 10);
+            
+            // Download
+            doc.save('skattekalkulator-' + TAX_YEAR + '.pdf');
+        }
+
+        // Social Sharing Functions
+        function shareToX() {
+            const text = 'Я розрахував(-ла) свій податок на ' + TAX_YEAR + ' на Kalkulatornorge.no – безкоштовно й просто!';
+            const url = 'https://kalkulatornorge.no/skatt.html';
+            const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+            window.open(xUrl, '_blank');
+        }
+
+        function shareToFacebook() {
+            const url = 'https://kalkulatornorge.no/skatt.html';
+            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+            window.open(facebookUrl, '_blank');
+        }
+
+        function shareToLinkedIn() {
+            const text = 'Я розрахував(-ла) свій податок на ' + TAX_YEAR + ' на Kalkulatornorge.no';
+            const url = 'https://kalkulatornorge.no/skatt.html';
+            const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+            window.open(linkedinUrl, '_blank');
+        }
+
+        function copyToClipboard() {
+            const text = 'Розрахуйте свій податок на 2027 рік на Kalkulatornorge.no – безкоштовно й просто! https://kalkulatornorge.no/uk/tax-calculator.html';
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Текст скопійовано в буфер обміну!');
+            }).catch(err => {
+                console.error('Не вдалося скопіювати:', err);
+            });
+        }
+
+        // Email Results Function
+        function emailResults() {
+    const brutto = document.getElementById('resultBrutto').textContent;
+    const trinnskatt = document.getElementById('resultTrinnskatt').textContent;
+    const kommuneskatt = document.getElementById('resultKommuneskatt').textContent;
+    const trygdeavgift = document.getElementById('resultTrygdeavgift').textContent;
+    const totalSkatt = document.getElementById('resultTotalSkatt').textContent;
+    const nettoAar = document.getElementById('resultNettoAar').textContent;
+    const nettoMaaned = document.getElementById('resultNettoMaaned').textContent;
+
+    const emailContent = 
+        'Розрахунок податку ' + TAX_YEAR + '\n\n' +
+        'Валовий дохід: ' + brutto + '\n\n' +
+        'ПОДАТОК:\n' +
+        'Прогресивний податок: ' + trinnskatt + '\n' +
+        'Податок на загальний дохід: ' + kommuneskatt + '\n' +
+        'Соцстрахування: ' + trygdeavgift + '\n' +
+        'Податок разом: ' + totalSkatt + '\n\n' +
+        'ДОХІД НА РУКИ:\n' +
+        'На рік: ' + nettoAar + '\n' +
+        'На місяць: ' + nettoMaaned + '\n\n' +
+        'Розраховано на Kalkulatornorge.no\nhttps://kalkulatornorge.no/uk/tax-calculator.html';
+
+    // Show modal with email content
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000;';
+    
+    modal.innerHTML = `
+        <div style="background: var(--color-surface); padding: 2rem; border-radius: 12px; max-width: 500px; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+            <h3 style="margin-top: 0; color: var(--color-primary); font-family: Source Serif 4, serif;">Ваш розрахунок податку</h3>
+            
+            <textarea readonly style="width: 100%; height: 300px; padding: 12px; border: 1px solid var(--color-border); border-radius: 6px; font-family: monospace; font-size: 0.9rem; resize: none;">${emailContent}</textarea>
+            
+            <div style="margin-top: 1rem; background: var(--color-background-alt); padding: 1rem; border-radius: 6px; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.5;">
+                <strong>Як надіслати лист:</strong><br>
+                1. Скопіюйте текст вище (або натисніть кнопку копіювання нижче)<br>
+                2. Відкрийте свою пошту (Gmail, Outlook тощо)<br>
+                3. Створіть новий лист<br>
+                4. Вставте текст<br>
+                5. Надішліть собі
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <button onclick="navigator.clipboard.writeText(\`${emailContent.replace(/`/g, '\\`')}\`); alert('Скопійовано в буфер обміну!'); document.querySelector('[data-modal-close]').click();" style="padding: 12px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif;">
+                    📋 Копіювати текст
+                </button>
+                <button data-modal-close onclick="this.closest('div').parentElement.parentElement.remove();" style="padding: 12px; background: var(--color-border); color: var(--color-text); border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif;">
+                    Закрити
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+}
+    </script>
+<!-- Schema Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Податковий калькулятор Норвегії 2027 і 2026",
-  "description": "Розрахуйте податок на дохід у Норвегії за 2027 і 2026 роки за ставками, ухваленими Стортингом. Із зарплати 600 000 kr у 2027 році податок становить 140 833 kr, на руки 38 264 kr на місяць.",
+  "name": "Податковий калькулятор 2027 і 2026",
+  "description": "Розрахунок податку й зарплати на руки щомісяця за 2027 і 2026 роки за ухваленими ставками: прогресивний податок, соцстрахування й податок на загальний дохід.",
   "url": "https://kalkulatornorge.no/uk/tax-calculator.html",
+  "datePublished": "2025-10-11",
+  "dateModified": "2026-12-18",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "uk",
@@ -59,297 +1110,6 @@
   }
 }
     </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Скільки податку я сплачу із 600 000 kr у Норвегії?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "У 2027 році – 140 833 kr разом, це близько 23,5% зарплати. На руки залишається 38 264 kr на місяць. У 2026 році з тієї самої зарплати податок становить 144 183 kr."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Коли починають діяти ставки 2027 року?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "З 1 січня 2027. Роботодавець застосовує податкову картку на 2027 рік із першої зарплати в січні. Картка доступна на skatteetaten.no з 15 грудня 2026."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Чи інший податок для українців, які працюють у Норвегії?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Податок залежить від податкової картки, а не від громадянства. Якщо у вас звичайна податкова картка (skattekort), калькулятор показує ваш податок. Якщо ви працюєте в Норвегії недовго, вас можуть оподатковувати за схемою PAYE (kildeskatt) із фіксованою ставкою. Що діє у вашому випадку, підкаже Skatteetaten."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Чому зарплата щомісяця різна?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Калькулятор показує річний дохід на руки, поділений на 12. Насправді податок зазвичай розподіляється на 10,5 місяця: у червні, коли виплачують відпускні, податок не утримують, а в грудні утримують половину."
-      }
-    }
-  ]
-}
-    </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Усі калькулятори",
-      "item": "https://kalkulatornorge.no/uk/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Податковий калькулятор Норвегії 2027 і 2026",
-      "item": "https://kalkulatornorge.no/uk/tax-calculator.html"
-    }
-  ]
-}
-    </script>
-</head>
-<body class="calc-page" data-calc="skatt">
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="/uk/" class="logo">
-                    <div class="logo-icon">
-                        <svg width="20" height="17" viewBox="0 0 18 15" fill="none" aria-hidden="true"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="white"/></svg>
-                    </div>
-                    <span class="logo-text">Kalkulatornorge.no</span>
-                </a>
-                <nav class="nav-links" aria-label="Головне меню">
-                    <a href="/uk/" class="nav-link">Усі калькулятори</a>
-                    <a href="/" class="nav-link" hreflang="nb" lang="nb">Norsk</a>
-                </nav>
-            </div>
-        </div>
-    </header>
 
-    <main class="calc-container">
-        <a href="/uk/" class="back-link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Назад до всіх калькуляторів
-        </a>
 
-        <div class="calc-header">
-            <div class="calc-icon"><svg aria-hidden="true" viewBox="0 0 17 16" fill="none">
-                    <path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"/>
-                </svg></div>
-            <h1>Податковий калькулятор Норвегії 2027 і 2026</h1>
-            <p>Податок на дохід і зарплата на руки за ставками, ухваленими Стортингом · Оновлено <time datetime="2026-12-22">22 грудня 2026</time></p>
-        </div>
-
-        <div class="calc-box">
-            <div class="form-group">
-                <label class="form-label" for="taxYear">Рік доходу</label>
-                <select class="form-input" id="taxYear">
-                    <option value="2027" selected>2027</option>
-                    <option value="2026">2026</option>
-                </select>
-                <span class="form-hint">Ставки 2027 року діють з 1 січня 2027. Оберіть 2026 для доходу цього року й декларації наступної весни.</span>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="income">Валовий річний дохід (kr)</label>
-                <input type="number" inputmode="decimal" class="form-input" id="income" placeholder="напр. 550000" min="0" step="1000">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="deductions">Ваші власні відрахування понад стандартне (kr)</label>
-                <input type="number" inputmode="decimal" class="form-input" id="deductions" placeholder="Необов’язково" min="0" step="1000" value="0">
-                <span class="form-hint">Наприклад, відсотки за кредитами, профспілкові внески чи відрахування на дорогу до роботи.</span>
-            </div>
-            <button type="button" class="calc-btn">Розрахувати податок</button>
-
-            <div class="results-section" id="results" aria-live="polite">
-                <table class="results-table">
-                    <thead>
-                        <tr><th scope="col">Стаття</th><th scope="col">Сума</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Валовий дохід</td>
-                            <td id="resultBrutto">–</td>
-                        </tr>
-                        <tr>
-                            <td id="labelMinstefradrag">Стандартне відрахування (minstefradrag)</td>
-                            <td id="resultMinstefradrag">–</td>
-                        </tr>
-                        <tr>
-                            <td>Неоподатковувана сума (personfradrag)</td>
-                            <td id="resultPersonfradrag">–</td>
-                        </tr>
-                        <tr>
-                            <td>Ваші власні відрахування</td>
-                            <td id="resultEgneFradrag">–</td>
-                        </tr>
-                        <tr>
-                            <td>Загальний дохід (alminnelig inntekt)</td>
-                            <td id="resultAlminnelig">–</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td>Прогресивний податок (trinnskatt)</td>
-                            <td id="resultTrinnskatt">–</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td>Податок на загальний дохід (22%)</td>
-                            <td id="resultKommuneskatt">–</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td id="labelTrygdeavgift">Внесок на соцстрахування (trygdeavgift)</td>
-                            <td id="resultTrygdeavgift">–</td>
-                        </tr>
-                        <tr class="subtotal">
-                            <td>Податок разом</td>
-                            <td id="resultTotalSkatt">–</td>
-                        </tr>
-                        <tr>
-                            <td>Частка податку від валового доходу</td>
-                            <td id="resultProsent">–</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">На руки за рік</div>
-                        <div class="total-value" id="resultNettoAar">–</div>
-                    </div>
-                    <div class="total-right">
-                        <div class="monthly-label">На місяць</div>
-                        <div class="monthly-value" id="resultNettoMaaned">–</div>
-                    </div>
-                </div>
-                <p class="result-note" id="resultCompare"></p>
-            </div>
-        </div>
-
-        <article class="i18n-content">
-            <section>
-                <h2>Як працює податок на дохід у Норвегії</h2>
-                <p>Якщо ви живете й працюєте в Норвегії, податок із зарплати складається з трьох частин:</p>
-                <ul>
-                    <li><strong>22% податку на загальний дохід.</strong> Загальний дохід (<span lang="nb">alminnelig inntekt</span>) – це валовий дохід мінус відрахування. Кожен отримує стандартне відрахування (<span lang="nb">minstefradrag</span>) у розмірі 46% зарплати, але не більше певної суми, і неоподатковувану суму (<span lang="nb">personfradrag</span>).</li>
-                    <li><strong>Прогресивний податок (<span lang="nb">trinnskatt</span>).</strong> Податок на валовий дохід із п’ятьма ступенями. Вищу ставку ви платите лише з тієї частини доходу, що перевищує кожен поріг.</li>
-                    <li><strong>Внесок на соціальне страхування (<span lang="nb">trygdeavgift</span>).</strong> 7,5% валової зарплати у 2027 році (7,6% у 2026). Якщо ваш дохід 99 650 kr або менше, ви нічого не платите, і внесок ніколи не перевищує 25% доходу понад цю межу.</li>
-                </ul>
-                <p>Калькулятор розраховує податок на зарплату для податкових резидентів Норвегії (податковий клас 1). Він не враховує відрахування для Фіннмарку, відрахування для молодих працівників, податок на майно, а також податок на пенсію чи дохід від власного бізнесу.</p>
-            </section>
-            <section>
-                <h2>Податкові ставки на 2027 і 2026 роки</h2>
-                <table class="rate-table">
-                    <thead><tr><th scope="col">Ставка або межа</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Податок на загальний дохід</th><td>22%</td><td>22%</td></tr>
-                        <tr><th scope="row">Неоподатковувана сума</th><td>114 540 kr</td><td>121 155 kr</td></tr>
-                        <tr><th scope="row">Стандартне відрахування, макс.</th><td>95 700 kr</td><td>99 550 kr</td></tr>
-                        <tr><th scope="row">Соцстрахування, зарплата</th><td>7,6%</td><td>7,5%</td></tr>
-                        <tr><th scope="row">Trinnskatt, ступінь 1 (1,7%)</th><td>понад 226 100 kr</td><td>понад 235 150 kr</td></tr>
-                        <tr><th scope="row">Ступінь 2 (4,0%)</th><td>понад 318 300 kr</td><td>понад 331 050 kr</td></tr>
-                        <tr><th scope="row">Ступінь 3 (13,7%)</th><td>понад 725 050 kr</td><td>понад 754 050 kr</td></tr>
-                        <tr><th scope="row">Ступінь 4</th><td>16,8% понад 980 100 kr</td><td>16,9% понад 1 019 300 kr</td></tr>
-                        <tr><th scope="row">Ступінь 5</th><td>17,8% понад 1 467 200 kr</td><td>17,9% понад 1 525 900 kr</td></tr>
-                    </tbody>
-                </table>
-                <p>Приклад: із зарплатою 600 000 kr у 2027 році ви сплачуєте <span class="num">140 833 kr</span> податку, і на руки залишається <span class="num">38 264 kr</span> на місяць. За ставками 2026 року з тієї самої зарплати податок становить <span class="num">144 183 kr</span>.</p>
-            </section>
-            <section>
-                <h2>Норвезькі слова, які ви побачите</h2>
-                <dl class="glossary">
-                    <dt lang="nb">skattekort</dt><dd>Податкова картка. За нею роботодавець утримує податок із зарплати. Її можна знайти на skatteetaten.no.</dd>
-                    <dt lang="nb">skattemelding</dt><dd>Податкова декларація. Навесні ви перевіряєте й виправляєте її за попередній рік.</dd>
-                    <dt lang="nb">trinnskatt</dt><dd>Прогресивний податок на валовий дохід.</dd>
-                    <dt lang="nb">trygdeavgift</dt><dd>Внесок на соціальне страхування, з якого фінансується державна система страхування (folketrygden).</dd>
-                    <dt lang="nb">minstefradrag</dt><dd>Стандартне відрахування, нараховується автоматично.</dd>
-                    <dt lang="nb">personfradrag</dt><dd>Неоподатковувана сума, яку може заробити кожен.</dd>
-                </dl>
-            </section>
-            <section>
-                <h2>Запитання та відповіді</h2>
-                <details class="faq-item">
-                    <summary>Скільки податку я сплачу із 600 000 kr у Норвегії?</summary>
-                    <div class="faq-answer"><p>У 2027 році – 140 833 kr разом, це близько 23,5% зарплати. На руки залишається 38 264 kr на місяць. У 2026 році з тієї самої зарплати податок становить 144 183 kr.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>Коли починають діяти ставки 2027 року?</summary>
-                    <div class="faq-answer"><p>З 1 січня 2027. Роботодавець застосовує податкову картку на 2027 рік із першої зарплати в січні. Картка доступна на skatteetaten.no з 15 грудня 2026.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>Чи інший податок для українців, які працюють у Норвегії?</summary>
-                    <div class="faq-answer"><p>Податок залежить від податкової картки, а не від громадянства. Якщо у вас звичайна податкова картка (skattekort), калькулятор показує ваш податок. Якщо ви працюєте в Норвегії недовго, вас можуть оподатковувати за схемою PAYE (kildeskatt) із фіксованою ставкою. Що діє у вашому випадку, підкаже Skatteetaten.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>Чому зарплата щомісяця різна?</summary>
-                    <div class="faq-answer"><p>Калькулятор показує річний дохід на руки, поділений на 12. Насправді податок зазвичай розподіляється на 10,5 місяця: у червні, коли виплачують відпускні, податок не утримують, а в грудні утримують половину.</p></div>
-                </details>
-            </section>
-            <section class="sources">
-                <h2>Джерела</h2>
-                <ul>
-                    <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?p=200450" target="_blank" rel="noopener" hreflang="nb">Стортинг: рішення про податки й збори на 2027 рік</a> <span class="src-lang">(норвезькою)</span> – ухвалені ставки</li>
-                    <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/" target="_blank" rel="noopener" hreflang="nb">Уряд Норвегії: податкові ставки 2027</a> <span class="src-lang">(норвезькою)</span></li>
-                    <li><a href="https://www.skatteetaten.no/satser/trinnskatt/" target="_blank" rel="noopener" hreflang="nb">Skatteetaten: ставки trinnskatt</a> <span class="src-lang">(норвезькою)</span></li>
-                    <li><a href="https://www.skatteetaten.no/en/person/taxes/tax-calculator/" target="_blank" rel="noopener">Skatteetaten: податковий калькулятор (англійською)</a></li>
-                </ul>
-                <p class="disclaimer-text">Калькулятори дають приблизний розрахунок. Це не персональна податкова, юридична чи фінансова консультація. Свій податок перевіряйте в податковій картці (skattekort) та податковій декларації (skattemelding) на skatteetaten.no.</p>
-                <p><a href="/skatt.html" hreflang="nb" lang="nb">Les denne siden på norsk</a></p>
-            </section>
-        </article>
-
-        <section class="related">
-            <h2>Інші калькулятори українською</h2>
-            <div class="related-grid">
-                <a class="related-card" href="/uk/gross-to-net-salary.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 15" fill="none">
-                    <path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Зарплата брутто-нетто</strong><span>Скільки ви отримаєте на руки щомісяця.</span></span>
-                </a>
-                <a class="related-card" href="/uk/holiday-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 19 19" fill="none">
-                    <path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Відпускні (feriepenger)</strong><span>10,2% або 12% і доплата після 60 років.</span></span>
-                </a>
-                <a class="related-card" href="/uk/sick-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 16" fill="none">
-                    <path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Лікарняні (sykepenger)</strong><span>Скільки ви отримаєте і скільки платять роботодавець та NAV.</span></span>
-                </a>
-                <a class="related-card" href="/uk/overtime-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"/></svg></span>
-                    <span class="related-card-text"><strong>Понаднормові</strong><span>Ваша погодинна ставка з доплатою 40%, 50% або 100%.</span></span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-links">
-                <a href="/uk/" class="footer-link">Усі калькулятори</a>
-                <a href="/" class="footer-link" hreflang="nb">Norsk</a>
-                <a href="/om-oss.html" class="footer-link" hreflang="nb">Про нас (норвезькою)</a>
-                <a href="/kontakt.html" class="footer-link" hreflang="nb">Контакти</a>
-                <a href="/personvern.html" class="footer-link" hreflang="nb">Конфіденційність (норвезькою)</a>
-            </div>
-            <p class="footer-copyright">© 2026 Kalkulatornorge.no – безкоштовні калькулятори для роботи й життя в Норвегії</p>
-        </div>
-    </footer>
-
-    <script src="/js/kalk-core.js?v=20261222"></script>
-    <script>window.KALK_T = {"locale":"uk-UA","pctSpace":false,"invalidIncome":"Введіть, будь ласка, правильний річний дохід.","invalidAmount":"Введіть, будь ласка, правильну суму.","invalidBasis":"Введіть, будь ласка, правильну базу для відпускних.","invalidSalary":"Введіть, будь ласка, правильну місячну зарплату.","invalidDays":"Введіть від 1 до 260 днів хвороби.","invalidHours":"Введіть кількість понаднормових годин.","minstefradragLabel":"Стандартне відрахування (minstefradrag, {rate}, макс. {max})","trygdeavgiftLabel":"Внесок на соцстрахування (trygdeavgift, {rate})","compareLess":"Це на {amount} менше податку, ніж за ставками {year} року з тим самим доходом.","compareMore":"Це на {amount} більше податку, ніж за ставками {year} року з тим самим доходом."};</script>
-    <script src="/js/kalk-ui.js?v=20261222"></script>
-</body>
-</html>
+</body></html>

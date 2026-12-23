@@ -392,14 +392,6 @@
                 </div>
             </div>
 
-            <!-- Savings Potential Section -->
-            <div id="savings-section" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: var(--color-background-alt); border-radius: 8px; border: 1px solid var(--color-border);">
-                <div class="feature-title">💰 Hva betyr dette for deg?</div>
-                <div id="savings-content" style="font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--color-text);">
-                    <!-- Savings content will appear here -->
-                </div>
-            </div>
-
             <!-- Action Buttons Section -->
             <div id="action-buttons-section" class="share-bar" style="display: none;">
                 <h3 class="share-bar-title">Del og lagre</h3>
@@ -453,7 +445,7 @@
                 </div>
                 <div class="comparison-card netto">
                     <h3>📉 Nettolønn</h3>
-                    <div class="amount">~422 600 kr</div>
+                    <div class="amount">~425 900 kr</div>
                     <p>Det du faktisk får <strong>utbetalt</strong> etter skatt og avgifter.</p>
                 </div>
             </div>
@@ -805,12 +797,8 @@
             document.getElementById('resultNettoMaaned').textContent = formatNumber(nettoMaaned);
             
             document.getElementById('results').style.display = 'block';
-            document.getElementById('savings-section').style.display = 'block';
             document.getElementById('action-buttons-section').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-            // Generate savings content
-            generateSavingsContent(result.netto);
         }
 
         // Dropdown toggle
@@ -843,77 +831,6 @@
         document.getElementById('taxYear').addEventListener('change', function() {
             if (document.getElementById('results').style.display === 'block') calculate();
         });
-
-        // Generate Savings Content with BigMac Index and Regional Comparison
-        function generateSavingsContent(nettoAar) {
-            const savingPercentages = [10, 15, 20];
-            const bigMacPrice = 125; // NOK in Oslo 2026
-            const regionalMultipliers = {
-                oslo: 1.0,
-                bergen: 0.75,
-                stavanger: 0.74,
-                trondheim: 0.78,
-                smallTown: 0.70
-            };
-            
-            let html = '<div style="margin-bottom: 1rem;">';
-            
-            // 1. Savings Section
-            html += '<div style="margin-bottom: 1.5rem;"><strong style="color: var(--color-text); font-size: 1rem;">Sparepotensial:</strong>';
-            
-            savingPercentages.forEach(percentage => {
-                const monthlySavings = Math.round((nettoAar / 12) * (percentage / 100));
-                const yearlySavings = Math.round(nettoAar * (percentage / 100));
-                
-                html += `
-                    <div style="margin: 0.8rem 0; padding: 0.8rem; background: var(--color-surface); border-left: 4px solid var(--color-primary); border-radius: 4px; font-size: 0.95rem;">
-                        <strong>Hvis du sparer ${percentage}%:</strong> ${monthlySavings.toLocaleString('nb-NO')} kr/måned = ${yearlySavings.toLocaleString('nb-NO')} kr/år
-                    </div>
-                `;
-            });
-            
-            html += '</div>';
-            
-            // 2. BigMac Purchasing Power
-            const bigMacsPerMonth = Math.round((nettoAar / 12) / bigMacPrice);
-            const bigMacsPerYear = Math.round(nettoAar / bigMacPrice);
-            
-            html += `
-                <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--color-warning-bg); border: 1px solid var(--color-border); border-radius: 6px;">
-                    <strong style="color: var(--color-primary); font-size: 1rem;">Din kjøpekraft:</strong><br>
-                    <div style="margin-top: 0.8rem; font-size: 0.95rem; color: var(--color-text);">
-                        Din nettlønn tilsvarer <strong>${bigMacsPerMonth} BigMac-måltider/måned</strong> 🍔<br>
-                        eller <strong>${bigMacsPerYear} BigMac-måltider/år</strong>
-                        <div style="font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 0.5rem;">(basert på 125 kr per Big Mac Menu i Oslo)</div>
-                    </div>
-                </div>
-            `;
-            
-            // 3. Regional Salary Comparison
-            html += `
-                <div style="padding: 1rem; background: var(--color-info-bg); border: 1px solid #BCE4FF; border-radius: 6px;">
-                    <strong style="color: #0A66C2; font-size: 1rem;">Regionale lønnssammenligninger:</strong><br>
-                    <div style="margin-top: 0.8rem; font-size: 0.95rem; color: var(--color-text);">
-                        <div style="margin: 0.6rem 0;">
-                            <strong>I Bergen</strong> trenger du ${Math.round(nettoAar * (1 - regionalMultipliers.bergen))} kr mindre netto for samme levestandard
-                        </div>
-                        <div style="margin: 0.6rem 0;">
-                            <strong>I Stavanger</strong> trenger du ${Math.round(nettoAar * (1 - regionalMultipliers.stavanger))} kr mindre netto for samme levestandard
-                        </div>
-                        <div style="margin: 0.6rem 0;">
-                            <strong>I Trondheim</strong> trenger du ${Math.round(nettoAar * (1 - regionalMultipliers.trondheim))} kr mindre netto for samme levestandard
-                        </div>
-                        <div style="margin: 0.6rem 0; border-top: 1px solid var(--color-border); padding-top: 0.6rem;">
-                            <strong>I mindre bygder/småsteder</strong> kan du leve for ${Math.round(nettoAar * (1 - regionalMultipliers.smallTown))} kr mindre netto årlig
-                        </div>
-                        <div style="font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 0.5rem;">*Basert på 20-30% lavere kostnad (bolig, mat, transport)</div>
-                    </div>
-                </div>
-            `;
-            
-            html += '</div>';
-            document.getElementById('savings-content').innerHTML = html;
-        }
 
         // PDF Download Function
         function downloadPDF() {

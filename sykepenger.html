@@ -145,22 +145,6 @@
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
-        .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-        .savings-card { background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2); border-radius: 10px; padding: 16px; text-align: center; }
-        .savings-amount { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
-        @media (max-width: 600px) {
-            .savings-grid { grid-template-columns: 1fr; }
-        }
-        .bigmac-section { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 12px; padding: 24px; text-align: center; margin-top: 24px; display: none; }
-        .bigmac-icon { font-size: 3rem; margin-bottom: 8px; }
-        .bigmac-text { font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 8px; }
-        .bigmac-value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--color-warning-text); }
-        .bigmac-sub { font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 4px; }
-        .regional-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-        .regional-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; }
-        @media (max-width: 600px) {
-            .regional-grid { grid-template-columns: 1fr; }
-        }
         .collapsible { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
         .collapsible-header { width: 100%; padding: 20px 24px; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; font-family: inherit; text-align: left; }
         .collapsible-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
@@ -456,97 +440,6 @@
         
         <!-- ACTION BUTTONS - Matching bilkostnad exactly -->
         
-        <!-- SAVINGS VISUALIZER -->
-        <div id="savings-section" class="feature-section" style="display: none;">
-            <div class="feature-title">💰 Hva betyr dette for deg?</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Slik kan du optimalisere sykepengene:
-            </p>
-            <div class="savings-grid">
-                <div class="savings-card">
-                    <div class="savings-label">Gradert 50% tilbake</div>
-                    <div class="savings-amount" id="savingsGradert">-</div>
-                    <div class="savings-sub">Raskere tilbake = mer inntekt</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">Full retur etter 30 dager</div>
-                    <div class="savings-amount" id="savingsFull">-</div>
-                    <div class="savings-sub">Optimalt scenario</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">Supplerende forsikring</div>
-                    <div class="savings-amount" id="savingsForsikring">-</div>
-                    <div class="savings-sub">Dekker over 6G</div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- BIGMAC INDEX -->
-        <div id="bigmac-section" class="bigmac-section" style="display: none;">
-            <div class="bigmac-icon">🍔</div>
-            <div class="bigmac-text">Sykepenger tilsvarer</div>
-            <div class="bigmac-value" id="bigmacCount">-</div>
-            <div class="bigmac-sub">Big Mac-måltider (125 kr/stk i Oslo)</div>
-        </div>
-        
-        <!-- REGIONAL COMPARISON -->
-        <div id="regional-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🗺️ Regionalt perspektiv</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Samme beløp gir ulik kjøpekraft rundt i Norge:
-            </p>
-            <div class="regional-grid">
-                <div class="regional-card" style="background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2);">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Oslo</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">Dyreste byen (100%)</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="osloValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Kjøpekraft</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="regional-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Bergen</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">25% rimeligere</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="bergenValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Kjøpekraft</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="regional-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Trondheim</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">22% rimeligere</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="trondheimValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Kjøpekraft</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="regional-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Småbyer</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">30% rimeligere</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="smabyerValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Kjøpekraft</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div id="action-buttons-section" class="share-bar" style="display: none;">
             <h3 class="share-bar-title">Del og lagre</h3>
             <div class="share-bar-actions">
@@ -637,7 +530,7 @@
                 </div>
                 <div class="callout-content">
                     <div class="callout-title">Viktig for høytlønnede</div>
-                    <p class="callout-text">Tjener du mer enn 819 294 kr? Da bør du vurdere supplerende sykeforsikring. Mange arbeidsgivere har avtaler som dekker full lønn selv over 6G, men sjekk din arbeidsavtale. Privat forsikring koster typisk 15-25 000 kr/år og kan være verdt det.</p>
+                    <p class="callout-text">Tjener du mer enn 819 294 kr? Da bør du vurdere supplerende sykeforsikring. Mange arbeidsgivere har avtaler som dekker full lønn selv over 6G, men sjekk din arbeidsavtale.</p>
                 </div>
             </div>
             
@@ -711,7 +604,7 @@
                     <p class="callout-text">
                         <strong>1. Vurder gradert retur:</strong> 50% sykmelding gir samme totale inntekt men raskere tilbake i jobb.<br>
                         <strong>2. Sjekk arbeidsavtalen:</strong> Mange arbeidsgivere dekker full lønn selv over 6G.<br>
-                        <strong>3. Supplementforsikring:</strong> Hvis du tjener >750k, vurder privat forsikring.<br>
+                        <strong>3. Supplementforsikring:</strong> Tjener du mer enn 6G (819 294 kr), kan en forsikring som dekker lønn over 6G være verdt å vurdere.<br>
                         <strong>4. Dokumentasjon:</strong> Hold orden på sykmeldinger og meldekort til NAV.
                     </p>
                 </div>
@@ -821,15 +714,7 @@
         // G og 6G ligger i js/kalk-core.js, felles for alle språkversjoner.
         const MAX_6G = KalkCore.MAX_6G;
         const WORK_DAYS_PER_YEAR = 260;
-        const BIGMAC_PRICE = 125;
         const AGA_RATE = 0.141;
-        
-        const REGIONAL_FACTORS = {
-            oslo: 1.00,
-            bergen: 0.75,
-            trondheim: 0.78,
-            smaabyer: 0.70
-        };
         
         let sykepengerChart = null;
         
@@ -894,21 +779,9 @@
             // Update Employer Cost
             updateEmployerCost(employerPay);
             
-            // Update Savings Scenarios
-            updateSavings(monthlySalary, sickDays, totalPay, annualSalary);
-            
-            // Update BigMac Index
-            populateBigMac(totalPay);
-            
-            // Update Regional Comparison
-            populateRegional(totalPay);
-            
             // Show all feature sections
             document.getElementById('pie-chart-section').style.display = 'block';
             document.getElementById('action-buttons-section').style.display = 'block';
-            document.getElementById('savings-section').style.display = 'block';
-            document.getElementById('bigmac-section').style.display = 'block';
-            document.getElementById('regional-section').style.display = 'block';
             
             // Scroll to results
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1046,42 +919,6 @@
             } else {
                 document.getElementById('employerCost').style.display = 'none';
             }
-        }
-        
-        function updateSavings(monthlySalary, sickDays, totalPay, annualSalary) {
-            const cappedSalary = Math.min(annualSalary, MAX_6G);
-            const dailyRate = cappedSalary / WORK_DAYS_PER_YEAR;
-            
-            // Scenario 1: Gradert 50% tilbake raskere
-            const halfSickDays = Math.ceil(sickDays / 2);
-            const gradertIncome = (halfSickDays * dailyRate * 0.5) + (halfSickDays * dailyRate * 1.0);
-            
-            // Scenario 2: Full retur etter 30 dager
-            const thirtyDays = Math.min(sickDays, 30);
-            const fullReturnIncome = thirtyDays * dailyRate;
-            const savedFromEarlyReturn = (sickDays - thirtyDays) * dailyRate;
-            
-            // Scenario 3: Supplerende forsikring
-            let insuranceValue = 0;
-            if (annualSalary > MAX_6G) {
-                insuranceValue = ((annualSalary - MAX_6G) / WORK_DAYS_PER_YEAR) * sickDays;
-            }
-            
-            document.getElementById('savingsGradert').textContent = formatNumber(gradertIncome);
-            document.getElementById('savingsFull').textContent = formatNumber(fullReturnIncome + savedFromEarlyReturn);
-            document.getElementById('savingsForsikring').textContent = insuranceValue > 0 ? formatNumber(insuranceValue) : 'Ikke relevant';
-        }
-        
-        function populateBigMac(totalPay) {
-            const bigmacCount = Math.floor(totalPay / BIGMAC_PRICE);
-            document.getElementById('bigmacCount').textContent = formatNumberPlain(bigmacCount);
-        }
-        
-        function populateRegional(totalPay) {
-            document.getElementById('osloValue').textContent = formatNumber(totalPay);
-            document.getElementById('bergenValue').textContent = formatNumber(totalPay / REGIONAL_FACTORS.bergen);
-            document.getElementById('trondheimValue').textContent = formatNumber(totalPay / REGIONAL_FACTORS.trondheim);
-            document.getElementById('smabyerValue').textContent = formatNumber(totalPay / REGIONAL_FACTORS.smaabyer);
         }
         
         // PDF Download

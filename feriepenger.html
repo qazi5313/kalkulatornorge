@@ -63,10 +63,10 @@
         },
         {
           "@type": "Question",
-          "name": "Er feriepenger skattefrie?",
+          "name": "Betaler jeg skatt av feriepenger?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, feriepenger utbetalt i ferieåret er skattefrie på utbetalingstidspunktet. Skatten er allerede trukket fordelt over de andre månedene."
+            "text": "Ja, feriepenger er skattepliktig inntekt. Men med vanlig tabelltrekk trekkes det vanligvis ikke skatt i juni, når feriepengene utbetales, fordi skatten er fordelt over årets andre måneder."
           }
         },
         {
@@ -170,33 +170,6 @@
         .modal-close:hover { color: var(--color-text); }
         .modal h3 { font-family: var(--font-display); margin-bottom: 16px; }
         .modal textarea { width: 100%; min-height: 250px; padding: 16px; border: 1px solid var(--color-border); border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.9rem; margin-bottom: 16px; }
-        .savings-visualizer { display: none; margin-top: 40px; }
-        .savings-visualizer h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 8px; color: var(--color-text); }
-        .savings-visualizer .subtitle { color: var(--color-text-secondary); margin-bottom: 24px; font-size: 0.95rem; }
-        .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .savings-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; text-align: center; transition: all 0.3s; }
-        .savings-card:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(196, 83, 58, 0.15); }
-        .savings-card.highlighted { background: rgba(196, 83, 58, 0.04); border: 2px solid var(--color-primary); }
-        .savings-scenario { font-size: 0.85rem; color: var(--color-text-secondary); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .savings-amount { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--color-primary); margin-bottom: 8px; }
-        .savings-description { font-size: 0.9rem; color: var(--color-text-secondary); }
-        .bigmac-index { display: none; margin-top: 40px; background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 12px; padding: 32px; text-align: center; }
-        .bigmac-icon { font-size: 3rem; margin-bottom: 16px; }
-        .bigmac-index h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 8px; color: var(--color-text); }
-        .bigmac-index .subtitle { color: var(--color-text-secondary); margin-bottom: 20px; font-size: 0.95rem; }
-        .bigmac-value { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--color-warning-text); margin-bottom: 8px; }
-        .bigmac-monthly { font-size: 0.9rem; color: var(--color-text-secondary); }
-        .regional-comparison { display: none; margin-top: 40px; }
-        .regional-comparison h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 8px; color: var(--color-text); }
-        .regional-comparison .subtitle { color: var(--color-text-secondary); margin-bottom: 24px; font-size: 0.95rem; }
-        .regional-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        .regional-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; }
-        .regional-card.baseline { background: rgba(196, 83, 58, 0.04); border: 1px solid var(--color-primary); }
-        .regional-left h4 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 4px; color: var(--color-text); }
-        .regional-left .cost-factor { font-size: 0.85rem; color: var(--color-text-secondary); }
-        .regional-right { text-align: right; }
-        .regional-value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
-        .regional-label { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 4px; }
         .callout { margin: 32px 0; border-radius: 12px; padding: 20px 24px; display: flex; gap: 16px; }
         .callout-content h4 { font-weight: 600; margin-bottom: 8px; font-size: 1rem; }
         .callout-content p { margin: 0; line-height: 1.6; }
@@ -216,13 +189,9 @@
         .related-card-icon svg { width: 20px; height: 20px; fill: var(--color-primary); }
         @media (max-width: 768px) {
             .chart-row { grid-template-columns: 1fr; }
-            .savings-grid { grid-template-columns: 1fr; }
-            .regional-grid { grid-template-columns: 1fr; }
             .chart-canvas { height: 250px; }
         }
         @media (max-width: 480px) {
-            .bigmac-value { font-size: 2.5rem; }
-            .savings-amount { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -431,7 +400,7 @@
                     <div class="total-left">
                         <div class="total-label">Totale feriepenger</div>
                         <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub" id="resultSkattefri">Skattefrie ved utbetaling i juni</div>
+                        <div class="total-sub" id="resultSkattefri">Vanligvis uten skattetrekk i juni</div>
                     </div>
                     <div class="total-right">
                         <div class="monthly-label">Utbetales vanligvis</div>
@@ -516,93 +485,6 @@
             </div>
         </div>
         
-        <!-- Savings Visualizer -->
-        <div class="savings-visualizer" id="savingsVisualizer">
-            <h3>💰 Hva betyr dette for deg?</h3>
-            <p class="subtitle">Se hvordan ekstra inntekter i grunnlaget påvirker feriepengene dine</p>
-            
-            <div class="savings-grid">
-                <div class="savings-card">
-                    <div class="savings-scenario">Med overtid (+10%)</div>
-                    <div class="savings-amount" id="savings10">0 kr</div>
-                    <div class="savings-description">Inkluderer overtidsarbeid</div>
-                </div>
-                
-                <div class="savings-card highlighted">
-                    <div class="savings-scenario">Med bonuser (+15%)</div>
-                    <div class="savings-amount" id="savings15">0 kr</div>
-                    <div class="savings-description">Inkluderer bonus og tillegg</div>
-                </div>
-                
-                <div class="savings-card">
-                    <div class="savings-scenario">Full lønn (+20%)</div>
-                    <div class="savings-amount" id="savings20">0 kr</div>
-                    <div class="savings-description">Maksimalt grunnlag</div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- BigMac Index -->
-        <div class="bigmac-index" id="bigmacIndex">
-            <div class="bigmac-icon">🍔</div>
-            <h3>BigMac-kjøpekraften</h3>
-            <p class="subtitle">Hvor mange BigMac-måltider kan feriepengene dekke?</p>
-            <div class="bigmac-value" id="bigmacCount">0</div>
-            <p class="bigmac-monthly">BigMac-måltider (125 kr per måltid i Oslo)</p>
-        </div>
-        
-        <!-- Regional Comparison -->
-        <div class="regional-comparison" id="regionalComparison">
-            <h3>🗺️ Regionalt perspektiv</h3>
-            <p class="subtitle">Samme feriepenger gir forskjellig kjøpekraft avhengig av hvor du bor</p>
-            
-            <div class="regional-grid">
-                <div class="regional-card baseline">
-                    <div class="regional-left">
-                        <h4>Oslo</h4>
-                        <div class="cost-factor">Dyreste byen (100%)</div>
-                    </div>
-                    <div class="regional-right">
-                        <div class="regional-value" id="osloValue">0 kr</div>
-                        <div class="regional-label">Kjøpekraft</div>
-                    </div>
-                </div>
-                
-                <div class="regional-card">
-                    <div class="regional-left">
-                        <h4>Bergen</h4>
-                        <div class="cost-factor">25% rimeligere</div>
-                    </div>
-                    <div class="regional-right">
-                        <div class="regional-value" id="bergenValue">0 kr</div>
-                        <div class="regional-label">Tilsvarende verdi</div>
-                    </div>
-                </div>
-                
-                <div class="regional-card">
-                    <div class="regional-left">
-                        <h4>Trondheim</h4>
-                        <div class="cost-factor">22% rimeligere</div>
-                    </div>
-                    <div class="regional-right">
-                        <div class="regional-value" id="trondheimValue">0 kr</div>
-                        <div class="regional-label">Tilsvarende verdi</div>
-                    </div>
-                </div>
-                
-                <div class="regional-card">
-                    <div class="regional-left">
-                        <h4>Småbyer</h4>
-                        <div class="cost-factor">30% rimeligere</div>
-                    </div>
-                    <div class="regional-right">
-                        <div class="regional-value" id="smabyerValue">0 kr</div>
-                        <div class="regional-label">Tilsvarende verdi</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div id="actionButtons" class="share-bar" style="display: none;">
             <h3 class="share-bar-title">Del og lagre</h3>
             <div class="share-bar-actions">
@@ -786,7 +668,7 @@
                 </button>
                 <div class="collapsible-content">
                     <p>Ved oppsigelse har du krav på å få utbetalt alle opptjente feriepenger – både fra fjoråret og inneværende år.</p>
-                    <p><strong>OBS:</strong> Feriepenger utbetalt i opptjeningsåret er skattepliktige.</p>
+                    <p><strong>OBS:</strong> Feriepenger som utbetales i opptjeningsåret, for eksempel når du slutter, får vanlig skattetrekk.</p>
                 </div>
             </div>
             
@@ -794,12 +676,12 @@
             
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false">
-                    <span class="collapsible-title">Er feriepenger skattefrie?</span>
+                    <span class="collapsible-title">Betaler jeg skatt av feriepenger?</span>
                     <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="collapsible-content">
-                    <p><strong>Ja!</strong> Feriepenger utbetalt i ferieåret er skattefrie på utbetalingstidspunktet. Skatten er allerede trukket fordelt over de andre månedene i året.</p>
-                    <p>Unntak: Feriepenger utbetalt i opptjeningsåret (f.eks. ved oppsigelse) er skattepliktige.</p>
+                    <p><strong>Ja.</strong> Feriepenger er skattepliktig inntekt. Men med vanlig tabelltrekk trekkes det vanligvis ikke skatt i juni, når feriepengene utbetales, fordi skatten er fordelt over årets andre måneder.</p>
+                    <p>Unntak: Får du feriepenger utbetalt i opptjeningsåret, for eksempel når du slutter, trekkes det vanlig skatt av dem.</p>
                 </div>
             </div>
             
@@ -833,7 +715,7 @@
                 </svg>
                 <div class="callout-content">
                     <div class="callout-title">Ikke bruk opp feriepengene før ferien!</div>
-                    <p class="callout-text">Feriepengene skal dekke lønnsbortfallet når du tar ferie. I juni får du ofte feriepenger + halv skattemåned – men husk at du får mindre i lønning når du tar ferie.</p>
+                    <p class="callout-text">Feriepengene skal dekke lønnsbortfallet når du tar ferie. I juni får du ofte feriepenger uten skattetrekk – men husk at du får mindre i lønning når du tar ferie.</p>
                 </div>
             </div>
             
@@ -932,14 +814,6 @@
         // ============================================
         // CONSTANTS
         // ============================================
-        const BIGMAC_PRICE = 125; // NOK per meal in Oslo 2025
-        const REGIONAL_FACTORS = {
-            oslo: 1.00,
-            bergen: 0.75,
-            trondheim: 0.78,
-            smabyer: 0.70
-        };
-        
         // Chart instances
         let pieChart = null;
         
@@ -998,9 +872,6 @@
             // ============================================
             document.getElementById('chartsContainer').style.display = 'block';
             document.getElementById('actionButtons').style.display = 'block';
-            document.getElementById('savingsVisualizer').style.display = 'block';
-            document.getElementById('bigmacIndex').style.display = 'block';
-            document.getElementById('regionalComparison').style.display = 'block';
             
             // ============================================
             // GENERATE PIE CHART
@@ -1020,31 +891,6 @@
             
             document.getElementById('bar4weeks').style.width = ((weeks4 / maxWeeks) * 100) + '%';
             document.getElementById('bar5weeks').style.width = ((weeks5 / maxWeeks) * 100) + '%';
-            
-            // ============================================
-            // POPULATE SAVINGS VISUALIZER
-            // ============================================
-            const savings10 = totalPay * 1.10;
-            const savings15 = totalPay * 1.15;
-            const savings20 = totalPay * 1.20;
-            
-            document.getElementById('savings10').textContent = formatNumber(savings10);
-            document.getElementById('savings15').textContent = formatNumber(savings15);
-            document.getElementById('savings20').textContent = formatNumber(savings20);
-            
-            // ============================================
-            // POPULATE BIGMAC INDEX
-            // ============================================
-            const bigmacCount = Math.floor(totalPay / BIGMAC_PRICE);
-            document.getElementById('bigmacCount').textContent = formatNumberPlain(bigmacCount);
-            
-            // ============================================
-            // POPULATE REGIONAL COMPARISON
-            // ============================================
-            document.getElementById('osloValue').textContent = formatNumber(totalPay);
-            document.getElementById('bergenValue').textContent = formatNumber(totalPay / REGIONAL_FACTORS.bergen);
-            document.getElementById('trondheimValue').textContent = formatNumber(totalPay / REGIONAL_FACTORS.trondheim);
-            document.getElementById('smabyerValue').textContent = formatNumber(totalPay / REGIONAL_FACTORS.smabyer);
             
             // Scroll to results
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
