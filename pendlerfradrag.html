@@ -4,9 +4,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pendlerfradrag Kalkulator 2026 – Beregn reisefradrag</title>
-    <meta name="description" content="Gratis pendlerfradragskalkulator for 2026. Beregn skattefradrag for reise til jobb med nye satser: 1,90 kr/km og kun 12 000 kr i bunnfradrag.">
-    <meta name="keywords" content="pendlerfradrag, reisefradrag, pendlerfradrag 2026, skattefradrag, kilometer fradrag, arbeidsreise, pendler">
+    <title>Pendlerfradrag Kalkulator 2027 – Beregn reisefradrag</title>
+    <meta name="description" content="Gratis pendlerfradragskalkulator for 2027. Beregn skattefradrag for reise til jobb med satsene for 2027: 1,90 kr/km og 12 000 kr i bunnfradrag.">
+    <meta name="keywords" content="pendlerfradrag, reisefradrag, pendlerfradrag 2027, skattefradrag, kilometer fradrag, arbeidsreise, pendler">
     <link rel="canonical" href="https://kalkulatornorge.no/pendlerfradrag.html">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,12 +22,13 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
-    <meta property="og:title" content="Pendlerfradrag Kalkulator 2026 | Kalkulatornorge.no">
-    <meta property="og:description" content="Beregn skattefradrag for reise til jobb. Nye 2026-satser: 1,90 kr/km, kun 12 000 kr bunnfradrag.">
+    <meta property="og:title" content="Pendlerfradrag Kalkulator 2027 | Kalkulatornorge.no">
+    <meta property="og:description" content="Beregn skattefradrag for reise til jobb. Satser for 2027: 1,90 kr/km og 12 000 kr i bunnfradrag.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/pendlerfradrag.html">
     <script type="application/ld+json">
@@ -36,7 +37,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "Får jeg reisefradrag selv om jeg sykler til jobb?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, reisefradraget gis uavhengig av transportmiddel. Du får fradrag basert på avstanden mellom hjem og jobb, uansett om du sykler, går, kjører bil eller tar kollektivt."}},
-        {"@type": "Question", "name": "Hvor mye kan jeg få i reisefradrag i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "I 2026 er satsen 1,90 kr per km med et bunnfradrag på 12 000 kr. Øvre grense er 120 000 kr før bunnfradraget trekkes fra, så maksimalt fradrag er 108 000 kr. En person som bor 35 km fra jobb og jobber 230 dager kan få ca. 18 590 kr i fradrag."}},
+        {"@type": "Question", "name": "Hvor mye kan jeg få i reisefradrag i 2027?", "acceptedAnswer": {"@type": "Answer", "text": "I 2027 er satsen 1,90 kr per km med et bunnfradrag på 12 000 kr. Øvre grense er 120 000 kr før bunnfradraget trekkes fra, så maksimalt fradrag er 108 000 kr. En person som bor 35 km fra jobb og jobber 230 dager kan få ca. 18 590 kr i fradrag."}},
         {"@type": "Question", "name": "Får begge ektefeller fradrag hvis de kjører sammen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, hvis to personer kjører sammen til jobb, får begge fullt reisefradrag. Dette gjelder også for ektefeller og samboere."}}
       ]
     }
@@ -44,22 +45,6 @@
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
-        .no-deduction-msg { display: none; background: var(--color-warning-bg); border: 1px solid #FF9800; border-radius: 12px; padding: 24px; text-align: center; margin-top: 24px; }
-        .no-deduction-msg svg { width: 48px; height: 48px; color: var(--color-warning-text); margin-bottom: 12px; }
-        .no-deduction-msg h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--color-text); margin: 0 0 8px 0; }
-        .no-deduction-msg p { color: var(--color-text-secondary); margin: 0; font-size: 0.9rem; }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -104,21 +89,6 @@
         .helper-link:hover { text-decoration: underline; }
         .tooltip-icon { display: inline-block; width: 16px; height: 16px; background: var(--color-primary); color: white; border-radius: 50%; text-align: center; line-height: 16px; font-size: 11px; font-weight: 700; margin-left: 6px; cursor: help; position: relative; }
         .tooltip-icon:hover::after { content: attr(data-tooltip); position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 8px 12px; border-radius: 6px; font-size: 0.75rem; z-index: 100; font-weight: 400; width: 280px; white-space: normal; }
-        .feature-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-top: 24px; }
-        .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-        .savings-card { background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2); border-radius: 10px; padding: 16px; text-align: center; }
-        .savings-amount { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
-        .bigmac-section { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 12px; padding: 20px; margin-top: 16px; text-align: center; }
-        .bigmac-icon { font-size: 3rem; margin-bottom: 8px; }
-        .bigmac-text { font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 8px; }
-        .bigmac-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-warning-text); }
-        .bigmac-sub { font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 6px; }
-        .regional-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-        .regional-card { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px; }
-        @media (max-width: 600px) {
-            .savings-grid { grid-template-columns: 1fr; }
-            .regional-grid { grid-template-columns: 1fr; }
-        }
     </style>
 </head>
 <body class="calc-page">
@@ -171,33 +141,11 @@
         
         <div class="calc-header">
             <div class="calc-icon"><svg viewBox="0 0 20 14" fill="none"><path d="M16.5 5L20 5.5V12H17.8262C17.4141 13.1647 16.3059 14 15 14C13.6941 14 12.5859 13.1647 12.1738 12H7.80762C7.3955 13.1647 6.2873 14 4.98145 14C3.67559 14 2.56739 13.1647 2.15527 12H0V5H1.5L3.5 0H12.5L16.5 5ZM5.05664 9.6123C4.24394 9.6125 3.58516 10.2713 3.58496 11.084C3.58496 11.4303 3.70513 11.7486 3.90527 12H3.86621C3.95827 12.1026 4.06492 12.1913 4.18164 12.2656C4.42641 12.4473 4.72841 12.5566 5.05664 12.5566C5.86963 12.5566 6.5293 11.897 6.5293 11.084C6.5291 10.2712 5.86951 9.6123 5.05664 9.6123ZM15.0088 9.6123C14.1959 9.6123 13.5373 10.2712 13.5371 11.084C13.5371 11.897 14.1958 12.5566 15.0088 12.5566C15.8217 12.5566 16.4805 11.8969 16.4805 11.084C16.4803 10.2712 15.8216 9.61237 15.0088 9.6123ZM4 5H7.5V2H5L4 5ZM9 5H14L11.5 2H9V5Z" fill="#C4533A"/></svg></div>
-            <h1>Pendlerfradrag Kalkulator 2026</h1>
+            <h1>Pendlerfradrag Kalkulator 2027</h1>
             <p>Beregn skattefradrag for reise mellom hjem og jobb</p>
         </div>
         
         <div class="calc-box">
-            <!-- Micro-tool: Common Routes -->
-            <div class="form-group">
-                <label class="form-label">Velg vanlig pendlerrute (valgfritt)</label>
-                <select class="form-select" id="commonRoute" onchange="loadCommonRoute()">
-                    <option value="">-- Velg rute for auto-utfylling --</option>
-                    <option value="465">Oslo ↔ Bergen (465 km)</option>
-                    <option value="495">Oslo ↔ Trondheim (495 km)</option>
-                    <option value="580">Oslo ↔ Stavanger (580 km)</option>
-                    <option value="320">Oslo ↔ Kristiansand (320 km)</option>
-                    <option value="45">Oslo ↔ Drammen (45 km)</option>
-                    <option value="90">Oslo ↔ Fredrikstad (90 km)</option>
-                    <option value="210">Bergen ↔ Stavanger (210 km)</option>
-                    <option value="660">Bergen ↔ Trondheim (660 km)</option>
-                    <option value="700">Trondheim ↔ Bodø (700 km)</option>
-                    <option value="230">Stavanger ↔ Kristiansand (230 km)</option>
-                    <option value="280">Drammen ↔ Kristiansand (280 km)</option>
-                    <option value="250">Tromsø ↔ Narvik (250 km)</option>
-                    <option value="650">Bodø ↔ Tromsø (650 km)</option>
-                </select>
-                <span class="form-hint">Vanlige pendlerruter i Norge</span>
-            </div>
-            
             <div class="form-group">
                 <label class="form-label" for="distance">Avstand til jobb (én vei)</label>
                 <input type="number" class="form-input" id="distance" placeholder="f.eks. 35" min="0" step="0.1">
@@ -206,7 +154,7 @@
             </div>
             
             <div class="form-group">
-                <label class="form-label" for="workdays">Antall arbeidsdager per år<span class="tooltip-icon" data-tooltip="Standard: 230 dager (52 uker - 5 ferie - 10 helligdager). Trekk fra hjemmekontor og sykefravær.">i</span></label>
+                <label class="form-label" for="workdays">Antall arbeidsdager per år<span class="tooltip-icon" data-tooltip="Standard: 230 dager for full stilling hele året. Trekk fra hjemmekontor og sykefravær.">i</span></label>
                 <input type="number" class="form-input" id="workdays" placeholder="230" value="230" min="1" max="365">
                 <span class="form-hint">Standard er 230 dager. Trekk fra hjemmekontor, ferie utover 5 uker, sykefravær.</span>
             </div>
@@ -222,28 +170,23 @@
                 Beregn pendlerfradrag
             </button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Beskrivelse</th><th>Verdi</th></tr></thead>
-                    <tbody>
-                        <tr><td>Daglig reiseavstand (tur/retur)</td><td id="resultDailyKm">0 km</td></tr>
-                        <tr><td>Årlig reiseavstand</td><td id="resultYearlyKm">0 km</td></tr>
-                        <tr class="highlight"><td>Reisekostnad (1,90 kr/km)</td><td id="resultTravelCost">0 kr</td></tr>
-                        <tr id="rowExtraCosts" style="display: none;"><td>+ Bom/ferge-utgifter</td><td id="resultExtraCosts">0 kr</td></tr>
-                        <tr><td>Total reisekostnad</td><td id="resultTotalCost">0 kr</td></tr>
-                        <tr><td>− Bunnfradrag (egenandel)</td><td>12 000 kr</td></tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Ditt pendlerfradrag</div>
-                        <div class="total-value" id="resultDeduction">0 kr</div>
-                        <div class="total-sub">Skattefradrag i skattemeldingen</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Reisefradrag i året</p>
+                    <p class="kr-big" id="resultDeduction">0 kr</p>
+                    <p class="kr-sub">Gir omtrent <b id="resultSavings">0 kr</b> lavere skatt i året (22&nbsp;% av fradraget).</p>
+                    <div class="kr-bar" id="kPfBar" role="img" aria-label="Reisekostnaden fordelt på fradrag, egenandel og beløp over øvre grense">
+                        <i class="kr-c1" id="kbPfFradrag"></i><i class="kr-c4" id="kbPfEgen"></i><i class="kr-cn" id="kbPfTak"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Du sparer ca.</div>
-                        <div class="monthly-value" id="resultSavings">0 kr/år</div>
-                    </div>                    
+                    <ul class="kr-rows">
+                        <li><span></span><span>Reiseavstand i året<small id="kPfKmSub"></small></span><b id="resultYearlyKm">0 km</b></li>
+                        <li><span></span><span>Beregnet reisekostnad<small id="kPfKostSub"></small></span><b id="resultTravelCost">0 kr</b></li>
+                        <li id="rowExtraCosts" hidden><span></span><span>Bom og ferge<small id="kPfBomSub"></small></span><b id="resultExtraCosts">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span>Egenandel<small>Trekkes alltid fra</small></span><b>−12&nbsp;000&nbsp;kr</b></li>
+                        <li id="rowPfTak" hidden><span class="dot kr-cn"></span><span>Over øvre grense<small>Fradraget regnes av høyst 120 000 kr</small></span><b id="kPfTak">0 kr</b></li>
+                        <li class="sum"><span class="dot kr-c1"></span><span>Reisefradrag</span><b id="kPfFradrag">0 kr</b></li>
+                    </ul>
+                    <p class="kr-note" id="noDeduction" hidden></p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -260,94 +203,32 @@
                 </script>
                 </div>                
             </div>            
-            <div class="no-deduction-msg" id="noDeduction">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <h3>Ingen fradrag</h3>
-                <p>Reisekostnadene dine er under bunnfradraget på 12 000 kr. Du trenger lengre reiseavstand eller flere arbeidsdager for å få fradrag.</p>
-            </div>
 
         </div>
         
         
-        <!-- PDF Download, Email & Social Sharing -->
-        
-        <!-- Savings Visualizer -->
-        <div id="savings-section" class="feature-section" style="display: none;">
-            <div class="feature-title">💰 Hva betyr dette for deg?</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Se hvor mye mer du kan spare ved å optimalisere pendlerordningen:</p>
-            <div class="savings-grid">
-                <div class="savings-card">
-                    <div class="savings-label">+10% besparelse</div>
-                    <div class="savings-amount" id="savings10">-</div>
-                    <div class="savings-sub">Optimalisert oppsett</div>
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
                 </div>
-                <div class="savings-card">
-                    <div class="savings-label">+15% besparelse</div>
-                    <div class="savings-amount" id="savings15">-</div>
-                    <div class="savings-sub">Bedre planlegging</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">+20% besparelse</div>
-                    <div class="savings-amount" id="savings20">-</div>
-                    <div class="savings-sub">Maksimal gevinst</div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
                 </div>
             </div>
-        </div>
-        
-        <!-- BigMac Index -->
-        <div id="bigmac-section" class="bigmac-section" style="display: none;">
-            <div class="bigmac-icon">🍔</div>
-            <div class="bigmac-text">Din skattebesparelse tilsvarer</div>
-            <div class="bigmac-value" id="bigmacCount">-</div>
-            <div class="bigmac-sub" id="bigmacSub">Big Mac-måltider</div>
-        </div>
-        
-        <!-- Regional Comparison -->
-        <div id="regional-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🗺️ Regionalt perspektiv</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Slik påvirker besparelsen levestandard i ulike deler av Norge:</p>
-            <div class="regional-grid">
-                <div class="regional-card">
-                    <div class="regional-city">Oslo</div>
-                    <div class="regional-amount" id="regionalOslo">-</div>
-                    <div class="regional-note">Høyeste levekostnader</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Bergen</div>
-                    <div class="regional-amount" id="regionalBergen">-</div>
-                    <div class="regional-note">25% lavere kostnader</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Trondheim</div>
-                    <div class="regional-amount" id="regionalTrondheim">-</div>
-                    <div class="regional-note">22% lavere kostnader</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Småbyer</div>
-                    <div class="regional-amount" id="regionalSmall">-</div>
-                    <div class="regional-note">30% lavere kostnader</div>
-                </div>
-            </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
 
-        <div id="action-buttons-section" class="share-bar" style="display: none;">
-            <h3 class="share-bar-title">Del og lagre</h3>
-            <div class="share-bar-actions">
-                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Last ned PDF</button>
-                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send på e-post</button>
-            </div>
-            <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-            <div class="share-bar-social">
-                <button type="button" class="share-btn" onclick="shareToX()">X</button>
-                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                <button type="button" class="share-btn" onclick="copyToClipboard()">Kopier</button>
-            </div>
-        </div>
-        
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
-            <p>Pendlerfradrag (reisefradrag) beregnes med <strong>1,90 kr per kilometer</strong> for 2026. Bunnfradraget er <strong>12 000 kr</strong>. Øvre grense er <strong>120 000 kr</strong> før bunnfradraget trekkes fra, så du kan maksimalt få <strong>108 000 kr</strong> i fradrag.</p>
+            <p>Pendlerfradrag (reisefradrag) beregnes med <strong>1,90 kr per kilometer</strong> for 2027, det samme som i 2026. Bunnfradraget er <strong>12 000 kr</strong>. Øvre grense er <strong>120 000 kr</strong> før bunnfradraget trekkes fra, så du kan maksimalt få <strong>108 000 kr</strong> i fradrag.</p>
             <p><strong>Kilde:</strong> <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/arbeid-trygd-og-pensjon/reise/reise-mellom-hjem-og-arbeid/" target="_blank" rel="noopener">Skatteetaten – Reisefradrag</a></p>
         </div>
         
@@ -363,7 +244,8 @@
                 </div>
             </div>
             
-            <h2>📊 2026-satser sammenlignet med 2025</h2>
+            <h2>📊 Satsene for 2026 og 2027 sammenlignet med 2025</h2>
+            <p>Satsene for 2027 er de samme som for 2026.</p>
             <table class="info-table">
                 <thead><tr><th>Parameter</th><th>2025</th><th>2026</th><th>Endring</th></tr></thead>
                 <tbody>
@@ -451,7 +333,7 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Satser for 2026 · sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Satser for 2027 · sist oppdatert desember 2026</span>
                 </div>
                 <ul>
                 <li><a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/arbeid-trygd-og-pensjon/reise/reise-mellom-hjem-og-arbeid/" target="_blank" rel="noopener">Skatteetaten: Reise mellom hjem og arbeid</a> – reisefradrag, km-sats og bunnbeløp</li>
@@ -499,109 +381,59 @@
         </div>
     </footer>
     
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="js/share.js?v=20261223c" defer></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
-        // 2026 Rates
-        const BIGMAC_PRICE = 125; // NOK per Big Mac meal in Oslo
-        
-        const RATE_PER_KM = 1.90;
-        const THRESHOLD = 12000;
-        const MAX_DEDUCTION = 120000;
-        const TAX_RATE = 0.22;
-
+        // Satser og regnestykket ligger i js/kalk-core.js (KalkCore.reisefradrag), med kontroll mot fasiten.
         function formatNumber(num) {
             return Math.round(num).toLocaleString('nb-NO');
         }
-
+        function kr(num) {
+            return formatNumber(num) + '\u00a0kr';
+        }
         function calculate() {
             const distance = parseFloat(document.getElementById('distance').value) || 0;
             const workdays = parseInt(document.getElementById('workdays').value) || 230;
             const extraCosts = parseFloat(document.getElementById('extraCosts').value) || 0;
-            
             if (distance <= 0) {
                 alert('Vennligst oppgi avstand til jobb');
                 return;
             }
+            const R = KalkCore.REISE;
+            const r = KalkCore.reisefradrag(distance, workdays, extraCosts);
             
-            // Calculations
-            const dailyKm = distance * 2;
-            const yearlyKm = dailyKm * workdays;
-            const travelCost = yearlyKm * RATE_PER_KM;
-            const totalCost = travelCost + extraCosts;
-            
-            // Deduction with threshold and max
-            // Øvre grense (120 000 kr) gjelder før bunnfradraget trekkes fra (Skatteetaten 2026)
-            const deduction = Math.max(0, Math.min(totalCost, MAX_DEDUCTION) - THRESHOLD);
-            
-            // Tax savings
-            const taxSavings = deduction * TAX_RATE;
-            
-            // Update results
-            document.getElementById('resultDailyKm').textContent = formatNumber(dailyKm) + ' km';
-            document.getElementById('resultYearlyKm').textContent = formatNumber(yearlyKm) + ' km';
-            document.getElementById('resultTravelCost').textContent = formatNumber(travelCost) + ' kr';
-            document.getElementById('resultTotalCost').textContent = formatNumber(totalCost) + ' kr';
-            document.getElementById('resultDeduction').textContent = formatNumber(deduction) + ' kr';
-            document.getElementById('resultSavings').textContent = formatNumber(taxSavings) + ' kr/år';
-            
-            // Show/hide extra costs row
-            const extraCostsRow = document.getElementById('rowExtraCosts');
-            if (extraCosts > 0) {
-                extraCostsRow.style.display = '';
-                document.getElementById('resultExtraCosts').textContent = formatNumber(extraCosts) + ' kr';
-            } else {
-                extraCostsRow.style.display = 'none';
+            document.getElementById('resultDeduction').textContent = kr(r.fradrag);
+            document.getElementById('resultSavings').textContent = kr(r.skattesparing);
+            document.getElementById('resultYearlyKm').textContent = formatNumber(r.kmAar) + '\u00a0km';
+            document.getElementById('kPfKmSub').textContent = formatNumber(r.kmDag) + ' km tur/retur × ' + workdays + ' dager';
+            document.getElementById('resultTravelCost').textContent = kr(r.avstand);
+            document.getElementById('kPfKostSub').textContent = formatNumber(r.kmAar) + ' km × ' + R.kmSats.toLocaleString('nb-NO', { minimumFractionDigits: 2 }) + ' kr';
+            document.getElementById('rowExtraCosts').hidden = extraCosts <= 0;
+            document.getElementById('resultExtraCosts').textContent = kr(r.bomFerge);
+            document.getElementById('kPfBomSub').textContent = r.bomFergeIgnorert
+                ? 'Du oppga ' + kr(extraCosts) + '. Bom og ferge gir bare fradrag når det er over ' + kr(R.bomFergeTerskel) + ' i året.'
+                : 'Over ' + kr(R.bomFergeTerskel) + ' i året, så hele beløpet teller';
+            const over = Math.max(0, r.grunnlag - R.ovreGrense);
+            const egen = Math.min(r.grunnlag, R.nedreGrense);
+            document.getElementById('rowPfTak').hidden = over <= 0;
+            document.getElementById('kPfTak').textContent = '−' + kr(over);
+            document.getElementById('kPfFradrag').textContent = kr(r.fradrag);
+            [['kbPfFradrag', r.fradrag], ['kbPfEgen', egen], ['kbPfTak', over]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                el.hidden = v <= 0;
+                el.style.width = (v / r.grunnlag * 100) + '%';
+            });
+            const none = document.getElementById('noDeduction');
+            none.hidden = r.fradrag > 0;
+            if (r.fradrag <= 0) {
+                const kmNeeded = Math.ceil(R.nedreGrense / R.kmSats / workdays * 10) / 10;
+                none.textContent = 'Reisekostnaden er ikke over egenandelen på ' + kr(R.nedreGrense) + ', så du får ikke reisefradrag. Med ' + workdays + ' arbeidsdager gir det fradrag fra omtrent ' + kmNeeded.toLocaleString('nb-NO') + ' km reiseavstand tur/retur per dag.';
             }
             
-            // Show results or no-deduction message
-            const resultsSection = document.getElementById('results');
-            const noDeductionMsg = document.getElementById('noDeduction');
-            
-            if (deduction > 0) {
-                resultsSection.style.display = 'block';
-                noDeductionMsg.style.display = 'none';
-            } else {
-                resultsSection.style.display = 'none';
-                noDeductionMsg.style.display = 'block';
-            }
-            
-            
-            // Show/hide new feature sections and calculate values
-            if (deduction > 0) {
-                document.getElementById('action-buttons-section').style.display = 'block';
-                document.getElementById('savings-section').style.display = 'block';
-                document.getElementById('bigmac-section').style.display = 'block';
-                document.getElementById('regional-section').style.display = 'block';
-                
-                // Savings scenarios
-                const savings10 = taxSavings * 1.10;
-                const savings15 = taxSavings * 1.15;
-                const savings20 = taxSavings * 1.20;
-                document.getElementById('savings10').textContent = formatNumber(savings10) + ' kr';
-                document.getElementById('savings15').textContent = formatNumber(savings15) + ' kr';
-                document.getElementById('savings20').textContent = formatNumber(savings20) + ' kr';
-                
-                // BigMac Index
-                const bigmacCount = Math.floor(taxSavings / BIGMAC_PRICE);
-                const bigmacMonthly = Math.floor(bigmacCount / 12);
-                document.getElementById('bigmacCount').textContent = formatNumber(bigmacCount);
-                document.getElementById('bigmacSub').textContent = `Ca. ${bigmacMonthly} måltider per måned`;
-                
-                // Regional Comparison
-                const osloValue = taxSavings;
-                const bergenValue = taxSavings / 0.75;
-                const trondheimValue = taxSavings / 0.78;
-                const smallValue = taxSavings / 0.70;
-                document.getElementById('regionalOslo').textContent = formatNumber(osloValue) + ' kr';
-                document.getElementById('regionalBergen').textContent = formatNumber(bergenValue) + ' kr';
-                document.getElementById('regionalTrondheim').textContent = formatNumber(trondheimValue) + ' kr';
-                document.getElementById('regionalSmall').textContent = formatNumber(smallValue) + ' kr';
-            }
-            
-            // Scroll to results
-            setTimeout(() => {
-                const target = deduction > 0 ? resultsSection : noDeductionMsg;
-                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 100);
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function toggleDropdown() {
@@ -630,140 +462,14 @@
         document.getElementById('extraCosts').addEventListener('keypress', function(e) { if (e.key === 'Enter') calculate(); });
 
         // Micro-tool: Load common route
-        function loadCommonRoute() {
-            const route = document.getElementById('commonRoute').value;
-            if (route) {
-                document.getElementById('distance').value = route;
-            }
-        }
-        
-        // PDF Download
-        function downloadPDF() {
-            const distance = parseFloat(document.getElementById('distance').value) || 0;
-            const workdays = parseInt(document.getElementById('workdays').value) || 230;
-            const extraCosts = parseFloat(document.getElementById('extraCosts').value) || 0;
-            const dailyKm = document.getElementById('resultDailyKm').textContent;
-            const yearlyKm = document.getElementById('resultYearlyKm').textContent;
-            const travelCost = document.getElementById('resultTravelCost').textContent;
-            const totalCost = document.getElementById('resultTotalCost').textContent;
-            const deduction = document.getElementById('resultDeduction').textContent;
-            const savings = document.getElementById('resultSavings').textContent;
-
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(16);
-            doc.text('Pendlerfradrag 2026 - Resultat', 20, 20);
-            
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(10);
-            doc.text('Generert: ' + new Date().toLocaleDateString('nb-NO'), 20, 30);
-            
-            doc.setFontSize(11);
-            let y = 45;
-            
-            doc.text('INNDATA:', 20, y); y += 8;
-            doc.text('Avstand (en vei): ' + distance + ' km', 25, y); y += 8;
-            doc.text('Arbeidsdager: ' + workdays, 25, y); y += 8;
-            if (extraCosts > 0) {
-                doc.text('Bom/ferge: ' + formatNumber(extraCosts) + ' kr', 25, y); y += 8;
-            }
-            y += 4;
-            
-            doc.text('BEREGNING:', 20, y); y += 8;
-            doc.text('Daglig kjoreavstand: ' + dailyKm, 25, y); y += 8;
-            doc.text('Arlig kjoreavstand: ' + yearlyKm, 25, y); y += 8;
-            doc.text('Reisekostnad (1,90 kr/km): ' + travelCost, 25, y); y += 8;
-            doc.text('Total reisekostnad: ' + totalCost, 25, y); y += 12;
-            
-            doc.setFont('helvetica', 'bold');
-            doc.text('Reisefradrag: ' + deduction, 25, y); y += 8;
-            doc.text('Skattebesparelse: ' + savings, 25, y);
-            
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9);
-            doc.text('Beregnet med Kalkulatornorge.no', 20, doc.internal.pageSize.height - 10);
-            
-            doc.save('pendlerfradrag-2026.pdf');
-        }
-
-        // Social Sharing
-        function shareToX() {
-            const text = 'Jeg har beregnet mitt pendlerfradrag for 2026 med Kalkulatornorge.no - gratis og enkelt!';
-            const url = 'https://kalkulatornorge.no/pendlerfradrag.html';
-            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
-        }
-
-        function shareToFacebook() {
-            const url = 'https://kalkulatornorge.no/pendlerfradrag.html';
-            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
-        }
-
-        function shareToLinkedIn() {
-            const url = 'https://kalkulatornorge.no/pendlerfradrag.html';
-            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-        }
-
-        function copyToClipboard() {
-            const text = 'Beregn ditt pendlerfradrag for 2026 med Kalkulatornorge.no! https://kalkulatornorge.no/pendlerfradrag.html';
-            navigator.clipboard.writeText(text).then(() => {
-                alert('Teksten er kopiert til utklippstavlen!');
-            }).catch(err => {
-                console.error('Kunne ikke kopiere:', err);
-            });
-        }
-
-        // Email Results
-        function emailResults() {
-            const distance = parseFloat(document.getElementById('distance').value) || 0;
-            const workdays = parseInt(document.getElementById('workdays').value) || 230;
-            const dailyKm = document.getElementById('resultDailyKm').textContent;
-            const yearlyKm = document.getElementById('resultYearlyKm').textContent;
-            const deduction = document.getElementById('resultDeduction').textContent;
-            const savings = document.getElementById('resultSavings').textContent;
-            
-            const emailContent = `PENDLERFRADRAG 2026 - RESULTAT
-
-Beregnet: ${new Date().toLocaleDateString('nb-NO')}
-
-INNDATA:
-- Avstand (en vei): ${distance} km
-- Arbeidsdager: ${workdays}
-
-RESULTAT:
-- Daglig kjoreavstand: ${dailyKm}
-- Arlig kjoreavstand: ${yearlyKm}
-- Reisefradrag: ${deduction}
-- Skattebesparelse (22%): ${savings}
-
-Beregnet med Kalkulatornorge.no
-https://kalkulatornorge.no/pendlerfradrag.html`;
-            
-            const modal = document.createElement('div');
-            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px;';
-            modal.innerHTML = `
-                <div style="background: var(--color-surface); border-radius: 12px; padding: 24px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;">
-                    <h3 style="margin: 0 0 16px 0; font-family: 'Source Serif 4', serif;">Send resultat til deg selv</h3>
-                    <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Kopier teksten og lim inn i din e-postklient:</p>
-                    <textarea readonly style="width: 100%; height: 300px; padding: 12px; border: 1px solid var(--color-border); border-radius: 6px; font-family: monospace; font-size: 0.9rem; resize: none;">${emailContent}</textarea>
-                    <div style="display: flex; gap: 12px; margin-top: 16px; justify-content: flex-end;">
-                        <button onclick="navigator.clipboard.writeText(\`${emailContent.replace(/`/g, '\`')}\`); alert('Kopiert!'); this.closest('[style*=fixed]').remove();" style="padding: 12px 20px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">📋 Kopier</button>
-                        <button onclick="this.closest('[style*=fixed]').remove();" style="padding: 12px 20px; background: var(--color-background-alt); color: var(--color-text); border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Lukk</button>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
-            modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
-        }
     </script>
 <!-- Schema Markup -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Reisefradrag Kalkulator 2026",
-  "description": "Beregn reisefradrag (pendlerfradrag) for 2026. Nye satser: 1,90 kr/km og 12 000 kr bunnfradrag.",
+  "name": "Reisefradrag Kalkulator 2027",
+  "description": "Beregn reisefradrag (pendlerfradrag) for 2027: 1,90 kr/km og 12 000 kr bunnfradrag.",
   "url": "https://kalkulatornorge.no/pendlerfradrag.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",

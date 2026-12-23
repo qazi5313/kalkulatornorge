@@ -96,3 +96,7 @@
 .kr-cmp .row b { font-weight: 600; white-space: nowrap; }
 .kr-cmp .kr-bar { height: 14px; }
 .kr-cmp .kr-bar i { border-radius: 7px; }
+
+/* Beløp med kopiknapp i radene (mva) */
+.kr-rows b.kr-copy .copy-btn { margin: 0; }
+.kr-rows b.kr-copy { display: inline-flex; align-items: center; gap: 6px; }

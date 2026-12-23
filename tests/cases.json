@@ -438,7 +438,7 @@
         "resultDeduction": 18590,
         "resultSavings": 4090
       },
-      "kilde": "Skatteetaten 2026: 1,90 kr/km, bunnfradrag 12 000 kr, skattesats 22 %."
+      "kilde": "Skatteloven § 6-44 og Prop. 1 LS (2026–2027) tabell 1.5, uendret i 2027: 1,90 kr/km, bunnfradrag 12 000 kr, skattesats 22 %."
     },
     {
       "page": "pendlerfradrag.html",
@@ -452,7 +452,125 @@
         "resultDeduction": 108000,
         "resultSavings": 23760
       },
-      "kilde": "Skatteetaten 2026: øvre grense 120 000 kr gjelder FØR egenandelen på 12 000 kr er trukket fra."
+      "kilde": "Skatteloven § 6-44 og Prop. 1 LS (2026–2027) tabell 1.5, uendret i 2027: øvre grense 120 000 kr gjelder FØR egenandelen på 12 000 kr er trukket fra."
+    },
+    {
+      "page": "pendlerfradrag.html",
+      "name": "Reisefradrag med bom/ferge under 3 300 kr (2027)",
+      "set": {
+        "distance": 35,
+        "workdays": 230,
+        "extraCosts": 2000
+      },
+      "expect": {
+        "resultDeduction": 18590,
+        "resultSavings": 4090
+      },
+      "kilde": "FSFIN § 6-44-4 (Skatte-ABC R-8-7.1): bom og ferge gir bare fradrag når kostnadene er over 3 300 kr i året. 2 000 kr teller ikke: 35 × 2 × 230 = 16 100 km × 1,90 = 30 590 − 12 000 = 18 590; 22 % = 4 089,80."
+    },
+    {
+      "page": "pendlerfradrag.html",
+      "name": "Reisefradrag med bom/ferge over 3 300 kr (2027)",
+      "set": {
+        "distance": 35,
+        "workdays": 230,
+        "extraCosts": 4000
+      },
+      "expect": {
+        "resultDeduction": 22590,
+        "resultSavings": 4970
+      },
+      "kilde": "FSFIN § 6-44-4: over 3 300 kr teller hele beløpet. 30 590 + 4 000 = 34 590 − 12 000 = 22 590; 22 % = 4 969,80."
+    },
+    {
+      "page": "pendlerfradrag.html",
+      "name": "Reisefradrag under egenandelen (2027)",
+      "set": {
+        "distance": 10,
+        "workdays": 230,
+        "extraCosts": 0
+      },
+      "expect": {
+        "resultDeduction": 0,
+        "resultSavings": 0
+      },
+      "kilde": "Skatteloven § 6-44: 10 × 2 × 230 = 4 600 km × 1,90 = 8 740 kr, under nedre grense 12 000 kr, så fradrag 0."
+    },
+    {
+      "page": "mva.html",
+      "name": "Mva 25 % lagt til 800 kr (2027)",
+      "set": {
+        "amount": 800,
+        "rate": "25"
+      },
+      "expect": {
+        "resultTotal": 1000
+      },
+      "kilde": "Vedtak om merverdiavgift 2027 § 2 (Innst. 3 S (2026–2027)): 25 %. 800 × 1,25 = 1 000."
+    },
+    {
+      "page": "mva.html",
+      "name": "Mva 15 % lagt til 200 kr (2027)",
+      "set": {
+        "amount": 200,
+        "rate": "15"
+      },
+      "expect": {
+        "resultTotal": 230
+      },
+      "kilde": "Vedtak om merverdiavgift 2027 § 3: 15 % (næringsmidler, vann og avløp). 200 × 1,15 = 230."
+    },
+    {
+      "page": "mva.html",
+      "name": "Mva 12 % lagt til 100 kr (2027)",
+      "set": {
+        "amount": 100,
+        "rate": "12"
+      },
+      "expect": {
+        "resultTotal": 112
+      },
+      "kilde": "Vedtak om merverdiavgift 2027 § 4: 12 % (persontransport, hotell, kino m.m.). 100 × 1,12 = 112."
+    },
+    {
+      "page": "timelonn-frilanser.html",
+      "name": "Frilanser, 600 000 kr i lønn, skatt regnet ut (2027)",
+      "set": {
+        "targetSalary": 600000,
+        "taxRate": "",
+        "pensionRate": 7,
+        "expenses": 100000,
+        "buffer": 10,
+        "weeksPerYear": 46,
+        "hoursPerWeek": 30,
+        "includeMva": true
+      },
+      "expect": {
+        "resultNet": 459167,
+        "resultTax": 205764,
+        "resultTotal": 892624,
+        "resultHourlyExMva": 647
+      },
+      "kilde": "Netto for fast ansatt med 600 000 kr i 2027: 459 167 (fasiten for skatt over). Næring 2027: trygdeavgift 10,7 % (avgiftsvedtaket § 8), trinnskatt 1,7 % / 4,0 % (skattevedtaket § 3-1), 22 % av (inntekt − personfradrag 121 155). For inntekt y mellom 331 050 og 754 050: netto = y − 0,107y − (1 630,30 + 0,04(y − 331 050)) − 0,22(y − 121 155) = 0,633y + 38 265,80. 0,633y + 38 265,80 ≥ 459 167 gir y = 664 931 (664 930 gir 459 166,5). Skatt 664 931 − 459 167 = 205 764. Pensjon 7 % = 46 545,17; + 100 000; buffer 10 % av 811 476,17 = 81 147,62; omsetning 892 623,79; / (46 × 30 = 1 380) = 646,83 kr/t."
+    },
+    {
+      "page": "timelonn-frilanser.html",
+      "name": "Frilanser med egen skatteprosent 35 % (2027)",
+      "set": {
+        "targetSalary": 600000,
+        "taxRate": 35,
+        "pensionRate": 7,
+        "expenses": 100000,
+        "buffer": 10,
+        "weeksPerYear": 46,
+        "hoursPerWeek": 30,
+        "includeMva": true
+      },
+      "expect": {
+        "resultTotal": 941445,
+        "resultHourlyExMva": 682
+      },
+      "kilde": "Netto 459 167 / 0,65 = 706 410,77; pensjon 7 % = 49 448,75; + 100 000 = 855 859,52; buffer 10 % = 85 585,95; omsetning 941 445,47; / 1 380 = 682,21."
     },
     {
       "page": "arbeidsgiveravgift.html",
@@ -465,7 +583,7 @@
       "expect": {
         "resultAGA": 84600
       },
-      "kilde": "Skatteetaten 2026: sone 1 14,1 %."
+      "kilde": "Avgiftsvedtaket 2027 § 3 (Innst. 3 S (2026–2027), vedtatt 14.12.2026), samme sats som 2026: sone 1 14,1 %."
     },
     {
       "page": "arbeidsgiveravgift.html",
@@ -478,7 +596,63 @@
       "expect": {
         "resultAGA": 47400
       },
-      "kilde": "Skatteetaten 2026: sone 4a 7,9 %."
+      "kilde": "Avgiftsvedtaket 2027 § 3 (Innst. 3 S (2026–2027), vedtatt 14.12.2026), samme sats som 2026: sone 4a 7,9 %."
+    },
+    {
+      "page": "arbeidsgiveravgift.html",
+      "name": "AGA sone 1a, 3 ansatte à 500 000 kr (2027)",
+      "set": {
+        "salary": 500000,
+        "zone": "1a",
+        "employees": 3
+      },
+      "expect": {
+        "resultTotalAGA": 159000,
+        "resultAGA": 53000,
+        "resultTotal": 1659000
+      },
+      "kilde": "Avgiftsvedtaket 2027 § 3: sone Ia 10,6 % så lenge spart avgift (14,1 − 10,6 = 3,5 % av grunnlaget) er under fribeløpet 850 000 kr. 1 500 000 × 3,5 % = 52 500 < 850 000, så 1 500 000 × 10,6 % = 159 000; per ansatt 53 000; total 1 659 000."
+    },
+    {
+      "page": "arbeidsgiveravgift.html",
+      "name": "AGA sone 1a over fribeløpet, 30 mill. kr (2027)",
+      "set": {
+        "salary": 30000000,
+        "zone": "1a",
+        "employees": 1
+      },
+      "expect": {
+        "resultTotalAGA": 3380000
+      },
+      "kilde": "Avgiftsvedtaket 2027 § 3 og § 4: 30 000 000 × 3,5 % = 1 050 000 > 850 000, så avgift = 30 000 000 × 14,1 % − 850 000 = 4 230 000 − 850 000 = 3 380 000."
+    },
+    {
+      "page": "arbeidsgiveravgift.html",
+      "name": "AGA sone 3, 2 ansatte à 700 000 kr (2027)",
+      "set": {
+        "salary": 700000,
+        "zone": "3",
+        "employees": 2
+      },
+      "expect": {
+        "resultTotalAGA": 89600,
+        "resultAGA": 44800
+      },
+      "kilde": "Avgiftsvedtaket 2027 § 3: sone III 6,4 %. 1 400 000 × 6,4 % = 89 600; per ansatt 44 800."
+    },
+    {
+      "page": "arbeidsgiveravgift.html",
+      "name": "AGA sone 5 (2027)",
+      "set": {
+        "salary": 450000,
+        "zone": "5",
+        "employees": 1
+      },
+      "expect": {
+        "resultTotalAGA": 0,
+        "resultTotal": 450000
+      },
+      "kilde": "Avgiftsvedtaket 2027 § 3: sone V 0 %."
     },
     {
       "page": "stromkostnad.html",

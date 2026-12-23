@@ -4,7 +4,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Timelønn Kalkulator for Frilansere 2026 – Riktig timepris</title>
+    <title>Timelønn Kalkulator for Frilansere 2027 – Riktig timepris</title>
     <meta name="description" content="Gratis timepris-kalkulator for frilansere og selvstendig næringsdrivende. Beregn hva du må ta i timen for å dekke lønn, skatt, utgifter og overskudd.">
     <meta name="keywords" content="timelønn frilanser, timepris kalkulator, selvstendig næringsdrivende, frilanser lønn, konsulent timepris, ENK timelønn">
     <link rel="canonical" href="https://kalkulatornorge.no/timelonn-frilanser.html">
@@ -22,10 +22,11 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
-    <script src="js/share.js?v=20261112" defer></script>
-    <meta property="og:title" content="Timelønn Kalkulator for Frilansere 2026 | Kalkulatornorge.no">
+    <script src="js/share.js?v=20261223c" defer></script>
+    <meta property="og:title" content="Timelønn Kalkulator for Frilansere 2027 | Kalkulatornorge.no">
     <meta property="og:description" content="Beregn hva du må ta i timen som frilanser for å dekke lønn, skatt og utgifter.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/timelonn-frilanser.html">
@@ -34,26 +35,15 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Hva bør timeprisen min være som frilanser?", "acceptedAnswer": {"@type": "Answer", "text": "For å matche en fastlønn på 600 000 kr bør du fakturere ca. 950-1 000 kr/time eks. mva. Dette dekker lønn, skatt, utgifter, pensjon og buffer. Typiske timepriser varierer fra 700-2 000 kr avhengig av bransje og erfaring."}},
-        {"@type": "Question", "name": "Hvor mange timer kan jeg fakturere i året som frilanser?", "acceptedAnswer": {"@type": "Answer", "text": "Realistisk kan du fakturere 1 200-1 500 timer per år. Med 46 arbeidsuker og 25-32 fakturerbare timer per uke. Resten av tiden går til administrasjon, salg, markedsføring og kompetanseheving."}},
-        {"@type": "Question", "name": "Hvordan sammenligner jeg frilansinntekt med fastlønn?", "acceptedAnswer": {"@type": "Answer", "text": "Gang fastlønnen med 1,5-1,7 for å finne tilsvarende fakturering. En fastlønn på 600 000 kr tilsvarer ca. 900 000-1 000 000 kr i årlig fakturering som frilanser, fordi du må dekke skatt, pensjon, ferie og utgifter selv."}}
+        {"@type": "Question", "name": "Hva bør timeprisen min være som frilanser?", "acceptedAnswer": {"@type": "Answer", "text": "Det avhenger av lønna du vil ha, driftsutgiftene dine og hvor mange timer du kan fakturere. Kalkulatoren regner ut skatten for et enkeltpersonforetak i 2027 og finner timeprisen som gir samme utbetaling som en fast ansatt med samme lønn."}},
+        {"@type": "Question", "name": "Hvor mange timer kan jeg fakturere i året som frilanser?", "acceptedAnswer": {"@type": "Answer", "text": "Det avhenger av hvor mye tid som går til administrasjon, salg og markedsføring, som du ikke kan fakturere. Med 46 arbeidsuker og 30 fakturerbare timer per uke blir det 1 380 timer i året."}},
+        {"@type": "Question", "name": "Hvordan sammenligner jeg frilansinntekt med fastlønn?", "acceptedAnswer": {"@type": "Answer", "text": "Finn først hva en fast ansatt får utbetalt etter skatt. Som frilanser må du ha et overskudd som gir samme utbetaling etter skatt og trygdeavgift for næringsinntekt, og i tillegg dekke pensjon, ferie og driftsutgifter selv. Kalkulatoren gjør dette regnestykket for deg."}}
       ]
     }
     </script>
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-table tr.subtotal td { font-weight: 600; background: var(--color-background); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; color: white; }
-        .total-label { font-size: 0.85rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; }
-        .total-sub { font-size: 0.8rem; opacity: 0.7; margin-top: 4px; }
-        @media (max-width: 480px) {
-            .results-total { grid-template-columns: 1fr; }
-            .total-value { font-size: 1.5rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -155,23 +145,23 @@
             <div class="section-title">Ønsket inntekt</div>
             
             <div class="form-group">
-                <label class="form-label" for="targetSalary">Ønsket årslønn (tilsvarende fastlønn)</label>
+                <label class="form-label" for="targetSalary">Ønsket lønn, som brutto årslønn i fast jobb</label>
                 <input type="number" class="form-input" id="targetSalary" placeholder="f.eks. 600000" value="600000" min="0">
-                <span class="form-hint">Hva ville du tjent i en tilsvarende fast stilling?</span>
+                <span class="form-hint">Vi regner ut hva du må ta for å få utbetalt det samme som en fast ansatt med denne lønna.</span>
             </div>
             
             <div class="section-title">Skatt og avgifter</div>
             
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label" for="taxRate">Estimert skatteprosent (%)</label>
-                    <input type="number" class="form-input" id="taxRate" placeholder="f.eks. 40" value="40" min="0" max="60">
-                    <span class="form-hint">Inkl. trygdeavgift. Typisk 35-45%</span>
+                    <label class="form-label" for="taxRate">Egen skatteprosent (valgfritt)</label>
+                    <input type="number" class="form-input" id="taxRate" placeholder="Regnes ut" min="0" max="60" step="0.1">
+                    <span class="form-hint">La stå tom, så regner vi ut skatten for et enkeltpersonforetak i 2027: trygdeavgift 10,7 %, trinnskatt og 22 % skatt.</span>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="pensionRate">Pensjonssparing (%)</label>
                     <input type="number" class="form-input" id="pensionRate" placeholder="f.eks. 7" value="7" min="0" max="20">
-                    <span class="form-hint">Anbefalt: 4-7% av overskudd</span>
+                    <span class="form-hint">Andelen av overskuddet du vil sette av til pensjon</span>
                 </div>
             </div>
             
@@ -201,7 +191,7 @@
                 <div class="form-group">
                     <label class="form-label" for="hoursPerWeek">Fakturerbare timer per uke</label>
                     <input type="number" class="form-input" id="hoursPerWeek" placeholder="f.eks. 30" value="30" min="1" max="60">
-                    <span class="form-hint">Realistisk: 25-32 timer</span>
+                    <span class="form-hint">Timene du faktisk kan ta betalt for, ikke all arbeidstid</span>
                 </div>
             </div>
             
@@ -215,30 +205,24 @@
                 Beregn timepris
             </button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Beregning</th><th>Beløp</th></tr></thead>
-                    <tbody>
-                        <tr><td>Ønsket netto utbetalt</td><td id="resultNet">0 kr</td></tr>
-                        <tr><td>+ Skatt (<span id="taxLabel">40%</span>)</td><td id="resultTax">0 kr</td></tr>
-                        <tr><td>+ Pensjonssparing (<span id="pensionLabel">7%</span>)</td><td id="resultPension">0 kr</td></tr>
-                        <tr><td>+ Driftsutgifter</td><td id="resultExpenses">0 kr</td></tr>
-                        <tr><td>+ Buffer/overskudd (<span id="bufferLabel">10%</span>)</td><td id="resultBuffer">0 kr</td></tr>
-                        <tr class="highlight"><td><strong>= Må fakturere årlig</strong></td><td id="resultTotal">0 kr</td></tr>
-                        <tr class="subtotal"><td>Fakturerbare timer per år</td><td id="resultHours">0 timer</td></tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-block">
-                        <div class="total-label">Timepris eks. mva</div>
-                        <div class="total-value" id="resultHourlyExMva">0 kr</div>
-                        <div class="total-sub">Presenter til bedriftskunder</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Timepris uten mva</p>
+                    <p class="kr-big" id="resultHourlyExMva">0 kr</p>
+                    <p class="kr-sub" id="kFrSub"></p>
+                    <div class="kr-bar" role="img" aria-label="Hva omsetningen må dekke">
+                        <i class="kr-c1" id="kbFrNetto"></i><i class="kr-c3" id="kbFrSkatt"></i><i class="kr-c2" id="kbFrPensjon"></i><i class="kr-c4" id="kbFrKost"></i><i class="kr-cn" id="kbFrBuffer"></i>
                     </div>
-                    <div class="total-block">
-                        <div class="total-label">Timepris inkl. mva</div>
-                        <div class="total-value" id="resultHourlyInclMva">0 kr</div>
-                        <div class="total-sub">Presenter til privatpersoner</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span>Utbetalt til deg<small id="kFrNettoSub"></small></span><b id="resultNet">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Skatt og trygdeavgift<small id="kFrSkattSub"></small></span><b id="resultTax">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Pensjonssparing<small id="pensionLabel"></small></span><b id="resultPension">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span>Driftsutgifter</span><b id="resultExpenses">0 kr</b></li>
+                        <li><span class="dot kr-cn"></span><span>Buffer<small id="bufferLabel"></small></span><b id="resultBuffer">0 kr</b></li>
+                        <li class="sum"><span></span><span>Må fakturere i året, uten mva</span><b id="resultTotal">0 kr</b></li>
+                        <li><span></span><span>Fakturerbare timer i året<small id="kFrTimerSub"></small></span><b id="resultHours">0</b></li>
+                    </ul>
+                    <p class="kr-note">Forenklet: pensjonssparing og buffer legges på toppen, uten fradrag for pensjonssparing. Skatten regnes for et enkeltpersonforetak uten andre inntekter.</p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -255,27 +239,31 @@
                 </script>
                 </div>
 
-                <div class="share-bar">
-                    <h3 class="share-bar-title">Del og lagre</h3>
-                    <div class="share-bar-actions">
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.pdf()">Last ned PDF</button>
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.email()">Send på e-post</button>
-                    </div>
-                    <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-                    <div class="share-bar-social">
-                        <button type="button" class="share-btn" onclick="KalkShare.x()">X</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.facebook()">Facebook</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.linkedin()">LinkedIn</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.copy()">Kopier</button>
-                    </div>
-                </div>
             </div>
         </div>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+                </div>
+            </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
-            <p>For å matche en fastlønn på <strong>600 000 kr</strong>, må du fakturere ca. <strong>1 000 kr/time</strong> (eks. mva). Husk at du ikke har betalt ferie, sykepenger eller pensjon som ansatt ville hatt.</p>
-            <p><strong>Kilde:</strong> <a href="https://www.folq.no/konsulent/" target="_blank" rel="noopener">Folq – for konsulenter</a></p>
+            <p>Kalkulatoren finner først hva en fast ansatt med lønna du oppgir får utbetalt etter skatt i 2027. Så regner den ut hvor stort overskudd et enkeltpersonforetak må ha for å få utbetalt det samme, og legger til pensjon, driftsutgifter og buffer. Husk at du som frilanser ikke har betalt ferie, sykepenger fra dag 1 eller pensjon fra en arbeidsgiver.</p>
         </div>
         
         <div class="seo-content">
@@ -286,29 +274,16 @@
                 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <div class="callout-content">
                     <div class="callout-title">Trygdeavgift for næringsdrivende</div>
-                    <p class="callout-text">Som selvstendig næringsdrivende betaler du <strong>10,8% trygdeavgift</strong> av overskuddet — høyere enn de 7,6% lønnsmottakere betaler. Dette må inn i timeprisen!</p>
+                    <p class="callout-text">Som selvstendig næringsdrivende betaler du <strong>10,7 % trygdeavgift</strong> av overskuddet i 2027 — høyere enn de 7,5 % lønnsmottakere betaler. Dette må inn i timeprisen!</p>
                 </div>
             </div>
             
-            <h2>📊 Typiske timepriser per bransje</h2>
-            <table class="info-table">
-                <thead><tr><th>Bransje</th><th>Timepris eks. mva</th><th>Inkl. MVA</th></tr></thead>
-                <tbody>
-                    <tr><td><strong>IT-konsulent</strong></td><td>1 000 - 1 800 kr</td><td><span class="rate-badge">1 250 - 2 250 kr</span></td></tr>
-                    <tr><td><strong>Designer/grafiker</strong></td><td>800 - 1 400 kr</td><td>1 000 - 1 750 kr</td></tr>
-                    <tr><td><strong>Tekstforfatter</strong></td><td>700 - 1 200 kr</td><td>875 - 1 500 kr</td></tr>
-                    <tr><td><strong>Regnskapsfører</strong></td><td>800 - 1 200 kr</td><td>1 000 - 1 500 kr</td></tr>
-                    <tr><td><strong>Fotograf</strong></td><td>1 000 - 2 000 kr</td><td>1 250 - 2 500 kr</td></tr>
-                    <tr><td><strong>Håndverker</strong></td><td>500 - 900 kr</td><td>625 - 1 125 kr</td></tr>
-                </tbody>
-            </table>
-            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Kilde: Folq rapporterer snitt på 1 400 kr/t for konsulenter</p>
             
             <div class="callout warning">
                 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <div class="callout-content">
                     <div class="callout-title">Ikke regn med 40-timers uker!</div>
-                    <p class="callout-text">Som frilanser går mye tid til administrasjon, salg, regnskap og markedsføring. Realistisk er <strong>25-30 fakturerbare timer per uke</strong>.</p>
+                    <p class="callout-text">Som frilanser går mye tid til administrasjon, salg, regnskap og markedsføring, og den tiden kan du ikke fakturere. Bruk timene du faktisk kan ta betalt for.</p>
                 </div>
             </div>
             
@@ -316,8 +291,8 @@
             <table class="info-table">
                 <thead><tr><th>Kostnadspost</th><th>Typisk beløp/år</th><th>Kommentar</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Trygdeavgift (næring)</strong></td><td>10,8% av overskudd</td><td>Høyere enn lønnsmottakere (7,6%)</td></tr>
-                    <tr><td><strong>Skatt på overskudd</strong></td><td>Ca. 35-45% totalt</td><td>Inkl. trinnskatt</td></tr>
+                    <tr><td><strong>Trygdeavgift (næring)</strong></td><td>10,7 % av overskudd (2027)</td><td>Høyere enn lønnsmottakere (7,5 %)</td></tr>
+                    <tr><td><strong>Skatt på overskudd</strong></td><td>Regnes ut i kalkulatoren</td><td>22 % skatt, trinnskatt og trygdeavgift</td></tr>
                     <tr><td><strong>Ferie (5 uker)</strong></td><td>10% av årslønn</td><td>Ingen arbeidsgiver betaler</td></tr>
                     <tr><td><strong>Sykefravær</strong></td><td>3-5% buffer</td><td>Sykepenger først dag 17</td></tr>
                     <tr><td><strong>Pensjon</strong></td><td>0-7% av overskudd</td><td>Frivillig, men anbefalt</td></tr>
@@ -332,7 +307,7 @@
                 <button class="collapsible-header" aria-expanded="true"><span class="collapsible-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Hva frilansere mangler vs. ansatte</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <div class="collapsible-content">
                     <p><strong>Som ansatt får du:</strong> Feriepenger (10,2-12%), sykepenger dag 1-16, pensjon (min 2%), arbeidsgiver betaler AGA, stabilitet, utstyr fra arbeidsgiver.</p>
-                    <p><strong>Som frilanser må du:</strong> Spare til ferie selv, betale forsikring eller mangle sykelønn, spare pensjon selv, betale trygdeavgift 10,8%, finne kunder selv, kjøpe utstyr selv.</p>
+                    <p><strong>Som frilanser må du:</strong> Spare til ferie selv, betale forsikring eller mangle sykelønn, spare pensjon selv, betale trygdeavgift (10,7 % i 2027), finne kunder selv, kjøpe utstyr selv.</p>
                 </div>
             </div>
             
@@ -341,10 +316,10 @@
                 <div class="collapsible-content">
                     <ol>
                         <li><strong>Fastsett ønsket årslønn</strong> (tilsvarende fastlønn)</li>
-                        <li><strong>Legg til skatt</strong> (ca. 35-45% av brutto)</li>
+                        <li><strong>Legg til skatt</strong> (regnes ut i kalkulatoren for ditt overskudd)</li>
                         <li><strong>Legg til utgifter</strong> (kontor, utstyr, forsikring, regnskap)</li>
                         <li><strong>Legg til buffer</strong> (10-20% for usikkerhet og overskudd)</li>
-                        <li><strong>Del på fakturerbare timer</strong> (typisk 1 200-1 500 timer/år)</li>
+                        <li><strong>Del på fakturerbare timer</strong> (timene du faktisk kan ta betalt for)</li>
                         <li><strong>Legg til MVA</strong> (25%) for endelig pris til kunde</li>
                     </ol>
                 </div>
@@ -353,7 +328,7 @@
             <h2>❓ Ofte stilte spørsmål</h2>
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Hvor mange timer kan jeg fakturere i året?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-                <div class="collapsible-content"><p>Realistisk: <strong>1 200-1 500 timer</strong>. Med 46 arbeidsuker (52 minus ferie og helligdager) og 25-32 fakturerbare timer per uke. Resten går til admin, salg og markedsføring.</p></div>
+                <div class="collapsible-content"><p>Det avhenger av hvor mye tid som går til administrasjon, salg og markedsføring, som du ikke kan fakturere. Med 46 arbeidsuker og 30 fakturerbare timer per uke blir det 1 380 timer i året.</p></div>
             </div>
             
             <div class="collapsible" onclick="toggleCollapsible(this)">
@@ -378,11 +353,11 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Satser for 2026 · sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Satser for 2027 · sist oppdatert desember 2026</span>
                 </div>
                 <ul>
                 <li><a href="https://www.skatteetaten.no/en/rettskilder/type/uttalelser/uttalelser/forskuddsutskrivingen-2026/" target="_blank" rel="noopener">Skatteetaten: Forskuddsutskrivingen 2026</a> – trygdeavgift for næringsinntekt og skattesatser</li>
-                <li><a href="https://www.folq.no/konsulent/" target="_blank" rel="noopener">Folq: For konsulenter</a> – markedsdata for timepriser</li>
+                <li><a href="https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-003s.pdf" target="_blank" rel="noopener">Stortinget: Innst. 3 S (2026–2027)</a> – trygdeavgift 2027: 10,7 % for næringsinntekt og 7,5 % for lønn</li>
                 </ul>
                 <p class="sources-box-footer">Kalkulatornorge.no er ikke tilknyttet Skatteetaten, NAV eller andre offentlige etater, og resultatene er estimater. Fant du en feil? <a href="kontakt.html">Gi beskjed</a> · <a href="om-oss.html">Slik lages kalkulatorene</a></p>
             </section>
@@ -427,73 +402,69 @@
         </div>
     </footer>
     
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
+        // Skatt og timepris regnes i js/kalk-core.js (KalkCore.skatt og KalkCore.frilanser), med kontroll mot fasiten.
+        const YEAR = 2027;
         function formatNumber(num) {
             return Math.round(num).toLocaleString('nb-NO');
         }
-
+        function kr(num) {
+            return formatNumber(num) + '\u00a0kr';
+        }
+        function pct(n) {
+            return n.toLocaleString('nb-NO', { maximumFractionDigits: 1 }) + '\u00a0%';
+        }
         function calculate() {
             const targetSalary = parseFloat(document.getElementById('targetSalary').value) || 0;
-            const taxRate = parseFloat(document.getElementById('taxRate').value) || 40;
-            const pensionRate = parseFloat(document.getElementById('pensionRate').value) || 7;
+            const taxInput = document.getElementById('taxRate').value.trim();
+            const taxRate = taxInput === '' ? 0 : parseFloat(taxInput);
+            const pensionRate = parseFloat(document.getElementById('pensionRate').value) || 0;
             const expenses = parseFloat(document.getElementById('expenses').value) || 0;
-            const bufferRate = parseFloat(document.getElementById('buffer').value) || 10;
+            const bufferRate = parseFloat(document.getElementById('buffer').value) || 0;
             const weeksPerYear = parseFloat(document.getElementById('weeksPerYear').value) || 46;
             const hoursPerWeek = parseFloat(document.getElementById('hoursPerWeek').value) || 30;
             const includeMva = document.getElementById('includeMva').checked;
-            
             if (targetSalary <= 0) {
                 alert('Vennligst oppgi ønsket årslønn');
                 return;
             }
+            if (taxInput !== '' && !(taxRate > 0 && taxRate < 100)) {
+                alert('Skatteprosenten må være mellom 0 og 100, eller stå tom');
+                return;
+            }
+            // Samme utbetaling som en fast ansatt med denne bruttolønna (skatt på lønn 2027)
+            const netto = KalkCore.skatt(targetSalary, 0, YEAR).netto;
+            const f = KalkCore.frilanser({ netto: netto, skattProsent: taxRate, pensjonProsent: pensionRate, kostnader: expenses,
+                bufferProsent: bufferRate, uker: weeksPerYear, timerPerUke: hoursPerWeek, year: YEAR });
             
-            // Calculate required revenue
-            // Net salary + tax to get gross
-            const grossBeforePension = targetSalary / (1 - (taxRate / 100));
-            const taxAmount = grossBeforePension - targetSalary;
+            document.getElementById('resultHourlyExMva').textContent = kr(f.timeprisEks);
+            document.getElementById('kFrSub').textContent = includeMva
+                ? 'Med 25 % mva blir det ' + kr(f.timeprisInkl) + ' i timen for kunder som betaler mva.'
+                : 'Du legger ikke på mva før du er registrert i Merverdiavgiftsregisteret.';
+            document.getElementById('resultNet').textContent = kr(f.netto);
+            document.getElementById('kFrNettoSub').textContent = 'Det samme som en fast ansatt med ' + kr(targetSalary) + ' i lønn får utbetalt';
+            document.getElementById('resultTax').textContent = kr(f.skatt);
+            document.getElementById('kFrSkattSub').textContent = f.skattBeregnet
+                ? 'Regnet ut for enkeltpersonforetak ' + YEAR + ': ' + kr(f.inntekt) + ' i overskudd'
+                : 'Din egen sats: ' + pct(taxRate) + ' av ' + kr(f.inntekt);
+            document.getElementById('resultPension').textContent = kr(f.pensjon);
+            document.getElementById('pensionLabel').textContent = pct(pensionRate) + ' av overskuddet';
+            document.getElementById('resultExpenses').textContent = kr(f.kostnader);
+            document.getElementById('resultBuffer').textContent = kr(f.buffer);
+            document.getElementById('bufferLabel').textContent = pct(bufferRate) + ' ekstra for usikkerhet';
+            document.getElementById('resultTotal').textContent = kr(f.omsetning);
+            document.getElementById('resultHours').textContent = formatNumber(f.timer);
+            document.getElementById('kFrTimerSub').textContent = weeksPerYear + ' uker × ' + hoursPerWeek + ' timer';
+            [['kbFrNetto', f.netto], ['kbFrSkatt', f.skatt], ['kbFrPensjon', f.pensjon], ['kbFrKost', f.kostnader], ['kbFrBuffer', f.buffer]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                el.hidden = v <= 0;
+                el.style.width = (v / f.omsetning * 100) + '%';
+            });
             
-            // Add pension on top of gross
-            const pensionAmount = grossBeforePension * (pensionRate / 100);
-            
-            // Subtotal before expenses and buffer
-            const subtotalBeforeExpenses = grossBeforePension + pensionAmount + expenses;
-            
-            // Add buffer
-            const bufferAmount = subtotalBeforeExpenses * (bufferRate / 100);
-            
-            // Total required revenue
-            const totalRevenue = subtotalBeforeExpenses + bufferAmount;
-            
-            // Calculate billable hours
-            const billableHours = weeksPerYear * hoursPerWeek;
-            
-            // Calculate hourly rate
-            const hourlyRateExMva = totalRevenue / billableHours;
-            const hourlyRateInclMva = includeMva ? hourlyRateExMva * 1.25 : hourlyRateExMva;
-            
-            // Update labels
-            document.getElementById('taxLabel').textContent = taxRate + '%';
-            document.getElementById('pensionLabel').textContent = pensionRate + '%';
-            document.getElementById('bufferLabel').textContent = bufferRate + '%';
-            
-            // Update results
-            document.getElementById('resultNet').textContent = formatNumber(targetSalary) + ' kr';
-            document.getElementById('resultTax').textContent = formatNumber(taxAmount) + ' kr';
-            document.getElementById('resultPension').textContent = formatNumber(pensionAmount) + ' kr';
-            document.getElementById('resultExpenses').textContent = formatNumber(expenses) + ' kr';
-            document.getElementById('resultBuffer').textContent = formatNumber(bufferAmount) + ' kr';
-            document.getElementById('resultTotal').textContent = formatNumber(totalRevenue) + ' kr';
-            document.getElementById('resultHours').textContent = formatNumber(billableHours) + ' timer';
-            
-            // Round hourly rate to nearest 50
-            const roundedHourlyExMva = Math.ceil(hourlyRateExMva / 50) * 50;
-            const roundedHourlyInclMva = Math.ceil(hourlyRateInclMva / 50) * 50;
-            
-            document.getElementById('resultHourlyExMva').textContent = formatNumber(roundedHourlyExMva) + ' kr';
-            document.getElementById('resultHourlyInclMva').textContent = includeMva ? formatNumber(roundedHourlyInclMva) + ' kr' : 'N/A';
-            
-            // Show results
             document.getElementById('results').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
@@ -527,7 +498,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Timelønn Kalkulator for Frilansere 2026",
+  "name": "Timelønn Kalkulator for Frilansere 2027",
   "description": "Beregn riktig timepris som frilanser. Inkluderer skatt, utgifter og buffer for selvstendig næringsdrivende.",
   "url": "https://kalkulatornorge.no/timelonn-frilanser.html",
   "applicationCategory": "FinanceApplication",

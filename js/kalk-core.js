@@ -48,6 +48,8 @@
                 { threshold: Infinity, rate: 0.179 }
             ],
             trygdeavgift: 0.075, trygdeavgiftNedreGrense: 99650, trygdeavgiftOpptrapping: 0.25,
+            // Næringsinntekt: 10,7 % (vedtak om avgifter til folketrygden 2027 § 8, Innst. 3 S (2026–2027))
+            trygdeavgiftNaering: 0.107,
             skattAlminneligInntekt: 0.22, minstefradragRate: 0.46, minstefradragMax: 99550, personfradrag: 121155
         }
     };
@@ -185,6 +187,88 @@
         };
     }
 
+
+    // ---------------------------------------------------------------------------------------
+    // Arbeidsgiveravgift 2027. Kilde: Stortingets vedtak om avgifter til folketrygden 2027 § 3 og § 4
+    // (Innst. 3 S (2026–2027), vedtatt 14.12.2026). Sone Ia: 10,6 % til forskjellen mot 14,1 %
+    // når fribeløpet på 850 000 kr per foretak, deretter 14,1 %.
+    var AGA_SATSER = { '1': 0.141, '1a': 0.141, '2': 0.106, '3': 0.064, '4': 0.051, '4a': 0.079, '5': 0 };
+    var AGA_1A_REDUSERT = 0.106;
+    var AGA_FRIBELOP = 850000;
+    function arbeidsgiveravgift(lonn, sone, ansatte) {
+        var n = Math.max(1, Math.floor(ansatte || 1));
+        var grunnlag = lonn * n;
+        var aga, fribelopBrukt = false;
+        if (sone === '1a') {
+            var spart = grunnlag * (AGA_SATSER['1'] - AGA_1A_REDUSERT);
+            if (spart > AGA_FRIBELOP) { spart = AGA_FRIBELOP; fribelopBrukt = true; }
+            aga = grunnlag * AGA_SATSER['1'] - spart;
+        } else {
+            aga = grunnlag * AGA_SATSER[sone];
+        }
+        return { lonn: lonn, sone: sone, ansatte: n, grunnlag: grunnlag, aga: aga, agaPerAnsatt: aga / n,
+                 total: grunnlag + aga, sats: grunnlag > 0 ? aga / grunnlag : 0, fribelopBrukt: fribelopBrukt };
+    }
+
+    // Reisefradrag 2027 (arbeidsreiser). Kilometersats 1,90 kr og grenser 12 000 / 120 000 kr
+    // (skatteloven § 6-44, ikke endret for 2027; Prop. 1 LS (2026–2027) tabell 1.5).
+    // Bom og ferge: teller bare når de er over 3 300 kr i året, og da hele beløpet (FSFIN § 6-44-4).
+    var REISE = { kmSats: 1.90, nedreGrense: 12000, ovreGrense: 120000, bomFergeTerskel: 3300, skattesats: 0.22 };
+    function reisefradrag(kmEnVei, dager, bomFerge) {
+        var kmAar = kmEnVei * 2 * dager;
+        var avstand = kmAar * REISE.kmSats;
+        var bf = bomFerge > REISE.bomFergeTerskel ? bomFerge : 0;
+        var grunnlag = avstand + bf;
+        var fradrag = Math.max(0, Math.min(grunnlag, REISE.ovreGrense) - REISE.nedreGrense);
+        return { kmDag: kmEnVei * 2, kmAar: kmAar, avstand: avstand, bomFerge: bf, bomFergeIgnorert: bomFerge > 0 && bf === 0,
+                 grunnlag: grunnlag, taket: grunnlag > REISE.ovreGrense, fradrag: fradrag, skattesparing: fradrag * REISE.skattesats };
+    }
+
+    // Merverdiavgift 2027: 25, 15 og 12 % (vedtak om merverdiavgift 2027 §§ 2–4, Innst. 3 S (2026–2027)).
+    var MVA_SATSER = [0.25, 0.15, 0.12, 0];
+    function mva(belop, sats, inkludert) {
+        var eks = inkludert ? belop / (1 + sats) : belop;
+        var avgift = eks * sats;
+        return { eks: eks, mva: avgift, inkl: eks + avgift, sats: sats };
+    }
+
+    // Skatt på næringsinntekt i enkeltpersonforetak (ingen minstefradrag, trygdeavgift med næringssats)
+    function skattNaering(inntekt, year) {
+        var r = rates(year);
+        var alminnelig = Math.max(0, inntekt);
+        var skattAlminnelig = Math.max(0, alminnelig - r.personfradrag) * r.skattAlminneligInntekt;
+        var trinn = trinnskatt(inntekt, year);
+        var trygd = inntekt <= r.trygdeavgiftNedreGrense ? 0
+            : Math.min(inntekt * r.trygdeavgiftNaering, (inntekt - r.trygdeavgiftNedreGrense) * r.trygdeavgiftOpptrapping);
+        var total = skattAlminnelig + trinn + trygd;
+        return { inntekt: inntekt, skattAlminnelig: skattAlminnelig, trinnskatt: trinn, trygdeavgift: trygd, total: total, netto: inntekt - total };
+    }
+    // Næringsinntekt som gir ønsket netto (minste hele krone)
+    function naeringFraNetto(netto, year) {
+        var low = netto - 1, high = netto * 3;
+        while (high - low > 1) {
+            var mid = Math.floor((low + high) / 2);
+            if (skattNaering(mid, year).netto < netto) low = mid; else high = mid;
+        }
+        return high;
+    }
+
+    // Timepris for frilanser: ønsket netto lønn → nødvendig omsetning → timepris
+    function frilanser(o) {
+        var inntekt, skatt;
+        if (o.skattProsent > 0) { inntekt = o.netto / (1 - o.skattProsent / 100); skatt = inntekt - o.netto; }
+        else { inntekt = naeringFraNetto(o.netto, o.year); skatt = skattNaering(inntekt, o.year).total; }
+        var pensjon = inntekt * (o.pensjonProsent / 100);
+        var forBuffer = inntekt + pensjon + o.kostnader;
+        var buffer = forBuffer * (o.bufferProsent / 100);
+        var omsetning = forBuffer + buffer;
+        var timer = o.uker * o.timerPerUke;
+        var timeprisEks = timer > 0 ? omsetning / timer : 0;
+        return { netto: o.netto, inntekt: inntekt, skatt: skatt, pensjon: pensjon, kostnader: o.kostnader, buffer: buffer,
+                 omsetning: omsetning, timer: timer, timeprisEks: timeprisEks, timeprisInkl: timeprisEks * 1.25,
+                 skattBeregnet: !(o.skattProsent > 0) };
+    }
+
     // ---------------------------------------------------------------------------------------
     // KONTROLL: ingen tall vises hvis regnestykket ikke stemmer.
     // 1) Før første beregning regnes hele fasiten (tests/cases.json) på nytt her i nettleseren.
@@ -225,11 +309,28 @@
         {"f":"sykepenger","a":[50000,20,"employee"],"e":{"total":46154,"arbeidsgiver":36923,"nav":9231}},
         {"f":"sykepenger","a":[80000,20,"employee"],"e":{"total":63023}},
         {"f":"sykepenger","a":[50000,20,"selfEmployed"],"e":{"total":7385}},
-        {"f":"overtid","a":[50000,37.5,10,40],"e":{"total":4308}}
+        {"f":"overtid","a":[50000,37.5,10,40],"e":{"total":4308}},
+        {"f":"reisefradrag","a":[35,230,0],"e":{"fradrag":18590,"skattesparing":4090}},
+        {"f":"reisefradrag","a":[300,230,0],"e":{"fradrag":108000,"skattesparing":23760}},
+        {"f":"reisefradrag","a":[35,230,2000],"e":{"fradrag":18590,"skattesparing":4090}},
+        {"f":"reisefradrag","a":[35,230,4000],"e":{"fradrag":22590,"skattesparing":4970}},
+        {"f":"reisefradrag","a":[10,230,0],"e":{"fradrag":0,"skattesparing":0}},
+        {"f":"mva","a":[800,0.25,false],"e":{"inkl":1000}},
+        {"f":"mva","a":[200,0.15,false],"e":{"inkl":230}},
+        {"f":"mva","a":[100,0.12,false],"e":{"inkl":112}},
+        {"f":"frilanser","a":[{"netto":459167,"skattProsent":0,"pensjonProsent":7,"kostnader":100000,"bufferProsent":10,"uker":46,"timerPerUke":30,"year":2027}],"e":{"netto":459167,"skatt":205764,"omsetning":892624,"timeprisEks":647}},
+        {"f":"frilanser","a":[{"netto":459167,"skattProsent":35,"pensjonProsent":7,"kostnader":100000,"bufferProsent":10,"uker":46,"timerPerUke":30,"year":2027}],"e":{"omsetning":941445,"timeprisEks":682}},
+        {"f":"arbeidsgiveravgift","a":[600000,"1",1],"e":{"agaPerAnsatt":84600}},
+        {"f":"arbeidsgiveravgift","a":[600000,"4a",1],"e":{"agaPerAnsatt":47400}},
+        {"f":"arbeidsgiveravgift","a":[500000,"1a",3],"e":{"aga":159000,"agaPerAnsatt":53000,"total":1659000}},
+        {"f":"arbeidsgiveravgift","a":[30000000,"1a",1],"e":{"aga":3380000}},
+        {"f":"arbeidsgiveravgift","a":[700000,"3",2],"e":{"aga":89600,"agaPerAnsatt":44800}},
+        {"f":"arbeidsgiveravgift","a":[450000,"5",1],"e":{"aga":0,"total":450000}}
     ];
     // FASIT-SLUTT
 
-    var raw = { skatt: skatt, bruttoFraNetto: bruttoFraNetto, feriepenger: feriepenger, sykepenger: sykepenger, overtid: overtid };
+    var raw = { skatt: skatt, bruttoFraNetto: bruttoFraNetto, feriepenger: feriepenger, sykepenger: sykepenger, overtid: overtid,
+        arbeidsgiveravgift: arbeidsgiveravgift, reisefradrag: reisefradrag, mva: mva, frilanser: frilanser };
     var state = { checked: false, ok: true, reason: '' };
 
     var PAUSE_TEXT = {
@@ -323,6 +424,38 @@
             if (!near(r.total, r.medTillegg * r.timer)) return 'overtid: totalen er ikke timelønn med tillegg ganger timer';
             return null;
         },
+        arbeidsgiveravgift: function (r) {
+            var bad = allNums(r, ['grunnlag', 'aga', 'agaPerAnsatt', 'total']);
+            if (bad) return 'arbeidsgiveravgift: ' + bad + ' er ikke et gyldig beløp';
+            if (!(r.sone in AGA_SATSER)) return 'arbeidsgiveravgift: ukjent sone';
+            if (!near(r.total, r.grunnlag + r.aga)) return 'arbeidsgiveravgift: lønn + avgift ≠ total';
+            if (r.aga > r.grunnlag * 0.141 + 0.01) return 'arbeidsgiveravgift: avgiften er høyere enn 14,1 %';
+            if (r.sone === '1a' && r.aga < r.grunnlag * AGA_1A_REDUSERT - 0.01) return 'arbeidsgiveravgift: sone Ia under 10,6 %';
+            return null;
+        },
+        reisefradrag: function (r) {
+            var bad = allNums(r, ['kmAar', 'avstand', 'bomFerge', 'grunnlag', 'fradrag', 'skattesparing']);
+            if (bad) return 'reisefradrag: ' + bad + ' er ikke et gyldig beløp';
+            if (r.fradrag > REISE.ovreGrense - REISE.nedreGrense + 0.01) return 'reisefradrag: over øvre grense';
+            if (!near(r.grunnlag, r.avstand + r.bomFerge)) return 'reisefradrag: grunnlaget stemmer ikke';
+            if (!near(r.skattesparing, r.fradrag * 0.22)) return 'reisefradrag: skattesparingen stemmer ikke';
+            return null;
+        },
+        mva: function (r) {
+            var bad = allNums(r, ['eks', 'mva', 'inkl']);
+            if (bad) return 'mva: ' + bad + ' er ikke et gyldig beløp';
+            if (!(r.sats >= 0 && r.sats <= 1)) return 'mva: satsen må være mellom 0 og 100 %';
+            if (!near(r.inkl, r.eks + r.mva, 0.001) || !near(r.mva, r.eks * r.sats, 0.001)) return 'mva: beløpene henger ikke sammen';
+            return null;
+        },
+        frilanser: function (r) {
+            var bad = allNums(r, ['netto', 'inntekt', 'skatt', 'pensjon', 'kostnader', 'buffer', 'omsetning', 'timer', 'timeprisEks']);
+            if (bad) return 'frilanser: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.inntekt - r.skatt, r.netto, 1)) return 'frilanser: inntekt − skatt ≠ ønsket netto';
+            if (!near(r.omsetning, r.inntekt + r.pensjon + r.kostnader + r.buffer, 0.05)) return 'frilanser: delene summerer ikke til omsetningen';
+            if (r.timer > 0 && !near(r.timeprisEks * r.timer, r.omsetning, 0.05)) return 'frilanser: timepris × timer ≠ omsetning';
+            return null;
+        },
         bruttoFraNetto: function (b, a) {
             if (!isNum(b)) return 'brutto fra netto: ikke et gyldig beløp';
             if (raw.skatt(b, 0, a[1]).netto < a[0] - 1 || raw.skatt(b - 1, 0, a[1]).netto >= a[0]) return 'brutto fra netto: bruttolønna gir ikke ønsket nettolønn';
@@ -369,6 +502,12 @@
         feriepenger: guarded('feriepenger'),
         sykepenger: guarded('sykepenger'),
         overtid: guarded('overtid'),
+        arbeidsgiveravgift: guarded('arbeidsgiveravgift'),
+        reisefradrag: guarded('reisefradrag'),
+        mva: guarded('mva'),
+        frilanser: guarded('frilanser'),
+        AGA_SATSER: AGA_SATSER,
+        REISE: REISE,
         kontroll: state
     };
 })(typeof window !== 'undefined' ? window : globalThis);
