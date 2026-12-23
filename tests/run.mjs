@@ -49,8 +49,13 @@ for (const c of cases) {
   // Annonser og analyse er ikke nødvendig for testen
   await page.route('**/*', (route) => {
     const u = route.request().url();
+    // Uten nett (f.eks. i en sandkasse): LOCAL_LIBS=<mappe med node_modules> gir Chart.js og jsPDF lokalt
+    if (process.env.LOCAL_LIBS && /chart\.umd/.test(u)) return route.fulfill({ path: join(process.env.LOCAL_LIBS, 'chart.js/dist/chart.umd.js'), contentType: 'text/javascript' });
+    if (process.env.LOCAL_LIBS && /jspdf/.test(u)) return route.fulfill({ path: join(process.env.LOCAL_LIBS, 'jspdf/dist/jspdf.umd.min.js'), contentType: 'text/javascript' });
     return /googlesyndication|googletagmanager|google-analytics|doubleclick/.test(u) ? route.abort() : route.continue();
   });
+  const pageErrors = [];
+  page.on('pageerror', (e) => pageErrors.push(e.message));
   const problems = [];
   try {
     await page.goto(base + c.page, { waitUntil: 'domcontentloaded' });
@@ -72,6 +77,11 @@ for (const c of cases) {
         if (!(Math.abs(got - want) <= TOLERANCE)) problems.push(`${id}: viste ${text.trim() || '(tomt)'}, fasit ${want}`);
       }
     }
+    // Ingen side skal noen gang vise NaN, Infinity eller undefined etter en beregning (f.eks. deling på null)
+    await page.waitForTimeout(400);
+    const shown = await page.evaluate(() => document.body.innerText);
+    const bad = shown.match(/.{0,40}\b(NaN|Infinity|undefined)\b.{0,20}/);
+    if (bad) problems.push(`siden viser «${bad[0].trim()}»`);
   } catch (e) {
     problems.push('Feil under testen: ' + e.message.split('\n')[0]);
   }

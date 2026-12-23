@@ -18,7 +18,7 @@ export function isReadableScriptString(s) {
   if (!t || !/\p{L}/u.test(t)) return false;
   if (/^(https?:|mailto:|\/|#|\.|data:)/.test(t)) return false;
   // Ord som limes på et tall i teksten (" dager", " timer") er tekst for leseren selv om de er ett ord
-  if (/^\s+\p{L}[\p{L}.]*\)?$|^\p{L}+\s+$/u.test(s) && !/^\s*(kr|px|em|rem|vh|vw|ms|s)\s*$/.test(s)) return true;
+  if (/^\s+\p{L}[\p{L}.]*\)?\s*$|^\p{L}+\s+$/u.test(s) && !/^\s*(kr|px|em|rem|vh|vw|ms|s)\s*$/.test(s)) return true;
   if (/^[\w$.-]+$/.test(t) && !/[æøåÆØÅ]/.test(t)) return false; // ett "ord" uten mellomrom: id, nøkkel, klasse
   if (/^[\w-]+(\s+[\w-]+)*$/.test(t) && /^(bold|normal|italic|helvetica|times|courier|smooth|start|center|end|auto|none|block|flex|open|active|hidden|visible)\b/.test(t)) return false;
   if (/^[\d\s.,:%()+\-–]*$/.test(t)) return false;
@@ -61,7 +61,7 @@ function translateJson(v, tr, key) {
  * Går gjennom en norsk side og kaller tr(tekst, type) for hver tekst for leseren.
  * tr returnerer oversettelsen (eller teksten selv ved innsamling). Returnerer ny HTML.
  */
-export function transform(html, tr, { onScript } = {}) {
+export function transform(html, tr, { onScript, known } = {}) {
   const $ = cheerio.load(html, { decodeEntities: false, xml: false });
 
   // Tekstnoder (ikke i script/style)
@@ -99,7 +99,9 @@ export function transform(html, tr, { onScript } = {}) {
       $(el).html('\n' + JSON.stringify(out, null, 2) + '\n    ');
       return;
     }
-    const strings = scriptStrings(code).filter((s) => isReadableScriptString(s.value));
+    // Også ett-ords tekster (f.eks. etiketter i grafer) når oversettelsesfila har dem.
+    // Pass på: legg aldri inn et ord som også brukes som nøkkel/verdi i koden (f.eks. i en if-test).
+    const strings = scriptStrings(code).filter((s) => isReadableScriptString(s.value) || (known && known.has(s.value)));
     let res = code;
     for (const s of strings.sort((a, b) => b.start - a.start)) {
       const t = tr(s.value, 'script');
