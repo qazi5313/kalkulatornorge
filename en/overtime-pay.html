@@ -1,48 +1,438 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
+<!DOCTYPE html><html lang="en"><head>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overtime Pay Calculator Norway – 40% and 100% Overtime</title>
-    <meta name="description" content="Calculate overtime pay in Norway with the legal minimum of 40% or a higher supplement. 50 000 kr a month and 10 overtime hours at 40% gives 4 308 kr before tax.">
+    <title>Overtime calculator 2026 – calculate overtime pay</title>
+    <meta name="description" content="Free overtime calculator for 2026. Calculate overtime pay with 40% or 100% extra. Weekday, evening and weekend overtime.">
+    <meta name="keywords" content="overtid, overtidskalkulator, overtidsbetaling, 40 prosent tillegg, 100 prosent tillegg, helgeovertid, arbeidsmiljøloven">
     <link rel="canonical" href="https://kalkulatornorge.no/en/overtime-pay.html">
     <link rel="alternate" hreflang="nb" href="https://kalkulatornorge.no/overtid.html">
     <link rel="alternate" hreflang="en" href="https://kalkulatornorge.no/en/overtime-pay.html">
     <link rel="alternate" hreflang="uk" href="https://kalkulatornorge.no/uk/overtime-pay.html">
     <link rel="alternate" hreflang="x-default" href="https://kalkulatornorge.no/overtid.html">
-
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Kalkulator">
+    <meta name="apple-mobile-web-app-title" content="Calculator">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/site.webmanifest">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
-    <link rel="stylesheet" href="/css/i18n.css?v=20261222">
     <script src="/js/theme.js?v=20261222"></script>
-    <script src="/js/lang.js?v=20261222" defer></script>
-
-    <meta property="og:title" content="Overtime Pay Calculator Norway – 40% and 100% Overtime">
-    <meta property="og:description" content="Calculate overtime pay in Norway with the legal minimum of 40% or a higher supplement. 50 000 kr a month and 10 overtime hours at 40% gives 4 308 kr before tax.">
+    <script src="/js/lang.js?v=20261222" defer=""></script>
+    <script src="/js/share.js?v=20261112" defer=""></script>
+    <meta property="og:title" content="Overtime calculator 2026 | Kalkulatornorge.no">
+    <meta property="og:description" content="Calculate overtime pay with 40% or 100% extra.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/en/overtime-pay.html">
     <meta property="og:locale" content="en_GB">
-    <meta property="og:site_name" content="Kalkulatornorge.no">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much overtime supplement do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the Working Environment Act you are entitled to a supplement of at least 40% for overtime. Many collective agreements give 50% or 100%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as overtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Overtime is work beyond normal working hours, usually over 9 hours a day or 40 hours a week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose time off instead of payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can agree to take time off hour for hour, but you are still entitled to the overtime supplement in money."
+      }
+    }
+  ]
+}
+    </script>
+    <style>
+        .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
+        .results-table tr.highlight td:last-child { color: var(--color-primary); }
+        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
+        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
+        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+        @media (max-width: 480px) {
+            .results-total { flex-direction: column; text-align: center; gap: 16px; }
+            .total-value { font-size: 1.75rem; }
+        }
+        .info-box-header svg { color: var(--color-primary); }
+        .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
+        .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
+        .info-box a { color: var(--color-primary); text-decoration: none; }
+        .info-box a:hover { text-decoration: underline; }
+        .seo-content p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .seo-content a { color: var(--color-primary); text-decoration: none; }
+        .seo-content a:hover { text-decoration: underline; }
+        .callout { border-radius: 12px; padding: 20px 24px; margin: 24px 0; display: flex; gap: 16px; }
+        .callout-text { margin: 0; font-size: 0.9rem; }
+        .callout.tip { background: var(--color-success-bg); border-left: 4px solid var(--color-success); }
+        .callout.tip .callout-icon { color: var(--color-success); }
+        .callout.warning .callout-icon { color: var(--color-warning-text); }
+        .callout.info .callout-icon { color: var(--color-primary); }
+        .info-table .rate-badge { display: inline-block; background: var(--color-primary-light); color: var(--color-primary); padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
+        .info-table tr:hover td { background: var(--color-background); }
+        .collapsible { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; margin: 16px 0; overflow: hidden; }
+        .collapsible-header { width: 100%; padding: 18px 24px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; text-align: left; }
+        .collapsible-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--color-text); display: flex; align-items: center; gap: 10px; }
+        .collapsible-icon { transition: transform 0.3s; color: var(--color-text-secondary); }
+        .collapsible-content { display: none; padding: 0 24px 24px 24px; }
+        .collapsible.open .collapsible-content { display: block; }
+        .collapsible-content p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.7; margin: 0 0 12px 0; }
+        .collapsible-content ul { margin: 12px 0; padding-left: 20px; }
+        .collapsible-content li { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 8px; line-height: 1.5; }
+        .related-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px; text-decoration: none; transition: all 0.2s; display: flex; align-items: flex-start; gap: 14px; overflow: hidden; }
+        .related-card-icon { width: 40px; height: 40px; background: var(--color-primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .related-card-icon svg { width: 20px; height: 20px; }
+        .related-card-text { flex: 1; min-width: 0; }
+        .related-card-text h4 { font-size: 0.95rem; font-weight: 600; color: var(--color-text); margin: 0 0 4px 0; word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; }
+        .related-card-text p { font-size: 0.8rem; color: var(--color-text-secondary); margin: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .disclaimer p { margin: 0; color: var(--color-text); font-size: 0.9rem; }
+        .dropdown-btn:hover { border-color: var(--color-primary); background: var(--color-background); }
+        .dropdown-btn svg:last-child { transition: transform 0.2s; }
+        .dropdown-menu.open .dropdown-btn svg:last-child { transform: rotate(180deg); }
+        .dropdown-content { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s; z-index: 1000; max-height: 70vh; overflow-y: auto; }
+        .dropdown-menu.open .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-category { padding: 12px 16px 6px 16px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-secondary); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; text-decoration: none; color: var(--color-text); font-size: 0.9rem; transition: background 0.15s; }
+        .dropdown-item.active { background: var(--color-primary-light); color: var(--color-primary); font-weight: 500; }
+        .dropdown-item-icon svg { width: 14px; height: 14px; }
+        .dropdown-item.active .dropdown-item-icon { background: var(--color-primary); }
+        .dropdown-item.active .dropdown-item-icon svg path { fill: white; }
+        .calc-page .header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+        .calc-page .header-content { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+    </style>
+</head>
+<body class="calc-page">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/en/" class="logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="17" viewBox="0 0 18 15" fill="none"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="white"></path></svg>
+                    </div>
+                    <span class="logo-text">Kalkulatornorge.no</span>
+                </a>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <button class="dropdown-btn" onclick="toggleDropdown()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                        Other calculators
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-category">Work &amp; salary</div>
+                        <a href="/en/tax-calculator.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 17 16" fill="none"><path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"></path></svg></span>Tax calculator</a>
+                        <a href="/en/gross-to-net-salary.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 15" fill="none"><path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"></path></svg></span>Gross/net salary</a>
+                        <a href="/en/holiday-pay.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 19 19" fill="none"><path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"></path></svg></span>Holiday pay</a>
+                        <a href="/en/overtime-pay.html" class="dropdown-item active"><span class="dropdown-item-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"></path></svg></span>Overtime</a>
+                        <a href="/arbeidsgiveravgift.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 15" fill="none"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="#C4533A"></path></svg></span>Employer’s contribution (in Norwegian)</a>
+                        <div class="dropdown-category">Household</div>
+                        <a href="/stromkostnad.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path d="M5.07715 4.44238H10.1543V0H11.8457V4.44238H15.2305V6.21973H14.3848V8.33496C14.3847 11.7866 11.8007 14.6321 8.46191 15.0488V17.7695H6.76953V15.0498C3.43037 14.6335 0.845797 11.7869 0.845703 8.33496V6.21973H0V4.44238H3.38477V0H5.07715V4.44238Z" fill="#C4533A"></path></svg></span>Electricity cost (in Norwegian)</a>
+                        <a href="/bilkostnad.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 20 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 5H20V7H19V15.5H16V13H4V15.5H1V7H0V5H3L5 0H15L17 5ZM5 8C4.44772 8 4 8.44772 4 9C4 9.55228 4.44772 10 5 10C5.55228 10 6 9.55228 6 9C6 8.44772 5.55228 8 5 8ZM15 8C14.4477 8 14 8.44772 14 9C14 9.55228 14.4477 10 15 10C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8ZM5 5H15L14 2H6L5 5Z" fill="#C4533A"></path></svg></span>Car costs (in Norwegian)</a>
+                        <div class="dropdown-category">Family &amp; health</div>
+                        <a href="/barnebidrag.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path d="M1.5 15C2.32843 15 3 15.6716 3 16.5C3 17.3284 2.32843 18 1.5 18C0.671573 18 0 17.3284 0 16.5C0 15.6716 0.671573 15 1.5 15ZM12.5 15C13.3284 15 14 15.6716 14 16.5C14 17.3284 13.3284 18 12.5 18C11.6716 18 11 17.3284 11 16.5C11 15.6716 11.6716 15 12.5 15ZM16 6H14V14H0V7H12.5V4.5H16V6ZM8.5 6H0.5C0.5 2.68629 3.18629 0 6.5 0H8.5V6Z" fill="#C4533A"></path></svg></span>Child support (in Norwegian)</a>
+                        <a href="/en/sick-pay.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 16" fill="none"><path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"></path></svg></span>Sick pay</a>
+                        <div class="dropdown-category">Transport</div>
+                        <a href="/pendlerfradrag.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 20 14" fill="none"><path d="M16.5 5L20 5.5V12H17.8262C17.4141 13.1647 16.3059 14 15 14C13.6941 14 12.5859 13.1647 12.1738 12H7.80762C7.3955 13.1647 6.2873 14 4.98145 14C3.67559 14 2.56739 13.1647 2.15527 12H0V5H1.5L3.5 0H12.5L16.5 5ZM5.05664 9.6123C4.24394 9.6125 3.58516 10.2713 3.58496 11.084C3.58496 11.4303 3.70513 11.7486 3.90527 12H3.86621C3.95827 12.1026 4.06492 12.1913 4.18164 12.2656C4.42641 12.4473 4.72841 12.5566 5.05664 12.5566C5.86963 12.5566 6.5293 11.897 6.5293 11.084C6.5291 10.2712 5.86951 9.6123 5.05664 9.6123ZM15.0088 9.6123C14.1959 9.6123 13.5373 10.2712 13.5371 11.084C13.5371 11.897 14.1958 12.5566 15.0088 12.5566C15.8217 12.5566 16.4805 11.8969 16.4805 11.084C16.4803 10.2712 15.8216 9.61237 15.0088 9.6123ZM4 5H7.5V2H5L4 5ZM9 5H14L11.5 2H9V5Z" fill="#C4533A"></path></svg></span>Commuter deduction (in Norwegian)</a>
+                        <a href="/tilhengervekt.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 20 16" fill="none"><path d="M17 11H20V13H8.98145C8.98145 14.6569 7.6383 16 5.98145 16C4.32459 16 2.98145 14.6569 2.98145 13H0V0H17V11ZM5.98145 11.6211C5.21976 11.6211 4.60254 12.2383 4.60254 13C4.60254 13.7617 5.21976 14.3789 5.98145 14.3789C6.74313 14.3789 7.36035 13.7617 7.36035 13C7.36035 12.2383 6.74313 11.6211 5.98145 11.6211ZM2.98145 10H3.98145V2H2.98145V10ZM5.98145 10H6.98145V2H5.98145V10ZM8.98145 10H9.98145V2H8.98145V10ZM11.9814 10H12.9814V2H11.9814V10Z" fill="#C4533A"></path></svg></span>Trailer weight (in Norwegian)</a>
+                        <div class="dropdown-category">Self-employed</div>
+                        <a href="/timelonn-frilanser.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 16" fill="none"><path d="M0 0H2V14H18V16H0V0ZM4 6H7V12H4V6ZM8 2H11V12H8V2ZM12 8H15V12H12V8Z" fill="#C4533A"></path></svg></span>Hourly rate for freelancers (in Norwegian)</a>
+                        <a href="/mva.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H16V18L13.33 16.5L10.67 18L8 16.5L5.33 18L2.67 16.5L0 18V0ZM3 4H13V5.6H3V4ZM3 7.6H13V9.2H3V7.6ZM3 11.2H9V12.8H3V11.2Z" fill="#C4533A"></path></svg></span>VAT calculator (in Norwegian)</a>
+                        <div class="dropdown-category">Everyday</div>
+                        <a href="/prosent.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M13.3 1.4L14.6 2.7L2.7 14.6L1.4 13.3Z M4 1.4A2.6 2.6 0 1 1 4 6.6A2.6 2.6 0 1 1 4 1.4Z M12 9.4A2.6 2.6 0 1 1 12 14.6A2.6 2.6 0 1 1 12 9.4Z" fill="#C4533A"></path></svg></span>Percentage calculator (in Norwegian)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="calc-container">
+        <a href="/en/" class="back-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Back to all calculators</a>
+        
+        <div class="calc-header">
+            <div class="calc-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"></path></svg></div>
+            <h1>Overtime calculator 2026</h1>
+            <p>Calculate overtime pay based on your hourly wage and the type of overtime</p>
+        </div>
+        
+        <div class="calc-box">
+            <div class="form-group">
+                <label class="form-label" for="salary">Gross monthly salary (kr)</label>
+                <input type="number" class="form-input" id="salary" placeholder="e.g. 50000" min="0" step="1000">
+                <span class="form-hint">Your fixed monthly salary before tax</span>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="hoursPerWeek">Working hours per week</label>
+                    <input type="number" class="form-input" id="hoursPerWeek" value="37.5" step="0.5" min="1" max="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="overtimeHours">Overtime hours</label>
+                    <input type="number" class="form-input" id="overtimeHours" placeholder="e.g. 10" min="0.5" step="0.5">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="overtimeType">Type of overtime</label>
+                <select class="form-select" id="overtimeType">
+                    <option value="40">Weekday overtime (40% extra) – legal minimum</option>
+                    <option value="50">Weekday overtime (50% extra) – common in agreements</option>
+                    <option value="100">Weekend/evening/night (100% extra)</option>
+                </select>
+            </div>
+            <button class="calc-btn" onclick="calculate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Calculate overtime pay</button>
+            
+            <div class="results-section" id="results">
+                <table class="results-table">
+                    <thead><tr><th>Description</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>Hourly wage (basis)</td><td id="resultTimelonn">0 kr</td></tr>
+                        <tr class="highlight"><td>Overtime supplement per hour</td><td id="resultTillegg">0 kr</td></tr>
+                        <tr><td>Hourly wage with supplement</td><td id="resultTimeMedTillegg">0 kr</td></tr>
+                        <tr><td>Number of overtime hours</td><td id="resultTimer">0 hours</td></tr>
+                    </tbody>
+                </table>
+                <div class="results-total">
+                    <div class="total-left">
+                        <div class="total-label">Total overtime pay</div>
+                        <div class="total-value" id="resultTotal">0 kr</div>
+                        <div class="total-sub">Before tax</div>
+                    </div>
+                    <div class="total-right">
+                        <div class="monthly-label">Supplement</div>
+                        <div class="monthly-value" id="resultProsent">40%</div>
+                    </div>
+                </div>
+                <!-- AD UNIT 1 GOES HERE -->
+                <div class="ad-container">
+                    <span class="ad-label">Advertisement</span>
+                <!-- Calculator - Below Results -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4100900262694764" data-ad-slot="6014935858" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+                </div>
+
+                <div class="share-bar">
+                    <h3 class="share-bar-title">Share and save</h3>
+                    <div class="share-bar-actions">
+                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.pdf()">Download PDF</button>
+                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.email()">Send by email</button>
+                    </div>
+                    <p class="share-bar-hint">Share the calculator with others:</p>
+                    <div class="share-bar-social">
+                        <button type="button" class="share-btn" onclick="KalkShare.x()">X</button>
+                        <button type="button" class="share-btn" onclick="KalkShare.facebook()">Facebook</button>
+                        <button type="button" class="share-btn" onclick="KalkShare.linkedin()">LinkedIn</button>
+                        <button type="button" class="share-btn" onclick="KalkShare.copy()">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg><h3>About the calculation</h3></div>
+            <p>How the hourly wage is calculated: <strong>Monthly salary × 12 ÷ 52 ÷ working hours per week</strong>. The overtime supplement comes on top of your normal hourly wage.</p>
+            <p><strong>Source:</strong> <a href="https://www.arbeidstilsynet.no/arbeidsforhold/arbeidstid/overtid/" target="_blank" rel="noopener">Arbeidstilsynet – Overtime</a></p>
+        </div>
+        
+        <div class="seo-content">
+            <h2>⏰ How overtime works in Norway</h2>
+            <p>Overtime is work beyond normal working hours. Under the <strong>Working Environment Act</strong> you are entitled to a supplement of at least 40% for overtime work. Many collective agreements give better rates.</p>
+            
+            <div class="callout info">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <div class="callout-content">
+                    <div class="callout-title">What are normal working hours?</div>
+                    <p class="callout-text">The Working Environment Act sets the limit at 9 hours a day and 40 hours a week. Many people have agreed hours of 37.5. Anything beyond the legal limits is overtime. Hours between your agreed hours and 40 hours a week are called additional work (merarbeid) and give no legal supplement, but many collective agreements pay them as overtime.</p>
+                </div>
+            </div>
+            
+            <h2>📊 Overtime rates in Norway 2026</h2>
+            <table class="info-table">
+                <thead><tr><th>Type of overtime</th><th>Supplement</th><th>Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Legal minimum</strong></td><td><span class="rate-badge">40%</span></td><td>300 kr/h → 420 kr/h</td></tr>
+                    <tr><td><strong>Common in agreements (weekday)</strong></td><td><span class="rate-badge">50%</span></td><td>300 kr/h → 450 kr/h</td></tr>
+                    <tr><td><strong>Weekend/evening/night</strong></td><td><span class="rate-badge">100%</span></td><td>300 kr/h → 600 kr/h</td></tr>
+                </tbody>
+            </table>
+            
+            <div class="callout warning">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <div class="callout-content">
+                    <div class="callout-title">Check your collective agreement!</div>
+                    <p class="callout-text">Many industries have better rates than the legal minimum. Check your collective agreement or employment contract to find your rates.</p>
+                </div>
+            </div>
+            
+            <h2>📋 Limits on overtime</h2>
+            <div class="collapsible open" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="true"><span class="collapsible-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Maximum overtime</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <div class="collapsible-content">
+                    <ul>
+                        <li><strong>10 hours</strong> per 7 days</li>
+                        <li><strong>25 hours</strong> per 4 consecutive weeks</li>
+                        <li><strong>200 hours</strong> per 52 weeks</li>
+                    </ul>
+                    <p>With an agreement the limits can be extended to 20 hours per week and 300 hours per year.</p>
+                </div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Who is entitled to overtime pay?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <div class="collapsible-content">
+                    <p>Most employees are entitled to overtime pay. Exceptions apply to:</p>
+                    <ul>
+                        <li>Employees in <strong>senior positions</strong></li>
+                        <li>Employees in <strong>particularly independent positions</strong></li>
+                    </ul>
+                    <p>These may have other arrangements for compensation.</p>
+                </div>
+            </div>
+            
+            <h2>❓ Frequently asked questions</h2>
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Can I choose time off instead?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <div class="collapsible-content"><p><strong>Yes, partly.</strong> You can agree to take time off hour for hour, but you are still entitled to the overtime supplement in money. Example: 10 hours of overtime = 10 hours off + 40% supplement paid out.</p></div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Does overtime have to be agreed in advance?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <div class="collapsible-content"><p>Your employer can require overtime when there is a <strong>special and time-limited need</strong>. You should be told as early as possible. You can ask to be excused if you have weighty personal reasons.</p></div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">What about extra hours for part-time employees?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <div class="collapsible-content"><p><strong>Extra hours (mertid)</strong> means work beyond your agreed hours but within normal working hours. Example: if you work 60% (22.5 hours), hours 23–40 are extra hours and do not automatically give an overtime supplement. Hours over 40 are overtime with a supplement.</p></div>
+            </div>
+            
+            <div class="callout tip">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+                <div class="callout-content">
+                    <div class="callout-title">Tip: log your overtime</div>
+                    <p class="callout-text">Keep track of all the overtime you work. Many employers have time registration systems, but it can pay to keep your own log too.</p>
+                </div>
+            </div>
+            
+            <!-- Kilder og sist oppdatert -->
+            <section class="sources-box" aria-labelledby="kilder-tittel">
+                <div class="sources-box-header">
+                    <h2 id="kilder-tittel">Sources</h2>
+                    <span class="sources-updated">Last updated December 2025</span>
+                </div>
+                <ul>
+                <li><a href="https://lovdata.no/lov/2005-06-17-62" target="_blank" rel="noopener">Lovdata: The Working Environment Act (in Norwegian)</a> – § 10-6 on overtime and a supplement of at least 40%</li>
+                <li><a href="https://www.arbeidstilsynet.no/arbeidsforhold/arbeidstid/overtid/" target="_blank" rel="noopener">Arbeidstilsynet: Overtime (in Norwegian)</a> – limits and supplements</li>
+                </ul>
+                <p class="sources-box-footer">Kalkulatornorge.no is not affiliated with Skatteetaten, NAV or any other public agency, and the results are estimates. Found a mistake? <a href="/kontakt.html">Let us know</a> · <a href="/om-oss.html">How the calculators are made</a></p>
+            </section>
+
+            <h2>🔗 Related calculators</h2>
+            <div class="related-grid">
+                <a href="/en/gross-to-net-salary.html" class="related-card"><div class="related-card-icon"><svg viewBox="0 0 18 15" fill="none"><path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"></path></svg></div><div class="related-card-text"><h4>Gross/net</h4><p>See what you get paid</p></div></a>
+                <a href="/en/tax-calculator.html" class="related-card"><div class="related-card-icon"><svg viewBox="0 0 17 16" fill="none"><path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"></path></svg></div><div class="related-card-text"><h4>Tax calculator</h4><p>Detailed tax calculation</p></div></a>
+                <a href="/en/holiday-pay.html" class="related-card"><div class="related-card-icon"><svg viewBox="0 0 19 19" fill="none"><path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"></path></svg></div><div class="related-card-text"><h4>Holiday pay</h4><p>Calculate holiday pay</p></div></a>
+                <a href="/en/sick-pay.html" class="related-card"><div class="related-card-icon"><svg viewBox="0 0 18 16" fill="none"><path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"></path></svg></div><div class="related-card-text"><h4>Sick pay</h4><p>Calculate sick pay</p></div></a>
+            </div>
+            
+            <div class="disclaimer"><p><strong>Important:</strong> This calculator gives an estimate based on standard rates. Actual overtime pay may vary with your collective agreement and employment contract. Check with your employer for exact information.</p></div>
+        </div>
+        <!-- AD UNIT 2 GOES HERE -->
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
+                <!-- Calculator - Bottom Page -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4100900262694764" data-ad-slot="7800443206" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="/en/" class="footer-link">All calculators</a>
+                <a href="/guider/" class="footer-link">Guides (Norwegian)</a>
+                <a href="/om-oss.html" class="footer-link">About us</a>
+                <a href="/kontakt.html" class="footer-link">Contact</a>
+                <a href="/personvern.html" class="footer-link">Privacy</a>
+                <a href="https://github.com/qazi5313/kalkulatornorge" class="footer-link">GitHub</a>
+            </div>
+            <p class="footer-copyright">© 2026 Kalkulatornorge.no - Made with <span class="heart">❤️</span> for people in Norway</p>
+        </div>
+    </footer>
+    
+    <script src="/js/kalk-core.js?v=20261222"></script>
+    <script>
+        function formatNumber(num) {
+            return Math.round(num).toLocaleString('no-NO') + ' kr';
+        }
+
+        function calculate() {
+            const monthlySalary = parseFloat(document.getElementById('salary').value) || 0;
+            const hoursPerWeek = parseFloat(document.getElementById('hoursPerWeek').value) || 37.5;
+            const overtimeHours = parseFloat(document.getElementById('overtimeHours').value) || 0;
+            const overtimePercent = parseInt(document.getElementById('overtimeType').value) || 40;
+            
+            if (monthlySalary <= 0) { alert('Please enter a valid monthly salary'); return; }
+            if (overtimeHours <= 0) { alert('Please enter the number of overtime hours'); return; }
+            
+            const o = KalkCore.overtid(monthlySalary, hoursPerWeek, overtimeHours, overtimePercent);
+            const hourlyRate = o.timelonn, overtimeBonus = o.tillegg, hourlyWithBonus = o.medTillegg, totalPay = o.total;
+            document.getElementById('resultTimelonn').textContent = formatNumber(hourlyRate) + '/t';
+            document.getElementById('resultTillegg').textContent = '+' + formatNumber(overtimeBonus) + '/t';
+            document.getElementById('resultTimeMedTillegg').textContent = formatNumber(hourlyWithBonus) + '/t';
+            document.getElementById('resultTimer').textContent = overtimeHours + ' hours';
+            document.getElementById('resultTotal').textContent = formatNumber(totalPay);
+            document.getElementById('resultProsent').textContent = overtimePercent + '%';
+            
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleDropdown() { document.getElementById('dropdownMenu').classList.toggle('open'); }
+        document.addEventListener('click', function(e) { const dropdown = document.getElementById('dropdownMenu'); if (!dropdown.contains(e.target)) { dropdown.classList.remove('open'); } });
+        function toggleCollapsible(element) {
+            // Only the question line opens/closes the box; clicks inside the answer do nothing
+            var e = window.event;
+            if (e && e.target && e.target.closest && !e.target.closest('.collapsible-header')) return;
+            var isOpen = element.classList.toggle('open');
+            var header = element.querySelector('.collapsible-header');
+            if (header) header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        document.getElementById('salary').addEventListener('keypress', function(e) { if (e.key === 'Enter') calculate(); });
+        document.getElementById('overtimeHours').addEventListener('keypress', function(e) { if (e.key === 'Enter') calculate(); });
+    </script>
+<!-- Schema Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Overtime pay calculator",
-  "description": "Calculate overtime pay in Norway with the legal minimum of 40% or a higher supplement. 50 000 kr a month and 10 overtime hours at 40% gives 4 308 kr before tax.",
+  "name": "Overtime calculator 2026",
+  "description": "Calculate overtime pay with 40% and 100% overtime supplement. See what you earn from overtime work.",
   "url": "https://kalkulatornorge.no/en/overtime-pay.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
@@ -59,241 +449,6 @@
   }
 }
     </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How much extra do I get for overtime in Norway?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "At least 40% on top of your normal hourly wage, by law. Your collective agreement or contract may give more. You must always get the supplement paid, even if you take the hours back as time off."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many overtime hours are allowed?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "As a rule no more than 10 hours in 7 days, 25 hours in 4 weeks and 200 hours in 52 weeks. Some agreements allow more."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is overtime pay taxed?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, overtime pay is taxed like ordinary salary. Use the tax calculator to see the tax on your total income."
-      }
-    }
-  ]
-}
-    </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "All calculators",
-      "item": "https://kalkulatornorge.no/en/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Overtime pay calculator",
-      "item": "https://kalkulatornorge.no/en/overtime-pay.html"
-    }
-  ]
-}
-    </script>
-</head>
-<body class="calc-page" data-calc="overtid">
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="/en/" class="logo">
-                    <div class="logo-icon">
-                        <svg width="20" height="17" viewBox="0 0 18 15" fill="none" aria-hidden="true"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="white"/></svg>
-                    </div>
-                    <span class="logo-text">Kalkulatornorge.no</span>
-                </a>
-                <nav class="nav-links" aria-label="Main menu">
-                    <a href="/en/" class="nav-link">All calculators</a>
-                    <a href="/" class="nav-link" hreflang="nb" lang="nb">Norsk</a>
-                </nav>
-            </div>
-        </div>
-    </header>
 
-    <main class="calc-container">
-        <a href="/en/" class="back-link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to all calculators
-        </a>
 
-        <div class="calc-header">
-            <div class="calc-icon"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"/></svg></div>
-            <h1>Overtime pay calculator</h1>
-            <p>What your overtime hours are worth with the legal 40% supplement or more</p>
-        </div>
-
-        <div class="calc-box">
-            <div class="form-group">
-                <label class="form-label" for="salary">Monthly salary before tax (kr)</label>
-                <input type="number" inputmode="decimal" class="form-input" id="salary" placeholder="e.g. 50000" min="0" step="1000">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="hoursPerWeek">Normal hours per week</label>
-                <input type="number" inputmode="decimal" class="form-input" id="hoursPerWeek" min="1" max="50" step="0.5" value="37.5">
-                <span class="form-hint">Many full-time jobs in Norway have 37.5 hours a week.</span>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="overtimeHours">Overtime hours</label>
-                <input type="number" inputmode="decimal" class="form-input" id="overtimeHours" placeholder="e.g. 10" min="0" step="0.5">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="overtimeType">Overtime supplement</label>
-                <select class="form-input" id="overtimeType">
-                    <option value="40" selected>40% – the legal minimum</option>
-                    <option value="50">50% – common in collective agreements</option>
-                    <option value="100">100% – evenings, nights or weekends in many agreements</option>
-                </select>
-            </div>
-            <button type="button" class="calc-btn">Calculate overtime pay</button>
-
-            <div class="results-section" id="results" aria-live="polite">
-                <table class="results-table">
-                    <thead>
-                        <tr><th scope="col">Item</th><th scope="col">Amount</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Hourly wage</td>
-                            <td id="resultTimelonn">–</td>
-                        </tr>
-                        <tr>
-                            <td>Overtime supplement</td>
-                            <td id="resultTillegg">–</td>
-                        </tr>
-                        <tr>
-                            <td>Hourly wage with supplement</td>
-                            <td id="resultTimeMedTillegg">–</td>
-                        </tr>
-                        <tr>
-                            <td>Overtime hours</td>
-                            <td id="resultTimer">–</td>
-                        </tr>
-                        <tr>
-                            <td>Supplement</td>
-                            <td id="resultProsent">–</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Overtime pay before tax</div>
-                        <div class="total-value" id="resultTotal">–</div>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-
-        <article class="i18n-content">
-            <section>
-                <h2>Overtime pay in Norway</h2>
-                <p>The Working Environment Act (<span lang="nb">arbeidsmiljøloven</span> § 10-6) says overtime must be paid with a supplement of at least 40% on top of your normal hourly wage. Many collective agreements give more, for example 50% or 100% for evenings, nights and weekends.</p>
-                <p>The calculator finds your hourly wage like this: monthly salary × 12 ÷ 52 weeks ÷ hours per week. Example: 50 000 kr a month and 37.5 hours a week gives an hourly wage of <span class="num">308 kr</span>. With 40% extra, each overtime hour is worth <span class="num">431 kr</span>, and 10 hours give <span class="num">4 308 kr</span> before tax.</p>
-                <p>In the law, overtime means work beyond the limits for normal working hours, usually 9 hours a day or 40 hours a week. If you work more than your agreed hours but within those limits (for example between 37.5 and 40 hours a week), it is called additional work (<span lang="nb">merarbeid</span>). The law gives no supplement for that, but many collective agreements pay it as overtime.</p>
-                <p>The law also limits overtime: as a rule no more than 10 hours in 7 days, 25 hours in 4 weeks and 200 hours in 52 weeks.</p>
-            </section>
-            <section>
-                <h2>Norwegian words you will meet</h2>
-                <dl class="glossary">
-                    <dt lang="nb">overtid</dt><dd>Overtime.</dd>
-                    <dt lang="nb">overtidstillegg</dt><dd>Overtime supplement, at least 40%.</dd>
-                    <dt lang="nb">arbeidsmiljøloven</dt><dd>The Working Environment Act.</dd>
-                    <dt lang="nb">merarbeid</dt><dd>Additional hours beyond your agreed hours but within 9 hours a day and 40 a week. No legal supplement.</dd>
-                    <dt lang="nb">tariffavtale</dt><dd>Collective agreement between unions and employers.</dd>
-                </dl>
-            </section>
-            <section>
-                <h2>Questions and answers</h2>
-                <details class="faq-item">
-                    <summary>How much extra do I get for overtime in Norway?</summary>
-                    <div class="faq-answer"><p>At least 40% on top of your normal hourly wage, by law. Your collective agreement or contract may give more. You must always get the supplement paid, even if you take the hours back as time off.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>How many overtime hours are allowed?</summary>
-                    <div class="faq-answer"><p>As a rule no more than 10 hours in 7 days, 25 hours in 4 weeks and 200 hours in 52 weeks. Some agreements allow more.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>Is overtime pay taxed?</summary>
-                    <div class="faq-answer"><p>Yes, overtime pay is taxed like ordinary salary. Use the tax calculator to see the tax on your total income.</p></div>
-                </details>
-            </section>
-            <section class="sources">
-                <h2>Sources</h2>
-                <ul>
-                    <li><a href="https://arbeidstilsynet.no/en/laws-and-regulations/laws/the-working-environment-act/11/section10-6" target="_blank" rel="noopener">Arbeidstilsynet: Working Environment Act, section 10-6 (overtime)</a></li>
-                    <li><a href="https://www.arbeidstilsynet.no/en/working-conditions/working-hours/overtime/" target="_blank" rel="noopener">Arbeidstilsynet: overtime</a></li>
-                </ul>
-                <p class="disclaimer-text">The calculators give an estimate. They are not personal tax, legal or financial advice. For your own tax, check your tax card (skattekort) and tax return (skattemelding) at skatteetaten.no.</p>
-                <p><a href="/overtid.html" hreflang="nb" lang="nb">Les denne siden på norsk</a></p>
-            </section>
-        </article>
-
-        <section class="related">
-            <h2>Other calculators in English</h2>
-            <div class="related-grid">
-                <a class="related-card" href="/en/tax-calculator.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 17 16" fill="none">
-                    <path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Tax calculator</strong><span>Income tax and net salary for 2027 and 2026.</span></span>
-                </a>
-                <a class="related-card" href="/en/gross-to-net-salary.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 15" fill="none">
-                    <path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Gross to net salary</strong><span>What you get paid each month after tax.</span></span>
-                </a>
-                <a class="related-card" href="/en/holiday-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 19 19" fill="none">
-                    <path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Holiday pay (feriepenger)</strong><span>10.2% or 12%, and the extra for over 60.</span></span>
-                </a>
-                <a class="related-card" href="/en/sick-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 16" fill="none">
-                    <path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Sick pay (sykepenger)</strong><span>What you get, and what the employer and NAV pay.</span></span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-links">
-                <a href="/en/" class="footer-link">All calculators</a>
-                <a href="/" class="footer-link" hreflang="nb">Norsk</a>
-                <a href="/om-oss.html" class="footer-link" hreflang="nb">About us (Norwegian)</a>
-                <a href="/kontakt.html" class="footer-link" hreflang="nb">Contact</a>
-                <a href="/personvern.html" class="footer-link" hreflang="nb">Privacy (Norwegian)</a>
-            </div>
-            <p class="footer-copyright">© 2026 Kalkulatornorge.no – free calculators for work and life in Norway</p>
-        </div>
-    </footer>
-
-    <script src="/js/kalk-core.js?v=20261222"></script>
-    <script>window.KALK_T = {"locale":"en-GB","pctSpace":false,"invalidIncome":"Please enter a valid annual income.","invalidAmount":"Please enter a valid amount.","invalidBasis":"Please enter a valid holiday pay basis.","invalidSalary":"Please enter a valid monthly salary.","invalidDays":"Please enter between 1 and 260 sick days.","invalidHours":"Please enter the number of overtime hours.","perHour":"/h","hours":"{n} hours"};</script>
-    <script src="/js/kalk-ui.js?v=20261222"></script>
-</body>
-</html>
+</body></html>

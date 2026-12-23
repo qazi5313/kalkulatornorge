@@ -32,6 +32,12 @@
 
     // Create and show consent banner
     function showConsentBanner() {
+        // Tekst etter sidens språk (norsk, engelsk, ukrainsk)
+        const lang = (document.documentElement.getAttribute('lang') || 'no').slice(0, 2);
+        const T = {
+            en: { text: 'We use cookies to improve the user experience and analyse traffic.', more: 'Read more about privacy (in Norwegian)', reject: 'Reject', accept: 'Accept' },
+            uk: { text: 'Ми використовуємо файли cookie, щоб покращити роботу сайту й аналізувати відвідуваність.', more: 'Детальніше про конфіденційність (норвезькою)', reject: 'Відхилити', accept: 'Прийняти' }
+        }[lang] || { text: 'Vi bruker informasjonskapsler (cookies) for å forbedre brukeropplevelsen og analysere trafikk.', more: 'Les mer om personvern', reject: 'Avvis', accept: 'Aksepter' };
         const banner = document.createElement('div');
         banner.id = 'cookie-consent-banner';
         banner.innerHTML = `
@@ -39,16 +45,16 @@
                 <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
                     <div style="flex: 1; min-width: min(300px, 100%);">
                         <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #F2EFEA;">
-                            Vi bruker informasjonskapsler (cookies) for å forbedre brukeropplevelsen og analysere trafikk.
-                            <a href="personvern.html" style="color: #E9937D; text-decoration: underline;">Les mer om personvern</a>
+                            ${T.text}
+                            <a href="/personvern.html" style="color: #E9937D; text-decoration: underline;">${T.more}</a>
                         </p>
                     </div>
                     <div style="display: flex; gap: 10px; flex-shrink: 0;">
                         <button id="cookie-reject" style="padding: 10px 20px; background: transparent; color: white; border: 1px solid #666; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s;">
-                            Avvis
+                            ${T.reject}
                         </button>
                         <button id="cookie-accept" style="padding: 10px 20px; background: #C4533A; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s;">
-                            Aksepter
+                            ${T.accept}
                         </button>
                     </div>
                 </div>

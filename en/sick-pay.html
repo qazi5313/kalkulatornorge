@@ -1,48 +1,1057 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
+<!DOCTYPE html><html lang="en"><head>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sick Pay Calculator Norway (sykepenger) – Employer and NAV</title>
-    <meta name="description" content="Calculate sick pay (sykepenger) in Norway: 100% of salary up to 6G for employees, paid by the employer for 16 days and then by NAV. Self-employed get 80% from day 17.">
+    <title>Sick pay calculator 2026 – calculate sick pay from NAV</title>
+    <meta name="description" content="Free sick pay calculator for 2026. Calculate what you get in sick pay from your employer (day 1–16) and NAV (day 17+). See the effect of the 6G limit and the employer’s cost.">
+    <meta name="keywords" content="sykepenger, sykepengekalkulator, sykepenger NAV, arbeidsgiverperiode, 6G grense, sykemelding, sykefravær">
     <link rel="canonical" href="https://kalkulatornorge.no/en/sick-pay.html">
     <link rel="alternate" hreflang="nb" href="https://kalkulatornorge.no/sykepenger.html">
     <link rel="alternate" hreflang="en" href="https://kalkulatornorge.no/en/sick-pay.html">
     <link rel="alternate" hreflang="uk" href="https://kalkulatornorge.no/uk/sick-pay.html">
     <link rel="alternate" hreflang="x-default" href="https://kalkulatornorge.no/sykepenger.html">
-
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Kalkulator">
+    <meta name="apple-mobile-web-app-title" content="Calculator">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/site.webmanifest">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
-    <link rel="stylesheet" href="/css/i18n.css?v=20261222">
     <script src="/js/theme.js?v=20261222"></script>
-    <script src="/js/lang.js?v=20261222" defer></script>
-
-    <meta property="og:title" content="Sick Pay Calculator Norway (sykepenger) – Employer and NAV">
-    <meta property="og:description" content="Calculate sick pay (sykepenger) in Norway: 100% of salary up to 6G for employees, paid by the employer for 16 days and then by NAV. Self-employed get 80% from day 17.">
+    <script src="/js/lang.js?v=20261222" defer=""></script>
+    
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer=""></script>
+    
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer=""></script>
+    
+    <meta property="og:title" content="Sick pay calculator 2026 | Kalkulatornorge.no">
+    <meta property="og:description" content="Calculate what you get in sick pay from your employer and NAV. See the effect of the 6G limit.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/en/sick-pay.html">
     <meta property="og:locale" content="en_GB">
-    <meta property="og:site_name" content="Kalkulatornorge.no">
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much sick pay do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As an employee you get 100% of your salary in sick pay, up to 6G (819 294 kr in 2026). The employer pays days 1–16, then NAV. Self-employed people get 80% from day 17."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 6G limit for sick pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "6G is the maximum for sick pay, 819 294 kr in 2026. If you earn more, you get no sick pay for the amount above it. A person with an annual salary of 900 000 kr therefore loses about 81 000 kr in long-term sickness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can I get sick pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can get sick pay for up to 52 weeks (248 working days). After that you must apply for work assessment allowance (AAP) if you still cannot work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I need a sick note from a doctor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can use self-certification for the first 3 days (or up to 24 days a year if your employer allows it). From day 4, or for more than 3 days in a row, you need a sick note from a doctor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay tax on sick pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, sick pay is taxable income and is taxed like ordinary salary. You also earn holiday pay (10.2%) on the sick pay."
+      }
+    }
+  ]
+}
+    </script>
+    
+    <style>
+        .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
+        .results-table tr.highlight td:last-child { color: var(--color-primary); }
+        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
+        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
+        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+        @media (max-width: 480px) {
+            .results-total { flex-direction: column; text-align: center; gap: 16px; }
+            .total-value { font-size: 1.75rem; }
+        }
+        .feature-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-top: 24px; display: none; }
+        .timeline-visual { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin: 24px 0; display: none; }
+        .timeline-bars { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .timeline-bar-wrapper { display: flex; align-items: center; gap: 12px; }
+        .timeline-label { flex: 0 0 100px; font-size: 0.85rem; font-weight: 600; color: var(--color-text); }
+        .timeline-bar-container { flex: 1; height: 40px; background: var(--color-background-alt); border-radius: 8px; position: relative; overflow: hidden; }
+        .timeline-bar { height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.85rem; transition: width 0.5s ease; }
+        .timeline-bar.egenmelding { background: var(--chart-4); }
+        .timeline-bar.arbeidsgiver { background: var(--chart-1); }
+        .timeline-bar.nav { background: var(--chart-2); }
+        .timeline-amount { flex: 0 0 120px; text-align: right; font-weight: 700; color: var(--color-text); font-size: 0.9rem; }
+        .sixg-impact { background: var(--color-warning-bg); border: 2px solid #FF9800; border-radius: 12px; padding: 24px; margin: 24px 0; display: none; }
+        .sixg-impact h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 16px 0; color: var(--color-text); display: flex; align-items: center; gap: 8px; }
+        .sixg-progress { background: var(--color-surface); height: 40px; border-radius: 8px; overflow: hidden; position: relative; margin: 16px 0; border: 1px solid var(--color-warning-border); display: flex; }
+        .sixg-bar { height: 100%; display: flex; align-items: center; padding: 0 12px; font-weight: 600; font-size: 0.85rem; }
+        .sixg-bar.covered { background: var(--color-success); color: white; }
+        .sixg-bar.lost { background: var(--color-error); color: white; }
+        .sixg-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        .sixg-stat { background: var(--color-surface); padding: 16px; border-radius: 8px; border: 1px solid var(--color-warning-border); }
+        .sixg-stat-label { font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 4px; }
+        .sixg-stat-value { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
+        .employer-cost { background: var(--color-success-bg); border: 2px solid var(--color-success); border-radius: 12px; padding: 24px; margin: 24px 0; display: none; }
+        .employer-cost h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 16px 0; color: var(--color-text); display: flex; align-items: center; gap: 8px; }
+        .employer-cost-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
+        .employer-cost-card { background: var(--color-surface); padding: 16px; border-radius: 8px; text-align: center; border: 1px solid var(--color-success-border); }
+        .employer-cost-label { font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 8px; }
+        .employer-cost-value { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); }
+        @media (max-width: 600px) {
+            .employer-cost-grid { grid-template-columns: 1fr; }
+        }
+        .callout { border-radius: 12px; padding: 20px 24px; margin: 24px 0; display: flex; gap: 16px; }
+        .callout-text { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+        .callout.warning .callout-icon { color: var(--color-warning-text); }
+        .callout.info .callout-icon { color: var(--color-primary); }
+        .callout.tip { background: var(--color-success-bg); border-left: 4px solid var(--color-success); }
+        .callout.tip .callout-icon { color: var(--color-success); }
+        .callout ul { margin: 8px 0; padding-left: 20px; line-height: 1.7; }
+        .callout li { margin-bottom: 6px; }
+        .info-box-header svg { color: var(--color-primary); }
+        .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
+        .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
+        .collapsible { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+        .collapsible-header { width: 100%; padding: 20px 24px; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; font-family: inherit; text-align: left; }
+        .collapsible-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
+        .collapsible-icon { width: 20px; height: 20px; transition: transform 0.3s; }
+        .collapsible-content { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; }
+        .collapsible.open .collapsible-content { max-height: 2000px; padding: 0 24px 20px 24px; }
+        .collapsible-content p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.7; margin: 0 0 12px 0; }
+        .collapsible-content p:last-child { margin-bottom: 0; }
+        .collapsible-content ul { margin: 12px 0; padding-left: 20px; }
+        .collapsible-content li { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 8px; line-height: 1.5; }
+        .related-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px; text-decoration: none; transition: all 0.2s; display: flex; align-items: flex-start; gap: 14px; }
+        .related-card-icon { width: 40px; height: 40px; background: var(--color-primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .related-card-icon svg { width: 20px; height: 20px; }
+        .related-card-text h4 { font-size: 0.95rem; font-weight: 600; color: var(--color-text); margin: 0 0 4px 0; }
+        .related-card-text p { font-size: 0.8rem; color: var(--color-text-secondary); margin: 0; }
+        .disclaimer p { margin: 0; color: var(--color-text); font-size: 0.9rem; }
+        .info-table .rate-badge { display: inline-block; background: var(--color-primary-light); color: var(--color-primary); padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
+        .info-table tr:hover td { background: var(--color-background); }
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); }
+        .modal-content { background-color: var(--color-surface); margin: 5% auto; padding: 30px; border: 1px solid var(--color-border); border-radius: 12px; width: 90%; max-width: 600px; }
+        .modal-close { color: var(--color-text-secondary); float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .modal-close:hover, .modal-close:focus { color: var(--color-text); }
+        .modal h3 { font-family: var(--font-display); margin: 0 0 16px 0; }
+        .modal textarea { width: 100%; min-height: 200px; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; font-family: monospace; font-size: 0.85rem; margin: 16px 0; resize: vertical; box-sizing: border-box; }
+        .modal-btn { padding: 12px 24px; background: var(--color-primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 8px; }
+        .modal-btn:hover { background: var(--color-primary-hover); }
+        .dropdown-btn:hover { border-color: var(--color-primary); background: var(--color-background); }
+        .dropdown-btn svg:last-child { transition: transform 0.2s; }
+        .dropdown-menu.open .dropdown-btn svg:last-child { transform: rotate(180deg); }
+        .dropdown-content { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s; z-index: 1000; max-height: 70vh; overflow-y: auto; }
+        .dropdown-menu.open .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-category { padding: 12px 16px 6px 16px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-secondary); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; text-decoration: none; color: var(--color-text); font-size: 0.9rem; transition: background 0.15s; }
+        .dropdown-item.active { background: var(--color-primary-light); color: var(--color-primary); font-weight: 600; }
+        .dropdown-item-icon svg { width: 16px; height: 16px; }
+    </style>
+</head>
+<body class="calc-page">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/en/" class="logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="17" viewBox="0 0 18 15" fill="none">
+                            <path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="white"></path>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Kalkulatornorge.no</span>
+                </a>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <button class="dropdown-btn" onclick="toggleDropdown()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                        Other calculators
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-category">Work &amp; salary</div>
+                        <a href="/en/tax-calculator.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 17 16" fill="none"><path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"></path></svg></span>Tax calculator</a>
+                        <a href="/en/gross-to-net-salary.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 15" fill="none"><path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"></path></svg></span>Gross/net salary</a>
+                        <a href="/en/holiday-pay.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 19 19" fill="none"><path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"></path></svg></span>Holiday pay</a>
+                        <a href="/en/overtime-pay.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"></path></svg></span>Overtime</a>
+                        <a href="/arbeidsgiveravgift.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 15" fill="none"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="#C4533A"></path></svg></span>Employer’s contribution (in Norwegian)</a>
+                        <div class="dropdown-category">Household</div>
+                        <a href="/stromkostnad.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path d="M5.07715 4.44238H10.1543V0H11.8457V4.44238H15.2305V6.21973H14.3848V8.33496C14.3847 11.7866 11.8007 14.6321 8.46191 15.0488V17.7695H6.76953V15.0498C3.43037 14.6335 0.845797 11.7869 0.845703 8.33496V6.21973H0V4.44238H3.38477V0H5.07715V4.44238Z" fill="#C4533A"></path></svg></span>Electricity cost (in Norwegian)</a>
+                        <a href="/bilkostnad.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 20 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 5H20V7H19V15.5H16V13H4V15.5H1V7H0V5H3L5 0H15L17 5ZM5 8C4.44772 8 4 8.44772 4 9C4 9.55228 4.44772 10 5 10C5.55228 10 6 9.55228 6 9C6 8.44772 5.55228 8 5 8ZM15 8C14.4477 8 14 8.44772 14 9C14 9.55228 14.4477 10 15 10C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8ZM5 5H15L14 2H6L5 5Z" fill="#C4533A"></path></svg></span>Car costs (in Norwegian)</a>
+                        <div class="dropdown-category">Family &amp; health</div>
+                        <a href="/barnebidrag.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path d="M1.5 15C2.32843 15 3 15.6716 3 16.5C3 17.3284 2.32843 18 1.5 18C0.671573 18 0 17.3284 0 16.5C0 15.6716 0.671573 15 1.5 15ZM12.5 15C13.3284 15 14 15.6716 14 16.5C14 17.3284 13.3284 18 12.5 18C11.6716 18 11 17.3284 11 16.5C11 15.6716 11.6716 15 12.5 15ZM16 6H14V14H0V7H12.5V4.5H16V6ZM8.5 6H0.5C0.5 2.68629 3.18629 0 6.5 0H8.5V6Z" fill="#C4533A"></path></svg></span>Child support (in Norwegian)</a>
+                        <a href="/en/sick-pay.html" class="dropdown-item active"><span class="dropdown-item-icon"><svg viewBox="0 0 18 16" fill="none"><path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"></path></svg></span>Sick pay</a>
+                        <div class="dropdown-category">Transport</div>
+                        <a href="/pendlerfradrag.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 20 14" fill="none"><path d="M16.5 5L20 5.5V12H17.8262C17.4141 13.1647 16.3059 14 15 14C13.6941 14 12.5859 13.1647 12.1738 12H7.80762C7.3955 13.1647 6.2873 14 4.98145 14C3.67559 14 2.56739 13.1647 2.15527 12H0V5H1.5L3.5 0H12.5L16.5 5ZM5.05664 9.6123C4.24394 9.6125 3.58516 10.2713 3.58496 11.084C3.58496 11.4303 3.70513 11.7486 3.90527 12H3.86621C3.95827 12.1026 4.06492 12.1913 4.18164 12.2656C4.42641 12.4473 4.72841 12.5566 5.05664 12.5566C5.86963 12.5566 6.5293 11.897 6.5293 11.084C6.5291 10.2712 5.86951 9.6123 5.05664 9.6123ZM15.0088 9.6123C14.1959 9.6123 13.5373 10.2712 13.5371 11.084C13.5371 11.897 14.1958 12.5566 15.0088 12.5566C15.8217 12.5566 16.4805 11.8969 16.4805 11.084C16.4803 10.2712 15.8216 9.61237 15.0088 9.6123ZM4 5H7.5V2H5L4 5ZM9 5H14L11.5 2H9V5Z" fill="#C4533A"></path></svg></span>Commuter deduction (in Norwegian)</a>
+                        <a href="/tilhengervekt.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 20 16" fill="none"><path d="M17 11H20V13H8.98145C8.98145 14.6569 7.6383 16 5.98145 16C4.32459 16 2.98145 14.6569 2.98145 13H0V0H17V11ZM5.98145 11.6211C5.21976 11.6211 4.60254 12.2383 4.60254 13C4.60254 13.7617 5.21976 14.3789 5.98145 14.3789C6.74313 14.3789 7.36035 13.7617 7.36035 13C7.36035 12.2383 6.74313 11.6211 5.98145 11.6211ZM2.98145 10H3.98145V2H2.98145V10ZM5.98145 10H6.98145V2H5.98145V10ZM8.98145 10H9.98145V2H8.98145V10ZM11.9814 10H12.9814V2H11.9814V10Z" fill="#C4533A"></path></svg></span>Trailer weight (in Norwegian)</a>
+                        <div class="dropdown-category">Self-employed</div>
+                        <a href="/timelonn-frilanser.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 18 16" fill="none"><path d="M0 0H2V14H18V16H0V0ZM4 6H7V12H4V6ZM8 2H11V12H8V2ZM12 8H15V12H12V8Z" fill="#C4533A"></path></svg></span>Hourly rate for freelancers (in Norwegian)</a>
+                        <a href="/mva.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H16V18L13.33 16.5L10.67 18L8 16.5L5.33 18L2.67 16.5L0 18V0ZM3 4H13V5.6H3V4ZM3 7.6H13V9.2H3V7.6ZM3 11.2H9V12.8H3V11.2Z" fill="#C4533A"></path></svg></span>VAT calculator (in Norwegian)</a>
+                        <div class="dropdown-category">Everyday</div>
+                        <a href="/prosent.html" class="dropdown-item"><span class="dropdown-item-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M13.3 1.4L14.6 2.7L2.7 14.6L1.4 13.3Z M4 1.4A2.6 2.6 0 1 1 4 6.6A2.6 2.6 0 1 1 4 1.4Z M12 9.4A2.6 2.6 0 1 1 12 14.6A2.6 2.6 0 1 1 12 9.4Z" fill="#C4533A"></path></svg></span>Percentage calculator (in Norwegian)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="calc-container">
+        <a href="/en/" class="back-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            Back to all calculators
+        </a>
+        
+        <div class="calc-header">
+            <div class="calc-icon">
+                <svg viewBox="0 0 18 16" fill="none">
+                    <path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"></path>
+                </svg>
+            </div>
+            <h1>Sick pay calculator 2026</h1>
+            <p>Calculate what you get in sick pay (sykepenger) from your employer and NAV</p>
+        </div>
+        
+        <div class="calc-box">
+            <div class="form-group">
+                <label for="salary" class="form-label">Monthly salary (gross)</label>
+                <input type="number" id="salary" class="form-input" placeholder="50000" step="1000" required="">
+                <span class="form-hint">Your gross monthly salary before tax</span>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sickDays" class="form-label">Number of sick days</label>
+                    <input type="number" id="sickDays" class="form-input" placeholder="10" min="1" max="260" required="">
+                    <span class="form-hint">How many days off sick?</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employmentType" class="form-label">Employment</label>
+                    <select id="employmentType" class="form-select">
+                        <option value="employee">Employee</option>
+                        <option value="selfEmployed">Self-employed</option>
+                    </select>
+                    <span class="form-hint">Your type of employment</span>
+                </div>
+            </div>
+            
+            <button class="calc-btn" onclick="calculate()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="8" y1="10" x2="16" y2="10"></line>
+                    <line x1="8" y1="14" x2="12" y2="14"></line>
+                </svg>
+                Calculate sick pay
+            </button>
+                
+        <!-- Results Section -->
+        <div id="results" class="results-section">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Annual salary (basis)</td>
+                        <td id="resultAarslonn">-</td>
+                    </tr>
+                    <tr>
+                        <td>Daily rate</td>
+                        <td id="resultDagssats">-</td>
+                    </tr>
+                    <tr id="rowArbeidsgiver">
+                        <td>From employer (day 1–16)</td>
+                        <td id="resultArbeidsgiver">-</td>
+                    </tr>
+                    <tr id="rowNAV">
+                        <td>From NAV (day 17+)</td>
+                        <td id="resultNAV">-</td>
+                    </tr>
+                    <tr>
+                        <td>Sick days paid</td>
+                        <td id="resultDager">-</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td>Coverage</td>
+                        <td id="resultProsent">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="results-total">
+                <div class="total-left">
+                    <div class="total-label">Total sick pay</div>
+                    <div class="total-value" id="resultTotal">0 kr</div>
+                    <div class="total-sub" id="resultInfo">Before tax</div>
+                </div>
+                <div class="total-right">
+                    <div class="monthly-label">Per month (approx.)</div>
+                    <div class="monthly-value" id="resultMaaned">0 kr</div>
+                </div>
+            </div>
+            <!-- AD UNIT 1 GOES HERE -->
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
+            <!-- Calculator - Below Results -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4100900262694764" data-ad-slot="6014935858" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+            </div>
+        </div>
+        </div>
+        
+        <!-- Timeline Visualization -->
+        <div id="timelineVisual" class="timeline-visual">
+            <div class="feature-title">⏱️ Sick pay over time</div>
+            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+                This is how the sick pay periods are divided:
+            </p>
+            <div class="timeline-bars">
+                <div class="timeline-bar-wrapper">
+                    <div class="timeline-label">Day 1–3</div>
+                    <div class="timeline-bar-container">
+                        <div class="timeline-bar egenmelding" id="bar1" style="width: 0%">
+                            <span id="barLabel1"></span>
+                        </div>
+                    </div>
+                    <div class="timeline-amount" id="amount1">0 kr</div>
+                </div>
+                
+                <div class="timeline-bar-wrapper">
+                    <div class="timeline-label">Day 4–16</div>
+                    <div class="timeline-bar-container">
+                        <div class="timeline-bar arbeidsgiver" id="bar2" style="width: 0%">
+                            <span id="barLabel2"></span>
+                        </div>
+                    </div>
+                    <div class="timeline-amount" id="amount2">0 kr</div>
+                </div>
+                
+                <div class="timeline-bar-wrapper">
+                    <div class="timeline-label">Day 17+</div>
+                    <div class="timeline-bar-container">
+                        <div class="timeline-bar nav" id="bar3" style="width: 0%">
+                            <span id="barLabel3"></span>
+                        </div>
+                    </div>
+                    <div class="timeline-amount" id="amount3">0 kr</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 6G Impact Section -->
+        <div id="sixgImpact" class="sixg-impact">
+            <h3><span style="font-size: 1.5rem;">⚠️</span> The 6G limit affects you</h3>
+            <p>Your annual salary is above the 6G limit of 819 294 kr. This means you get no sick pay for the amount above this limit.</p>
+            
+            <div class="sixg-progress">
+                <div class="sixg-bar covered" id="sixgCovered" style="width: 0%"></div>
+                <div class="sixg-bar lost" id="sixgLost" style="width: 0%"></div>
+            </div>
+            
+            <div class="sixg-stats">
+                <div class="sixg-stat">
+                    <div class="sixg-stat-label">Your annual salary</div>
+                    <div class="sixg-stat-value" id="sixgSalary">0 kr</div>
+                </div>
+                <div class="sixg-stat">
+                    <div class="sixg-stat-label">You lose in long-term sickness</div>
+                    <div class="sixg-stat-value" id="sixgLoss">0 kr</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PIE CHART SECTION -->
+        <div id="pie-chart-section" class="feature-section" style="display: none;">
+            <div class="feature-title">📊 Sick pay breakdown</div>
+            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+                This is how the sick pay is divided:
+            </p>
+            <div style="max-width: 350px; margin: 0 auto;">
+                <canvas id="sykepengerChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Employer Cost Section -->
+        <div id="employerCost" class="employer-cost">
+            <h3>💼 Your employer’s actual cost</h3>
+            <p>What you see on your payslip is not all your employer pays. Here is the total cost:</p>
+            
+            <div class="employer-cost-grid">
+                <div class="employer-cost-card">
+                    <div class="employer-cost-label">Your sick pay</div>
+                    <div class="employer-cost-value" id="employerSickPay">0 kr</div>
+                </div>
+                <div class="employer-cost-card">
+                    <div class="employer-cost-label">Employer’s contribution (14.1%)</div>
+                    <div class="employer-cost-value" id="employerAGA">0 kr</div>
+                </div>
+                <div class="employer-cost-card">
+                    <div class="employer-cost-label">Total cost</div>
+                    <div class="employer-cost-value" id="employerTotal">0 kr</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 16px; font-size: 0.85rem; text-align: center;">This shows why sick leave matters to employers – they pay more than you see!</p>
+        </div>
+        
+        <!-- ACTION BUTTONS - Matching bilkostnad exactly -->
+        
+        <div id="action-buttons-section" class="share-bar" style="display: none;">
+            <h3 class="share-bar-title">Share and save</h3>
+            <div class="share-bar-actions">
+                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Download PDF</button>
+                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send by email</button>
+            </div>
+            <p class="share-bar-hint">Share the calculator with others:</p>
+            <div class="share-bar-social">
+                <button type="button" class="share-btn" onclick="shareToX()">X</button>
+                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
+                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
+                <button type="button" class="share-btn" onclick="copyToClipboard()">Copy</button>
+            </div>
+        </div>
+        
+        <!-- EMAIL MODAL - ADDED -->
+        <div id="emailModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeEmailModal()">×</span>
+                <h3>📧 Send the results to yourself</h3>
+                <p>Copy the text below and send it to yourself:</p>
+                <textarea id="emailText" readonly=""></textarea>
+                <button class="modal-btn" onclick="copyEmailText()">Copy to clipboard</button>
+            </div>
+        </div>
+        
+        <!-- SEO CONTENT -->
+        <div style="margin-top: 48px;">
+            <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--color-text); margin-bottom: 24px;">💰 Sick pay in Norway 2026</h2>
+            
+            <div class="info-box">
+                <div class="info-box-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V11H13V17ZM13 9H11V7H13V9Z" fill="currentColor"></path></svg>
+                    <h3>About the calculation</h3>
+                </div>
+                <p>Sick pay makes sure you have an income when you are ill and cannot work. The scheme gives you 100% of your salary up to 6G (the basic amount), which in 2026 is <strong>819 294 kr</strong>. This makes Norway one of the most generous countries in the world for sick pay.</p>
+                <p>The employer pays the first 16 calendar days, then NAV takes over from day 17. Self-employed people have a 16-day waiting period (no payment) and get 80% from day 17.</p>
+            </div>
+            
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Period</th>
+                        <th>Employee</th>
+                        <th>Self-employed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Day 1–3 (self-certification)</td>
+                        <td><span class="rate-badge">100%</span> from employer</td>
+                        <td>No payment</td>
+                    </tr>
+                    <tr>
+                        <td>Day 4–16 (sick note)</td>
+                        <td><span class="rate-badge">100%</span> from employer</td>
+                        <td>No payment</td>
+                    </tr>
+                    <tr>
+                        <td>Day 17+ (NAV period)</td>
+                        <td><span class="rate-badge">100%</span> from NAV</td>
+                        <td><span class="rate-badge">80%</span> from NAV</td>
+                    </tr>
+                    <tr>
+                        <td>Maximum benefit</td>
+                        <td colspan="2">6G = 819 294 kr (from 1 May 2026)</td>
+                    </tr>
+                    <tr>
+                        <td>Maximum duration</td>
+                        <td colspan="2">52 weeks (248 working days)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="callout info">
+                <div class="callout-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V11H13V17ZM13 9H11V7H13V9Z" fill="currentColor"></path></svg>
+                </div>
+                <div class="callout-content">
+                    <div class="callout-title">What is the 6G limit?</div>
+                    <p class="callout-text">6G is six times the basic amount in the national insurance scheme. From 1 May 2026 one G is 136 549 kr, so 6G is 819 294 kr. The basic amount is adjusted on 1 May each year. If you earn more than this, you do NOT get sick pay for the amount above it. A person with an annual salary of 900 000 kr therefore loses about 81 000 kr of income in long-term sickness.</p>
+                </div>
+            </div>
+            
+            <div class="callout warning">
+                <div class="callout-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L1 21H23L12 2ZM13 18H11V16H13V18ZM13 14H11V10H13V14Z" fill="currentColor"></path></svg>
+                </div>
+                <div class="callout-content">
+                    <div class="callout-title">Important for high earners</div>
+                    <p class="callout-text">Do you earn more than 819 294 kr? Then you should consider supplementary sickness insurance. Many employers have agreements that cover full salary even above 6G, but check your employment contract.</p>
+                </div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <h3 class="collapsible-title">⏱️ Self-certification vs sick note – when do I need a doctor?</h3>
+                    <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="collapsible-content">
+                    <p><strong>Self-certification (egenmelding):</strong></p>
+                    <ul>
+                        <li>Can be used for the first 3 days (or up to 24 days a year if your employer allows it)</li>
+                        <li>Given directly to your employer, no doctor involved</li>
+                        <li>You get 100% pay from your employer</li>
+                        <li>Max 3 days in a row per illness</li>
+                    </ul>
+                    
+                    <p><strong>Sick note from a doctor (sykmelding):</strong></p>
+                    <ul>
+                        <li>Needed from day 4, or if your self-certification days are used up</li>
+                        <li>The doctor assesses your inability to work and how long it lasts</li>
+                        <li>Sent digitally to NAV and your employer</li>
+                        <li>Can be graded (20%, 40%, 50%, 60%, 80%, 100%)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <h3 class="collapsible-title">📊 Graded sick leave explained</h3>
+                    <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="collapsible-content">
+                    <p>Graded sick leave means you work part-time while you are partly on sick leave. This is often good both financially and for getting back to full work sooner.</p>
+                    
+                    <p><strong>This is how it works:</strong></p>
+                    <ul>
+                        <li><strong>20% on sick leave:</strong> Work 80%, get 20% sick pay</li>
+                        <li><strong>50% on sick leave:</strong> Work 50%, get 50% sick pay</li>
+                        <li><strong>80% on sick leave:</strong> Work 20%, get 80% sick pay</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="collapsible" onclick="toggleCollapsible(this)">
+                <button class="collapsible-header" aria-expanded="false">
+                    <h3 class="collapsible-title">🔁 What if I get sick again?</h3>
+                    <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="collapsible-content">
+                    <p><strong>New illness within 16 days:</strong> Counted as the same period of illness. The employer does not pay again; NAV continues directly.</p>
+                    
+                    <p><strong>New illness after 16 days:</strong> Counted as a new case. The employer pays days 1–16 again.</p>
+                    
+                    <p><strong>New illness after 52 weeks:</strong> If you have used up 52 weeks of sick pay, you must be fit for work for 26 weeks before you are entitled to a new 52 weeks.</p>
+                </div>
+            </div>
+            
+            <div class="callout tip">
+                <div class="callout-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z" fill="currentColor"></path></svg>
+                </div>
+                <div class="callout-content">
+                    <div class="callout-title">Tips for getting the most out of sick pay</div>
+                    <p class="callout-text">
+                        <strong>1. Consider a graded return:</strong> 50% sick leave gives the same total income but gets you back to work sooner.<br>
+                        <strong>2. Check your employment contract:</strong> Many employers pay full salary even above 6G.<br>
+                        <strong>3. Supplementary insurance:</strong> If you earn more than 6G (819 294 kr), insurance that covers salary above 6G may be worth considering.<br>
+                        <strong>4. Documentation:</strong> Keep track of sick notes and reports to NAV.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Kilder og sist oppdatert -->
+            <section class="sources-box" aria-labelledby="kilder-tittel">
+                <div class="sources-box-header">
+                    <h2 id="kilder-tittel">Sources</h2>
+                    <span class="sources-updated">Last updated November 2026</span>
+                </div>
+                <ul>
+                <li><a href="https://www.nav.no/sykepenger" target="_blank" rel="noopener">NAV: Sick pay (in Norwegian)</a> – the employer period and the 6G limit</li>
+                <li><a href="https://www.nav.no/grunnbelopet" target="_blank" rel="noopener">NAV: The basic amount in the national insurance scheme (in Norwegian)</a> – G is 136 549 kr from 1 May 2026</li>
+                </ul>
+                <p class="sources-box-footer">Kalkulatornorge.no is not affiliated with Skatteetaten, NAV or any other public agency, and the results are estimates. Found a mistake? <a href="/kontakt.html">Let us know</a> · <a href="/om-oss.html">How the calculators are made</a></p>
+            </section>
+
+            <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--color-text); margin: 40px 0 24px 0;">🔗 Related calculators</h2>
+            <div class="related-grid">
+                <a href="/en/tax-calculator.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 17 16" fill="none">
+                            <path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"></path>
+                        </svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Tax calculator</h4>
+                        <p>Calculate tax on sick pay</p>
+                    </div>
+                </a>
+                
+                <a href="/en/gross-to-net-salary.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 18 15" fill="none">
+                            <path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"></path>
+                        </svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Gross/net</h4>
+                        <p>See what you get paid</p>
+                    </div>
+                </a>
+                
+                <a href="/en/holiday-pay.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 19 19" fill="none">
+                            <path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"></path>
+                        </svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Holiday pay</h4>
+                        <p>Calculate holiday pay from sick pay</p>
+                    </div>
+                </a>
+                
+                <a href="/arbeidsgiveravgift.html" class="related-card">
+                    <div class="related-card-icon">
+                        <svg viewBox="0 0 18 15" fill="none">
+                            <path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="#C4533A"></path>
+                        </svg>
+                    </div>
+                    <div class="related-card-text">
+                        <h4>Employer’s contribution (in Norwegian)</h4>
+                        <p>See what your employer pays</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="disclaimer">
+                <p><strong>Important:</strong> This calculator gives an estimate based on standard rules for 2026. Actual sick pay may vary with your employment contract, collective agreements, county and special situations. Contact NAV or your employer for exact information about your rights.</p>
+            </div>
+            <!-- AD UNIT 2 GOES HERE -->
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
+                <!-- Calculator - Bottom Page -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4100900262694764" data-ad-slot="7800443206" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="/en/" class="footer-link">All calculators</a>
+                <a href="/guider/" class="footer-link">Guides (Norwegian)</a>
+                <a href="/om-oss.html" class="footer-link">About us</a>
+                <a href="/kontakt.html" class="footer-link">Contact</a>
+                <a href="/personvern.html" class="footer-link">Privacy</a>
+                <a href="https://github.com/qazi5313/kalkulatornorge" class="footer-link">GitHub</a>
+            </div>
+            <p class="footer-copyright">© 2026 Kalkulatornorge.no - Made with <span class="heart">❤️</span> for people in Norway</p>
+        </div>
+    </footer>
+    
+    <script src="/js/kalk-core.js?v=20261222"></script>
+    <script>
+        // Constants
+        // G og 6G ligger i js/kalk-core.js, felles for alle språkversjoner.
+        const MAX_6G = KalkCore.MAX_6G;
+        const WORK_DAYS_PER_YEAR = 260;
+        const AGA_RATE = 0.141;
+        
+        let sykepengerChart = null;
+        
+        function formatNumber(num) {
+            return Math.round(num).toLocaleString('no-NO') + ' kr';
+        }
+        
+        function formatNumberPlain(num) {
+            return Math.round(num).toLocaleString('no-NO');
+        }
+        
+        function calculate() {
+            const monthlySalary = parseFloat(document.getElementById('salary').value) || 0;
+            const sickDays = parseInt(document.getElementById('sickDays').value) || 0;
+            const employmentType = document.getElementById('employmentType').value;
+            
+            if (monthlySalary <= 0) {
+                alert('Please enter a valid monthly salary');
+                return;
+            }
+            if (sickDays <= 0 || sickDays > 260) {
+                alert('Please enter valid sick days (1–260)');
+                return;
+            }
+            
+            const sp = KalkCore.sykepenger(monthlySalary, sickDays, employmentType);
+            const annualSalary = sp.aarslonn;
+            const cappedSalary = sp.grunnlag;
+            const dailyRate = sp.dagsats;
+            const employerPay = sp.arbeidsgiver, navPay = sp.nav, totalPay = sp.total;
+            const paidDays = sp.betalteDager, coveragePercent = sp.dekning;
+            if (employmentType === 'employee') {
+                document.getElementById('rowArbeidsgiver').style.display = '';
+                document.getElementById('rowNAV').style.display = sp.navDager > 0 ? '' : 'none';
+                document.getElementById('resultArbeidsgiver').textContent = formatNumber(employerPay) + ' (' + sp.arbeidsgiverDager + ' days)';
+                document.getElementById('resultNAV').textContent = formatNumber(navPay) + ' (' + sp.navDager + ' days)';
+            } else {
+                document.getElementById('rowArbeidsgiver').style.display = 'none';
+                document.getElementById('rowNAV').style.display = '';
+                document.getElementById('resultNAV').textContent = formatNumber(navPay) + ' (' + sp.navDager + ' days)';
+            }
+            document.getElementById('resultAarslonn').textContent = formatNumber(cappedSalary) + (annualSalary > MAX_6G ? ' (max 6G)' : '');
+            document.getElementById('resultDagssats').textContent = formatNumber(dailyRate);
+            document.getElementById('resultDager').textContent = paidDays + ' days';
+            document.getElementById('resultTotal').textContent = formatNumber(totalPay);
+            document.getElementById('resultMaaned').textContent = formatNumber(totalPay / (sickDays / 21.67));
+            document.getElementById('resultProsent').textContent = coveragePercent + '%';
+            document.getElementById('resultInfo').textContent = (employmentType === 'selfEmployed' && sickDays <= 16) ? 'No payment for the first 16 days' : 'Before tax';
+            
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            
+            // Update Timeline Visualization
+            updateTimeline(employmentType, sickDays, dailyRate);
+            
+            // Update 6G Impact
+            update6GImpact(annualSalary, cappedSalary, sickDays, dailyRate);
+            
+            // Update Chart
+            updateChart(employmentType, employerPay, navPay);
+            
+            // Update Employer Cost
+            updateEmployerCost(employerPay);
+            
+            // Show all feature sections
+            document.getElementById('pie-chart-section').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        function updateTimeline(employmentType, sickDays, dailyRate) {
+            const day1to3 = Math.min(sickDays, 3);
+            const day4to16 = Math.min(Math.max(0, sickDays - 3), 13);
+            const day17plus = Math.max(0, sickDays - 16);
+            
+            let amount1 = 0, amount2 = 0, amount3 = 0;
+            let label1 = '', label2 = '', label3 = '';
+            
+            if (employmentType === 'employee') {
+                amount1 = day1to3 * dailyRate;
+                amount2 = day4to16 * dailyRate;
+                amount3 = day17plus * dailyRate;
+                label1 = day1to3 > 0 ? '100% employer' : '';
+                label2 = day4to16 > 0 ? '100% employer' : '';
+                label3 = day17plus > 0 ? '100% NAV' : '';
+            } else {
+                amount1 = 0;
+                amount2 = 0;
+                amount3 = day17plus * dailyRate * 0.8;
+                label1 = day1to3 > 0 ? 'No payment' : '';
+                label2 = day4to16 > 0 ? 'No payment' : '';
+                label3 = day17plus > 0 ? '80% NAV' : '';
+            }
+            
+            const maxAmount = Math.max(amount1, amount2, amount3, 1);
+            
+            document.getElementById('bar1').style.width = ((amount1 / maxAmount) * 100) + '%';
+            document.getElementById('bar2').style.width = ((amount2 / maxAmount) * 100) + '%';
+            document.getElementById('bar3').style.width = ((amount3 / maxAmount) * 100) + '%';
+            
+            document.getElementById('barLabel1').textContent = label1;
+            document.getElementById('barLabel2').textContent = label2;
+            document.getElementById('barLabel3').textContent = label3;
+            
+            document.getElementById('amount1').textContent = formatNumber(amount1);
+            document.getElementById('amount2').textContent = formatNumber(amount2);
+            document.getElementById('amount3').textContent = formatNumber(amount3);
+            
+            document.getElementById('timelineVisual').style.display = 'block';
+        }
+        
+        function update6GImpact(annualSalary, cappedSalary, sickDays, dailyRate) {
+            if (annualSalary > MAX_6G) {
+                const loss = annualSalary - MAX_6G;
+                const lossFromSickness = (loss / WORK_DAYS_PER_YEAR) * sickDays;
+                
+                const coveredPercent = (cappedSalary / annualSalary) * 100;
+                const lostPercent = 100 - coveredPercent;
+                
+                document.getElementById('sixgCovered').style.width = coveredPercent + '%';
+                document.getElementById('sixgCovered').textContent = formatNumber(cappedSalary) + ' (covered)';
+                document.getElementById('sixgLost').style.width = lostPercent + '%';
+                document.getElementById('sixgLost').textContent = formatNumber(loss) + ' (not covered)';
+                
+                document.getElementById('sixgSalary').textContent = formatNumber(annualSalary);
+                document.getElementById('sixgLoss').textContent = formatNumber(lossFromSickness);
+                
+                document.getElementById('sixgImpact').style.display = 'block';
+            } else {
+                document.getElementById('sixgImpact').style.display = 'none';
+            }
+        }
+        
+        function updateChart(employmentType, employerPay, navPay) {
+            const ctx = document.getElementById('sykepengerChart');
+            
+            if (sykepengerChart) {
+                sykepengerChart.destroy();
+            }
+            
+            let labels, data, colors;
+            
+            if (employmentType === 'employee') {
+                labels = ['Employer (day 1–16)', 'NAV (day 17+)'];
+                data = [employerPay, navPay];
+                colors = [0, 1];
+            } else {
+                labels = ['NAV (day 17+, 80%)'];
+                data = [navPay];
+                colors = [1];
+            }
+            
+            sykepengerChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: ctx => KalkTheme.chartColor(colors[ctx.dataIndex]),
+                        borderColor: KalkTheme.surfaceColor,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 12
+                                },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + formatNumber(context.parsed);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateEmployerCost(employerPay) {
+            if (employerPay > 0) {
+                const aga = employerPay * AGA_RATE;
+                const total = employerPay + aga;
+                
+                document.getElementById('employerSickPay').textContent = formatNumber(employerPay);
+                document.getElementById('employerAGA').textContent = formatNumber(aga);
+                document.getElementById('employerTotal').textContent = formatNumber(total);
+                
+                document.getElementById('employerCost').style.display = 'block';
+            } else {
+                document.getElementById('employerCost').style.display = 'none';
+            }
+        }
+        
+        // PDF Download
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const monthlySalary = document.getElementById('salary').value;
+            const sickDays = document.getElementById('sickDays').value;
+            const employmentType = document.getElementById('employmentType').value === 'employee' ? 'Employee' : 'Self-employed';
+            const total = document.getElementById('resultTotal').textContent;
+            
+            doc.setFontSize(20);
+            doc.setTextColor(196, 83, 58);
+            doc.text('Sick pay calculation 2026', 20, 20);
+            
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            const today = new Date().toLocaleDateString('no-NO');
+            doc.text('Date: ' + today, 20, 30);
+            
+            doc.setFontSize(12);
+            doc.setTextColor(0);
+            doc.text('Monthly salary: ' + monthlySalary + ' kr', 20, 50);
+            doc.text('Sick days: ' + sickDays, 20, 60);
+            doc.text('Type: ' + employmentType, 20, 70);
+            doc.text('Total: ' + total, 20, 80);
+            
+            doc.setFontSize(8);
+            doc.setTextColor(150);
+            doc.text('Generated by Kalkulatornorge.no', 20, 280);
+            doc.text('This is an estimate. Contact NAV for exact information.', 20, 285);
+            
+            doc.save('sykepenger-2026.pdf');
+        }
+        
+        // Social Sharing
+        function shareToX() {
+            const text = 'I used the sick pay calculator on Kalkulatornorge.no to work out my sick pay! 💰🏥';
+            const url = 'https://kalkulatornorge.no/sykepenger.html';
+            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+        }
+        
+        function shareToFacebook() {
+            const url = 'https://kalkulatornorge.no/sykepenger.html';
+            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank');
+        }
+        
+        function shareToLinkedIn() {
+            const url = 'https://kalkulatornorge.no/sykepenger.html';
+            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), '_blank');
+        }
+        
+        function copyToClipboard() {
+            const url = 'https://kalkulatornorge.no/sykepenger.html';
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ Link copied to the clipboard!');
+            }).catch(() => {
+                alert('❌ Could not copy the link');
+            });
+        }
+        
+        // Email Results
+        function emailResults() {
+            const monthlySalary = document.getElementById('salary').value;
+            const sickDays = document.getElementById('sickDays').value;
+            const total = document.getElementById('resultTotal').textContent;
+            
+            const emailText = `Sick pay calculation from Kalkulatornorge.no
+
+Date: ${new Date().toLocaleDateString('no-NO')}
+
+YOUR INPUT:
+Monthly salary: ${monthlySalary} kr
+Sick days: ${sickDays}
+
+RESULTAT:
+Totale sykepenger: ${total}
+
+Visit https://kalkulatornorge.no/en/sick-pay.html for the full calculation.
+
+Important: This is an estimate. Contact NAV for exact information.`;
+            
+            document.getElementById('emailText').value = emailText;
+            document.getElementById('emailModal').style.display = 'block';
+        }
+        
+        function closeEmailModal() {
+            document.getElementById('emailModal').style.display = 'none';
+        }
+        
+        function copyEmailText() {
+            const emailText = document.getElementById('emailText');
+            emailText.select();
+            document.execCommand('copy');
+            alert('✅ Copied to the clipboard!');
+        }
+        
+        // Utility functions
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('open');
+        }
+        
+        function toggleCollapsible(element) {
+            // Only the question line opens/closes the box; clicks inside the answer do nothing
+            var e = window.event;
+            if (e && e.target && e.target.closest && !e.target.closest('.collapsible-header')) return;
+            var isOpen = element.classList.toggle('open');
+            var header = element.querySelector('.collapsible-header');
+            if (header) header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('dropdownMenu');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('emailModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Enter key support
+        document.getElementById('salary').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculate();
+        });
+        document.getElementById('sickDays').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculate();
+        });
+    </script>
+    
+    <!-- Schema Markup -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Sick pay calculator (sykepenger)",
-  "description": "Calculate sick pay (sykepenger) in Norway: 100% of salary up to 6G for employees, paid by the employer for 16 days and then by NAV. Self-employed get 80% from day 17.",
+  "name": "Sick pay calculator 2026",
+  "description": "Calculate sick pay from NAV and your employer. See the effect of the 6G limit and the employer’s cost.",
   "url": "https://kalkulatornorge.no/en/sick-pay.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
@@ -59,244 +1068,6 @@
   }
 }
     </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Who can get sick pay in Norway?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You must have worked for at least four weeks just before you got ill, and your income must be at least half of G per year, which is 68 275 kr from 1 May 2026."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the most NAV pays?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "NAV pays sick pay on a basis of up to 6G, which is 819 294 kr a year from 1 May 2026. If you earn more, you get no more from NAV."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do self-employed people get sick pay?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, but they get no sick pay for the first 16 days, and 80% of the basis after that. They can buy extra insurance from NAV to get more."
-      }
-    }
-  ]
-}
-    </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "All calculators",
-      "item": "https://kalkulatornorge.no/en/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Sick pay calculator (sykepenger)",
-      "item": "https://kalkulatornorge.no/en/sick-pay.html"
-    }
-  ]
-}
-    </script>
-</head>
-<body class="calc-page" data-calc="sykepenger">
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="/en/" class="logo">
-                    <div class="logo-icon">
-                        <svg width="20" height="17" viewBox="0 0 18 15" fill="none" aria-hidden="true"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="white"/></svg>
-                    </div>
-                    <span class="logo-text">Kalkulatornorge.no</span>
-                </a>
-                <nav class="nav-links" aria-label="Main menu">
-                    <a href="/en/" class="nav-link">All calculators</a>
-                    <a href="/" class="nav-link" hreflang="nb" lang="nb">Norsk</a>
-                </nav>
-            </div>
-        </div>
-    </header>
 
-    <main class="calc-container">
-        <a href="/en/" class="back-link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to all calculators
-        </a>
 
-        <div class="calc-header">
-            <div class="calc-icon"><svg aria-hidden="true" viewBox="0 0 18 16" fill="none">
-                    <path d="M14 4.2666H18V16H0V4.2666H4V0H14V4.2666ZM7.5 11V15H10.5V11H7.5ZM2 11.9951H4V9.99512H2V11.9951ZM14 11.9951H16V9.99512H14V11.9951ZM2 7.99512H4V5.99512H2V7.99512ZM14 7.99512H16V5.99512H14V7.99512ZM8.25 3.95117H6.25V5.45117H8.25V7.45117H9.75V5.45117H11.75V3.95117H9.75V1.95117H8.25V3.95117Z" fill="#C4533A"/>
-                </svg></div>
-            <h1>Sick pay calculator (sykepenger)</h1>
-            <p>How much you get when you are on sick leave, and who pays: your employer or NAV</p>
-        </div>
-
-        <div class="calc-box">
-            <div class="form-group">
-                <label class="form-label" for="salary">Monthly salary before tax (kr)</label>
-                <input type="number" inputmode="decimal" class="form-input" id="salary" placeholder="e.g. 50000" min="0" step="1000">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="sickDays">Number of sick days</label>
-                <input type="number" inputmode="decimal" class="form-input" id="sickDays" placeholder="e.g. 10" min="1" max="260" step="1">
-                <span class="form-hint">Working days you are off sick (1–260).</span>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="employmentType">Employment</label>
-                <select class="form-input" id="employmentType">
-                    <option value="employee" selected>Employee</option>
-                    <option value="selfEmployed">Self-employed (no extra insurance)</option>
-                </select>
-            </div>
-            <button type="button" class="calc-btn">Calculate sick pay</button>
-
-            <div class="results-section" id="results" aria-live="polite">
-                <table class="results-table">
-                    <thead>
-                        <tr><th scope="col">Item</th><th scope="col">Amount</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Basis (annual salary, max 6G)</td>
-                            <td id="resultAarslonn">–</td>
-                        </tr>
-                        <tr>
-                            <td>Daily rate</td>
-                            <td id="resultDagssats">–</td>
-                        </tr>
-                        <tr id="rowArbeidsgiver">
-                            <td>Paid by employer</td>
-                            <td id="resultArbeidsgiver">–</td>
-                        </tr>
-                        <tr id="rowNAV">
-                            <td>Paid by NAV</td>
-                            <td id="resultNAV">–</td>
-                        </tr>
-                        <tr>
-                            <td>Paid days</td>
-                            <td id="resultDager">–</td>
-                        </tr>
-                        <tr>
-                            <td>Share of salary covered</td>
-                            <td id="resultProsent">–</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Total sick pay</div>
-                        <div class="total-value" id="resultTotal">–</div>
-                    </div>
-                </div>
-                <p class="result-note" id="resultInfo"></p>
-            </div>
-        </div>
-
-        <article class="i18n-content">
-            <section>
-                <h2>How sick pay works in Norway</h2>
-                <p>Sick pay (<span lang="nb">sykepenger</span>) replaces your salary when you cannot work because you are ill.</p>
-                <ul>
-                    <li><strong>Employees</strong> get 100% of their salary up to 6G, which is 819 294 kr a year from 1 May 2026. Your employer pays the first 16 days (the employer period, <span lang="nb">arbeidsgiverperioden</span>). After that, NAV pays.</li>
-                    <li><strong>Above 6G</strong> NAV pays no more. Some employers pay full salary anyway; check your contract or collective agreement.</li>
-                    <li><strong>Self-employed</strong> get no sick pay for the first 16 days, and 80% after that, unless they have bought extra insurance from NAV.</li>
-                </ul>
-                <p>The calculator uses a daily rate of the basis divided by 260. Example: an employee with 50 000 kr a month who is off sick for 20 days gets <span class="num">36 923 kr</span> from the employer and <span class="num">9 231 kr</span> from NAV, in total <span class="num">46 154 kr</span>.</p>
-            </section>
-            <section>
-                <h2>Norwegian words you will meet</h2>
-                <dl class="glossary">
-                    <dt lang="nb">sykepenger</dt><dd>Sick pay.</dd>
-                    <dt lang="nb">sykemelding</dt><dd>Sick note from a doctor.</dd>
-                    <dt lang="nb">egenmelding</dt><dd>Self-certified sick leave for short periods, without a doctor.</dd>
-                    <dt lang="nb">arbeidsgiverperioden</dt><dd>The first 16 days, when your employer pays.</dd>
-                    <dt lang="nb">NAV</dt><dd>The Norwegian Labour and Welfare Administration, which pays sick pay from day 17.</dd>
-                </dl>
-            </section>
-            <section>
-                <h2>Questions and answers</h2>
-                <details class="faq-item">
-                    <summary>Who can get sick pay in Norway?</summary>
-                    <div class="faq-answer"><p>You must have worked for at least four weeks just before you got ill, and your income must be at least half of G per year, which is 68 275 kr from 1 May 2026.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>What is the most NAV pays?</summary>
-                    <div class="faq-answer"><p>NAV pays sick pay on a basis of up to 6G, which is 819 294 kr a year from 1 May 2026. If you earn more, you get no more from NAV.</p></div>
-                </details>
-                <details class="faq-item">
-                    <summary>Do self-employed people get sick pay?</summary>
-                    <div class="faq-answer"><p>Yes, but they get no sick pay for the first 16 days, and 80% of the basis after that. They can buy extra insurance from NAV to get more.</p></div>
-                </details>
-            </section>
-            <section class="sources">
-                <h2>Sources</h2>
-                <ul>
-                    <li><a href="https://www.nav.no/sykepenger/en" target="_blank" rel="noopener">NAV: sickness benefit (sykepenger)</a></li>
-                    <li><a href="https://www.regjeringen.no/en/topics/pensions-and-welfare/innsikt/the-social-security-system/sjukepengar/id2947039" target="_blank" rel="noopener">Regjeringen: sickness benefits</a></li>
-                    <li><a href="https://www.nav.no/grunnbelopet" target="_blank" rel="noopener" hreflang="nb">NAV: the basic amount (G)</a> <span class="src-lang">(in Norwegian)</span> – 136 549 kr from 1 May 2026</li>
-                </ul>
-                <p class="disclaimer-text">The calculators give an estimate. They are not personal tax, legal or financial advice. For your own tax, check your tax card (skattekort) and tax return (skattemelding) at skatteetaten.no.</p>
-                <p><a href="/sykepenger.html" hreflang="nb" lang="nb">Les denne siden på norsk</a></p>
-            </section>
-        </article>
-
-        <section class="related">
-            <h2>Other calculators in English</h2>
-            <div class="related-grid">
-                <a class="related-card" href="/en/tax-calculator.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 17 16" fill="none">
-                    <path d="M10.0244 4C10.0815 4.01814 13.5221 5.12759 15.0039 9.45508C16.3797 13.4731 16.0051 15.967 16 16H0.0654297C0.0604077 15.9735 -0.373679 13.6483 1.06152 9.45508C2.49841 5.25716 6.00772 4.01139 6.04004 4H10.0244ZM7.58301 7.70996C7.2283 7.76079 6.94283 7.86439 6.72754 8.02246C6.41487 8.25113 6.25781 8.58694 6.25781 9.03027C6.25783 9.27287 6.29547 9.47852 6.37012 9.64648C6.44947 9.81418 6.57781 9.95674 6.75488 10.0732C6.9321 10.1897 7.17275 10.2976 7.47559 10.3955C7.70389 10.4654 7.88946 10.5237 8.0293 10.5703C8.17311 10.6168 8.27855 10.6679 8.34375 10.7236C8.41339 10.7796 8.44921 10.8573 8.44922 10.9551C8.44922 11.0948 8.38742 11.1864 8.2666 11.2285C8.1501 11.2657 7.97467 11.2841 7.74219 11.2842C7.51856 11.2842 7.27767 11.2538 7.02148 11.1934C6.76518 11.1328 6.53106 11.0529 6.32129 10.9551V12.04C6.51236 12.1285 6.74359 12.1988 7.01367 12.25C7.19563 12.2813 7.3863 12.3003 7.58301 12.3105V13.25H8.58301V12.2559C8.88419 12.196 9.13005 12.0952 9.31738 11.9492C9.63426 11.6973 9.79297 11.3654 9.79297 10.9551C9.79296 10.7219 9.75838 10.5139 9.68848 10.332C9.61854 10.1455 9.48475 9.98171 9.28906 9.8418C9.09791 9.70197 8.81729 9.58327 8.44922 9.48535C8.13263 9.40155 7.91033 9.33352 7.78418 9.28223C7.66296 9.22628 7.60265 9.13994 7.60254 9.02344C7.60254 8.8881 7.67467 8.80415 7.81934 8.77148C7.96373 8.73898 8.13903 8.7217 8.34375 8.72168C8.52083 8.72174 8.71079 8.74105 8.91113 8.77832C9.11147 8.81567 9.32208 8.8783 9.54102 8.9668V7.875C9.37795 7.82376 9.16283 7.77729 8.89746 7.73535C8.79199 7.7184 8.68621 7.70639 8.58301 7.69629V6.75H7.58301V7.70996ZM10.0322 3H6.03223L4.03223 0H12.0322L10.0322 3Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Tax calculator</strong><span>Income tax and net salary for 2027 and 2026.</span></span>
-                </a>
-                <a class="related-card" href="/en/gross-to-net-salary.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 15" fill="none">
-                    <path d="M17 0V1.76465H2V3.5293H18V15H0V0H17ZM15 7.05859C14.4477 7.05859 14 7.4541 14 7.94141C14.0002 8.42856 14.4478 8.82324 15 8.82324C15.5522 8.82324 15.9998 8.42856 16 7.94141C16 7.4541 15.5523 7.05859 15 7.05859Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Gross to net salary</strong><span>What you get paid each month after tax.</span></span>
-                </a>
-                <a class="related-card" href="/en/holiday-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 19 19" fill="none">
-                    <path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"/>
-                </svg></span>
-                    <span class="related-card-text"><strong>Holiday pay (feriepenger)</strong><span>10.2% or 12%, and the extra for over 60.</span></span>
-                </a>
-                <a class="related-card" href="/en/overtime-pay.html">
-                    <span class="related-card-icon"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M8.72852 2.25098C12.9078 2.25098 16.2957 5.63911 16.2959 9.81836C16.2959 11.4898 15.7526 13.0338 14.835 14.2861L16.832 16.2402L15.2783 17.7588L13.3193 15.832C12.0458 16.806 10.4555 17.3867 8.72852 17.3867C6.99424 17.3867 5.3973 16.8017 4.12109 15.8203L2.16992 17.7402L0.617188 16.2217L2.60938 14.2695C1.6992 13.0202 1.16113 11.4823 1.16113 9.81836C1.16133 5.63915 4.54928 2.25104 8.72852 2.25098ZM7.89746 10.0791L10.6318 12.7197L11.752 11.6055L9.6543 9.49805V5.44141H7.89746V10.0791ZM14.2393 0C16.0265 0 17.4755 1.44908 17.4756 3.23633C17.4756 3.98175 17.2204 4.66576 16.7969 5.21289C15.7242 3.28619 13.9834 1.78306 11.8857 1.01953C12.4758 0.393233 13.3109 0.000102796 14.2393 0ZM3.23633 0C4.16225 0 4.9951 0.3913 5.58496 1.01465C3.48612 1.7749 1.74256 3.27476 0.666992 5.19922C0.250188 4.65446 0 3.97523 0 3.23633C0 1.44908 1.44906 0 3.23633 0Z" fill="#C4533A"/></svg></span>
-                    <span class="related-card-text"><strong>Overtime pay</strong><span>Your hourly wage with 40%, 50% or 100% extra.</span></span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-links">
-                <a href="/en/" class="footer-link">All calculators</a>
-                <a href="/" class="footer-link" hreflang="nb">Norsk</a>
-                <a href="/om-oss.html" class="footer-link" hreflang="nb">About us (Norwegian)</a>
-                <a href="/kontakt.html" class="footer-link" hreflang="nb">Contact</a>
-                <a href="/personvern.html" class="footer-link" hreflang="nb">Privacy (Norwegian)</a>
-            </div>
-            <p class="footer-copyright">© 2026 Kalkulatornorge.no – free calculators for work and life in Norway</p>
-        </div>
-    </footer>
-
-    <script src="/js/kalk-core.js?v=20261222"></script>
-    <script>window.KALK_T = {"locale":"en-GB","pctSpace":false,"invalidIncome":"Please enter a valid annual income.","invalidAmount":"Please enter a valid amount.","invalidBasis":"Please enter a valid holiday pay basis.","invalidSalary":"Please enter a valid monthly salary.","invalidDays":"Please enter between 1 and 260 sick days.","invalidHours":"Please enter the number of overtime hours.","days":"{n} days","max6G":"(max 6G)","employeeInfo":"Your employer pays the first 16 days. NAV pays from day 17.","selfInfo":"Self-employed get no sick pay for the first 16 days, and 80% from day 17.","selfFirst16":"Self-employed get no sick pay for the first 16 days."};</script>
-    <script src="/js/kalk-ui.js?v=20261222"></script>
-</body>
-</html>
+</body></html>
