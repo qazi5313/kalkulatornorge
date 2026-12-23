@@ -30,11 +30,9 @@
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="/js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer=""></script>
-    
-    <!-- Chart.js for visualizations -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer=""></script>
     
     <!-- jsPDF for PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer=""></script>
@@ -93,18 +91,6 @@
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
         .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 14px 16px; background: var(--color-background); border-radius: 10px; cursor: pointer; }
         .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--color-primary); cursor: pointer; }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -149,20 +135,6 @@
         .dropdown-item.active .dropdown-item-icon svg path { fill: white; }
         .calc-page .header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
         .calc-page .header-content { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
-        .charts-container { display: none; margin-top: 32px; }
-        .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
-        .chart-box { background: var(--color-surface); border-radius: 12px; padding: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .chart-box h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 20px; color: var(--color-text); }
-        .chart-canvas { max-width: 100%; height: 300px; }
-        .comparison-bar { margin-top: 20px; }
-        .comparison-item { margin-bottom: 16px; }
-        .comparison-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.9rem; }
-        .comparison-label-left { font-weight: 600; color: var(--color-text); }
-        .comparison-label-right { color: var(--color-text-secondary); }
-        .bar-background { background: var(--color-background-alt); border-radius: 8px; height: 32px; position: relative; overflow: hidden; }
-        .bar-fill { height: 100%; border-radius: 8px; transition: width 0.6s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; color: white; font-weight: 600; font-size: 0.85rem; }
-        .bar-fill.weeks-4 { background: #3B82F6; }
-        .bar-fill.weeks-5 { background: #F59E0B; }
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
         .modal-content { background: var(--color-surface); margin: 10% auto; padding: 32px; border-radius: 12px; max-width: 600px; position: relative; }
         .modal-close { position: absolute; right: 20px; top: 20px; font-size: 28px; font-weight: bold; color: var(--color-text-muted); cursor: pointer; }
@@ -186,12 +158,6 @@
         .faq-answer { color: var(--color-text-secondary); line-height: 1.7; }
         .related-card-icon { width: 40px; height: 40px; background: rgba(196, 83, 58, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
         .related-card-icon svg { width: 20px; height: 20px; fill: var(--color-primary); }
-        @media (max-width: 768px) {
-            .chart-row { grid-template-columns: 1fr; }
-            .chart-canvas { height: 250px; }
-        }
-        @media (max-width: 480px) {
-        }
     </style>
 </head>
 <body class="calc-page">
@@ -366,47 +332,21 @@
                 Calculate holiday pay
             </button>
             
-            <!-- Results Section -->
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>Description</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Holiday pay basis</td>
-                            <td id="resultGrunnlag">0 kr</td>
-                        </tr>
-                        <tr class="highlight">
-                            <td>Holiday pay rate</td>
-                            <td id="resultSats">0%</td>
-                        </tr>
-                        <tr id="rowBonus" style="display: none;">
-                            <td>60+ supplement (+2.3%)</td>
-                            <td id="resultBonus">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Number of holiday days</td>
-                            <td id="resultDager">0 days</td>
-                        </tr>
-                    </tbody>
-                </table>
-                
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Total holiday pay</div>
-                        <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub" id="resultSkattefri">Usually no tax deducted in June</div>
+            <!-- Resultat -->
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Total holiday pay</p>
+                    <p class="kr-big" id="resultTotal">0 kr</p>
+                    <p class="kr-sub" id="resultSkattefri">Usually paid in June the year after you earned it. Normally no tax is withheld in June.</p>
+                    <div class="kr-bar" id="kFpBar" role="img" aria-label="Ordinary holiday pay and the supplement for those over 60">
+                        <i class="kr-c1" id="kbBase"></i><i class="kr-c2" id="kbBonus"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Usually paid</div>
-                        <div class="monthly-value">June 2026</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span id="kBaseLabel" data-t-tekst="Holiday pay, {sats} of the basis"></span><b id="kBase">0 kr</b></li>
+                        <li id="rowBonus" hidden=""><span class="dot kr-c2"></span><span>Supplement if you are over 60<small id="kBonusSub" data-t-tekst="2.3 % of the basis, up to 6G ({g6})"></small></span><b id="resultBonus">0 kr</b></li>
+                    </ul>
                 </div>
-
+                
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
                     <span class="ad-label">Advertisement</span>
@@ -419,51 +359,26 @@
             </div>
         </div>
         
-        <!-- ============================================
-             ENHANCED FEATURES - Added Jan 2026
-             ============================================ -->
-        
-        <!-- Charts Container -->
-        <div class="charts-container" id="chartsContainer">
-            <div class="chart-row">
-                <!-- Pie Chart -->
-                <div class="chart-box">
-                    <h3>📊 Breakdown of holiday pay</h3>
-                    <canvas id="feriepengerPieChart" class="chart-canvas"></canvas>
-                </div>
-                
-                <!-- Comparison Chart -->
-                <div class="chart-box">
-                    <h3>⚖️ 4 weeks vs 5 weeks of holiday</h3>
-                    <div class="comparison-bar">
-                        <div class="comparison-item">
-                            <div class="comparison-label">
-                                <span class="comparison-label-left">4 weeks (10.2%)</span>
-                                <span class="comparison-label-right" id="compare4weeks">0 kr</span>
-                            </div>
-                            <div class="bar-background">
-                                <div class="bar-fill weeks-4" id="bar4weeks" style="width: 0%"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="comparison-item">
-                            <div class="comparison-label">
-                                <span class="comparison-label-left">5 weeks (12%)</span>
-                                <span class="comparison-label-right" id="compare5weeks">0 kr</span>
-                            </div>
-                            <div class="bar-background">
-                                <div class="bar-fill weeks-5" id="bar5weeks" style="width: 0%"></div>
-                            </div>
-                        </div>
-                        
-                        <p style="margin-top: 16px; font-size: 0.9rem; color: var(--color-text-secondary);">
-                            <strong>Difference:</strong> <span id="weeksDifference">0 kr</span> more with 5 weeks’ holiday
-                        </p>
-                    </div>
-                </div>
+        <section id="kFpSlik" class="kr kr-card" style="display: none;">
+            <h2>How the holiday pay is calculated</h2>
+            <ul class="kr-rows plain">
+                <li><span>Holiday pay basis<small>Your pay in the earning year</small></span><b id="resultGrunnlag">0 kr</b></li>
+                <li><span>Holiday pay rate<small id="kSatsSub" data-t-lov="Legal minimum, 4 weeks and 1 day of holiday" data-t-tariff="Collective agreement or agreement on 5 weeks of holiday" data-t-over60="including the supplement for those over 60"></small></span><b id="resultSats">0 %</b></li>
+                <li><span>Holiday days<small>Working days: all days except Sundays and public holidays</small></span><b id="resultDager">0</b></li>
+            </ul>
+        </section>
+
+        <section id="chartsContainer" class="kr kr-card" style="display: none;">
+            <h2>4 or 5 weeks of holiday</h2>
+            <p class="kr-lead" id="kUkerTekst" data-t-tekst="With 5 weeks of holiday you get {kr} more in holiday pay than with 4 weeks and 1 day, from the same basis."></p>
+            <div class="kr-cmp">
+                <div class="row"><span>4 weeks and 1 day (10.2 %)</span><b id="compare4weeks">0 kr</b></div>
+                <div class="kr-bar"><i class="kr-c1" id="bar4weeks"></i></div>
+                <div class="row"><span>5 weeks (12 %)</span><b id="compare5weeks">0 kr</b></div>
+                <div class="kr-bar"><i class="kr-c2" id="bar5weeks"></i></div>
             </div>
-        </div>
-        
+        </section>
+
         <!-- Action Buttons -->
         
         <!-- Email Modal -->
@@ -479,20 +394,24 @@
             </div>
         </div>
         
-        <div id="actionButtons" class="share-bar" style="display: none;">
-            <h3 class="share-bar-title">Share and save</h3>
-            <div class="share-bar-actions">
-                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Download PDF</button>
-                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send by email</button>
+        <section id="actionButtons" class="kr kr-card kr-delbar" data-t-kopiert="Link copied" data-t-ikke-kopiert="Could not copy the link" style="display: none;">
+            <h2>Save or share</h2>
+            <p class="kr-lead">Your result, or the link to the calculator.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="downloadPDF()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"></path></svg>Download PDF</button>
+                    <button type="button" class="kr-btn" onclick="emailResults()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Send by email</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>Share</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Share on X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Share on Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Share on LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></button>
+                </div>
             </div>
-            <p class="share-bar-hint">Share the calculator with others:</p>
-            <div class="share-bar-social">
-                <button type="button" class="share-btn" onclick="shareToX()">X</button>
-                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                <button type="button" class="share-btn" onclick="copyToClipboard()">Copy</button>
-            </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <!-- Info Box -->
         <div class="info-box">
@@ -799,143 +718,69 @@
     
     <!-- JavaScript -->
     <script src="/js/kalk-core.js?v=20261222"></script>
+    <script src="/js/del.js?v=20261223" defer=""></script>
     <script>
         // ============================================
         // CONSTANTS
         // ============================================
-        // Chart instances
-        let pieChart = null;
-        
-        // ============================================
-        // UTILITY FUNCTIONS
-        // ============================================
+        // Desimaltegn etter sidens språk (engelsk: punktum)
+        const NUM_LOCALE = (document.documentElement.lang || '').startsWith('en') ? 'en-GB' : 'nb-NO';
         function formatNumber(num) {
-            return Math.round(num).toLocaleString('no-NO') + ' kr';
+            return Math.round(num).toLocaleString('no-NO') + '\u00a0kr';
         }
-        
-        function formatNumberPlain(num) {
-            return Math.round(num).toLocaleString('no-NO');
+        function formatPercent(rate) {
+            return (rate * 100).toLocaleString(NUM_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0%';
         }
-        
-        // ============================================
-        // MAIN CALCULATION FUNCTION
-        // ============================================
+        // Tekstmaler står i data-t-*-attributtene i HTML-en ({navn} byttes ut)
+        function getTemplate(id, key, values) {
+            return (document.getElementById(id).getAttribute('data-t-' + key) || '').replace(/\{(\w+)\}/g, (m, k) => (k in (values || {}) ? values[k] : m));
+        }
+        function setTemplate(id, key, values) {
+            document.getElementById(id).textContent = getTemplate(id, key, values);
+        }
         function calculate() {
             const salary = parseFloat(document.getElementById('salary').value) || 0;
             const rate = parseFloat(document.getElementById('rate').value);
             const over60 = document.getElementById('over60').checked;
-            
             if (salary <= 0) {
                 alert('Please enter a valid holiday pay basis');
                 return;
             }
-            
-            // Calculate base holiday pay
             const f = KalkCore.feriepenger(salary, rate, over60);
-            const bonusPay = f.bonus;
-            const totalRate = f.totalRate;
-            const totalPay = f.total;
-            const vacationDays = rate === 0.102 ? 25 : 30;
             
-            // Update basic results
+            // Svaret
+            document.getElementById('resultTotal').textContent = formatNumber(f.total);
+            document.getElementById('kFpBar').hidden = !over60;
+            document.getElementById('kbBase').style.width = (f.base / f.total * 100) + '%';
+            document.getElementById('kbBonus').style.width = (f.bonus / f.total * 100) + '%';
+            setTemplate('kBaseLabel', 'tekst', { sats: formatPercent(rate) });
+            document.getElementById('kBase').textContent = formatNumber(f.base);
+            document.getElementById('rowBonus').hidden = !over60;
+            document.getElementById('resultBonus').textContent = formatNumber(f.bonus);
+            setTemplate('kBonusSub', 'tekst', { g6: formatNumber(KalkCore.MAX_6G) });
+            
+            // Slik er det regnet ut
             document.getElementById('resultGrunnlag').textContent = formatNumber(salary);
-            document.getElementById('resultSats').textContent = (totalRate * 100).toFixed(1) + '%';
+            document.getElementById('resultSats').textContent = formatPercent(f.totalRate);
+            const satsSub = getTemplate('kSatsSub', rate === 0.102 ? 'lov' : 'tariff');
+            document.getElementById('kSatsSub').textContent = over60 ? satsSub + ', ' + getTemplate('kSatsSub', 'over60') : satsSub;
+            document.getElementById('resultDager').textContent = f.ferieDager;
             
-            // Show/hide bonus row
-            const bonusRow = document.getElementById('rowBonus');
-            if (over60) {
-                bonusRow.style.display = '';
-                document.getElementById('resultBonus').textContent = '+' + formatNumber(bonusPay);
-            } else {
-                bonusRow.style.display = 'none';
-            }
-            
-            document.getElementById('resultDager').textContent = vacationDays + ' working days';
-            document.getElementById('resultTotal').textContent = formatNumber(totalPay);
-            
-            // Show results section
-            document.getElementById('results').style.display = 'block';
-            
-            // ============================================
-            // SHOW ALL ENHANCED FEATURES
-            // ============================================
-            document.getElementById('chartsContainer').style.display = 'block';
-            document.getElementById('actionButtons').style.display = 'block';
-            
-            // ============================================
-            // GENERATE PIE CHART
-            // ============================================
-            generatePieChart(salary, totalPay);
-            
-            // ============================================
-            // POPULATE COMPARISON CHART (4 weeks vs 5 weeks)
-            // ============================================
+            // 4 uker mot 5 uker
             const weeks4 = salary * 0.102;
             const weeks5 = salary * 0.12;
-            const maxWeeks = Math.max(weeks4, weeks5);
-            
             document.getElementById('compare4weeks').textContent = formatNumber(weeks4);
             document.getElementById('compare5weeks').textContent = formatNumber(weeks5);
-            document.getElementById('weeksDifference').textContent = formatNumber(weeks5 - weeks4);
+            document.getElementById('bar4weeks').style.width = (weeks4 / weeks5 * 100) + '%';
+            document.getElementById('bar5weeks').style.width = '100%';
+            setTemplate('kUkerTekst', 'tekst', { kr: formatNumber(weeks5 - weeks4) });
             
-            document.getElementById('bar4weeks').style.width = ((weeks4 / maxWeeks) * 100) + '%';
-            document.getElementById('bar5weeks').style.width = ((weeks5 / maxWeeks) * 100) + '%';
-            
-            // Scroll to results
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('kFpSlik').style.display = 'block';
+            document.getElementById('chartsContainer').style.display = 'block';
+            document.getElementById('actionButtons').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        
-        // ============================================
-        // PIE CHART GENERATION
-        // ============================================
-        function generatePieChart(grunnlag, feriepenger) {
-            const ctx = document.getElementById('feriepengerPieChart').getContext('2d');
-            
-            // Destroy existing chart if it exists
-            if (pieChart && typeof pieChart.destroy === 'function') {
-                pieChart.destroy();
-            }
-            
-            pieChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Basis (annual salary)', 'Holiday pay'],
-                    datasets: [{
-                        data: [grunnlag, feriepenger],
-                        backgroundColor: KalkTheme.segmentColor,
-                        borderColor: KalkTheme.surfaceColor,
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: {
-                                    family: "'Inter', sans-serif",
-                                    size: 12
-                                },
-                                padding: 15,
-                                usePointStyle: true
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = Math.round(context.parsed).toLocaleString('no-NO');
-                                    return label + ': ' + value + ' kr';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
         // ============================================
         // PDF DOWNLOAD
         // ============================================
@@ -964,7 +809,7 @@
             doc.text('Holiday pay basis: ' + grunnlag, 20, 50);
             doc.text('Holiday pay rate: ' + sats, 20, 60);
             doc.text('Total holiday pay: ' + total, 20, 70);
-            doc.text('Utbetales: Juni 2026', 20, 80);
+            doc.text('Usually paid in June the year after the earning year', 20, 80);
             
             // Footer
             doc.setFontSize(8);
@@ -973,34 +818,6 @@
             doc.text('This is an estimate based on the Holiday Act.', 20, 285);
             
             doc.save('feriepenger-2026.pdf');
-        }
-        
-        // ============================================
-        // SOCIAL SHARING
-        // ============================================
-        function shareToX() {
-            const text = 'I just worked out my holiday pay for 2026! Use this free calculator:';
-            const url = 'https://kalkulatornorge.no/feriepenger.html';
-            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
-        }
-        
-        function shareToFacebook() {
-            const url = 'https://kalkulatornorge.no/feriepenger.html';
-            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
-        }
-        
-        function shareToLinkedIn() {
-            const url = 'https://kalkulatornorge.no/feriepenger.html';
-            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-        }
-        
-        function copyToClipboard() {
-            const url = 'https://kalkulatornorge.no/feriepenger.html';
-            navigator.clipboard.writeText(url).then(() => {
-                alert('✅ Link copied to the clipboard!');
-            }).catch(() => {
-                alert('❌ Could not copy the link');
-            });
         }
         
         // ============================================
@@ -1016,7 +833,7 @@
 Holiday pay basis: ${grunnlag}
 Holiday pay rate: ${sats}
 Total holiday pay: ${total}
-Paid: June 2026
+Usually paid in June the year after the earning year
 
 Calculated with Kalkulatornorge.no
 https://kalkulatornorge.no/en/holiday-pay.html

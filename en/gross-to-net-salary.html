@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="/js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer=""></script>
     
@@ -83,18 +84,6 @@
         .toggle-container { display: flex; background: var(--color-background); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
         .toggle-btn { flex: 1; padding: 12px 16px; border: none; background: transparent; font-size: 0.9rem; font-weight: 500; font-family: inherit; color: var(--color-text-secondary); border-radius: 8px; cursor: pointer; transition: all 0.2s; }
         .toggle-btn.active { background: var(--color-surface); color: var(--color-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
-        .results-table tr.tax-row td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.tax-row td:last-child { color: var(--color-primary); }
-        .results-table tr.subtotal td { font-weight: 600; background: var(--color-background); border-top: 2px solid var(--color-border); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -327,52 +316,23 @@
                 Calculate
             </button>
             
-            <!-- Results Section -->
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>Description</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Gross salary (yearly)</td>
-                            <td id="resultBrutto">0 kr</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td>Bracket tax</td>
-                            <td id="resultTrinnskatt">0 kr</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td>Tax on ordinary income (22%)</td>
-                            <td id="resultSkattAlm">0 kr</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td id="labelTrygdeavgift">National insurance contribution (7.5%)</td>
-                            <td id="resultTrygdeavgift">0 kr</td>
-                        </tr>
-                        <tr class="subtotal">
-                            <td>Total tax</td>
-                            <td id="resultTotalSkatt">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Average tax rate</td>
-                            <td id="resultSkatteprosent">0%</td>
-                        </tr>
-                    </tbody>
-                </table>
-                
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Net annual salary</div>
-                        <div class="total-value" id="resultNettoAar">0 kr</div>
+            <!-- Resultat -->
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Net annual salary</p>
+                    <p class="kr-big" id="resultNettoAar">0 kr</p>
+                    <p class="kr-sub"><b id="resultNettoMaaned">0 kr</b> per month</p>
+                    <div class="kr-bar" role="img" aria-label="How your gross salary splits into what you keep and tax">
+                        <i class="kr-c1" id="kbNetto"></i><i class="kr-c3" id="kbAlm"></i><i class="kr-c2" id="kbTrinn"></i><i class="kr-c4" id="kbTryg"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Per month</div>
-                        <div class="monthly-value" id="resultNettoMaaned">0 kr</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span></span><span>Gross salary</span><b id="resultBrutto">0 kr</b></li>
+                        <li><span class="dot kr-c1"></span><span>You keep</span><b id="kNetto">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Tax on ordinary income (22 %)</span><b id="resultSkattAlm">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Bracket tax</span><b id="resultTrinnskatt">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span id="labelTrygdeavgift">National insurance (7.5 %)</span><b id="resultTrygdeavgift">0 kr</b></li>
+                        <li class="sum"><span></span><span>Total tax<small><span id="resultSkatteprosent">0 %</span> of gross salary</small></span><b id="resultTotalSkatt">0 kr</b></li>
+                    </ul>
                 </div>
                 
                 <!-- AD UNIT 1 GOES HERE -->
@@ -386,22 +346,26 @@
                 </div>
             </div>
 
-            <!-- Action Buttons Section -->
-            <div id="action-buttons-section" class="share-bar" style="display: none;">
-                <h3 class="share-bar-title">Share and save</h3>
-                <div class="share-bar-actions">
-                    <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Download PDF</button>
-                    <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send by email</button>
+        </div>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Link copied" data-t-ikke-kopiert="Could not copy the link" style="display: none;">
+            <h2>Save or share</h2>
+            <p class="kr-lead">Your result, or the link to the calculator.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="downloadPDF()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"></path></svg>Download PDF</button>
+                    <button type="button" class="kr-btn" onclick="emailResults()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Send by email</button>
                 </div>
-                <p class="share-bar-hint">Share the calculator with others:</p>
-                <div class="share-bar-social">
-                    <button type="button" class="share-btn" onclick="shareToTwitter()">X</button>
-                    <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                    <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                    <button type="button" class="share-btn" onclick="copyToClipboard()">Copy</button>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>Share</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Share on X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Share on Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Share on LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></button>
                 </div>
             </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <!-- Info Box -->
         <div class="info-box">
@@ -706,7 +670,10 @@
     
     <!-- JavaScript -->
     <script src="/js/kalk-core.js?v=20261222"></script>
+    <script src="/js/del.js?v=20261223" defer=""></script>
     <script>
+        // Desimaltegn etter sidens språk (engelsk: punktum)
+        const NUM_LOCALE = (document.documentElement.lang || '').startsWith('en') ? 'en-GB' : 'nb-NO';
         // Satsene og regnestykket ligger i js/kalk-core.js, felles for alle språkversjoner.
         let TAX_YEAR = KalkCore.DEFAULT_TAX_YEAR;
         let TAX_RATES = KalkCore.rates(TAX_YEAR);
@@ -714,7 +681,7 @@
         let calculationMode = 'bruttoToNetto';
 
         function formatNumber(num) {
-            return Math.round(num).toLocaleString('no-NO') + ' kr';
+            return Math.round(num).toLocaleString('no-NO') + '\u00a0kr';
         }
 
         function setMode(mode) {
@@ -755,7 +722,7 @@
         function calculate() {
             TAX_YEAR = Number(document.getElementById('taxYear').value) || 2027;
             TAX_RATES = KalkCore.rates(TAX_YEAR);
-            document.getElementById('labelTrygdeavgift').textContent = 'National insurance contribution (' + (Math.round(TAX_RATES.trygdeavgift * 1000) / 10).toLocaleString('nb-NO') + '%)';
+            document.getElementById('labelTrygdeavgift').textContent = 'National insurance contribution (' + (Math.round(TAX_RATES.trygdeavgift * 1000) / 10).toLocaleString(NUM_LOCALE) + '\u00a0%)';
             const inputValue = parseFloat(document.getElementById('salary').value) || 0;
             
             if (inputValue <= 0) {
@@ -773,7 +740,7 @@
                 result = calculateTaxFromBrutto(brutto);
             }
             
-            const skatteprosent = ((result.totalSkatt / brutto) * 100).toFixed(1);
+            const skatteprosent = ((result.totalSkatt / brutto) * 100).toLocaleString(NUM_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
             const nettoMaaned = result.netto / 12;
             
             document.getElementById('resultBrutto').textContent = formatNumber(brutto);
@@ -781,7 +748,13 @@
             document.getElementById('resultSkattAlm').textContent = formatNumber(result.skattAlminnelig);
             document.getElementById('resultTrygdeavgift').textContent = formatNumber(result.trygdeavgift);
             document.getElementById('resultTotalSkatt').textContent = formatNumber(result.totalSkatt);
-            document.getElementById('resultSkatteprosent').textContent = skatteprosent + '%';
+            document.getElementById('resultSkatteprosent').textContent = skatteprosent + '\u00a0%';
+            document.getElementById('kNetto').textContent = formatNumber(result.netto);
+            [['kbNetto', result.netto], ['kbAlm', result.skattAlminnelig], ['kbTrinn', result.trinnskatt], ['kbTryg', result.trygdeavgift]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                el.hidden = v <= 0;
+                el.style.width = (v / brutto * 100) + '%';
+            });
             document.getElementById('resultNettoAar').textContent = formatNumber(result.netto);
             document.getElementById('resultNettoMaaned').textContent = formatNumber(nettoMaaned);
             
@@ -884,36 +857,6 @@
             
             // Download
             doc.save('brutto-netto-' + TAX_YEAR + '.pdf');
-        }
-
-        // Social Sharing Functions
-        function shareToTwitter() {
-            const text = 'I worked out my gross/net salary for ' + TAX_YEAR + ' with Kalkulatornorge.no – free and simple!';
-            const url = 'https://kalkulatornorge.no/brutto-netto.html';
-            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-            window.open(twitterUrl, '_blank');
-        }
-
-        function shareToFacebook() {
-            const url = 'https://kalkulatornorge.no/brutto-netto.html';
-            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-            window.open(facebookUrl, '_blank');
-        }
-
-        function shareToLinkedIn() {
-            const text = 'I worked out my gross/net salary for ' + TAX_YEAR + ' with Kalkulatornorge.no';
-            const url = 'https://kalkulatornorge.no/brutto-netto.html';
-            const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-            window.open(linkedinUrl, '_blank');
-        }
-
-        function copyToClipboard() {
-            const text = 'Work out your gross/net salary for 2027 with Kalkulatornorge.no – free and simple! https://kalkulatornorge.no/en/gross-to-net-salary.html';
-            navigator.clipboard.writeText(text).then(() => {
-                alert('The text has been copied to the clipboard!');
-            }).catch(err => {
-                console.error('Could not copy:', err);
-            });
         }
 
         // Email Results Function - with Modal and Copy

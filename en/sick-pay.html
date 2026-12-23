@@ -24,11 +24,9 @@
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="/js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer=""></script>
-    
-    <!-- Chart.js for visualizations -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer=""></script>
     
     <!-- jsPDF for PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer=""></script>
@@ -91,48 +89,6 @@
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
-        .feature-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-top: 24px; display: none; }
-        .timeline-visual { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin: 24px 0; display: none; }
-        .timeline-bars { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
-        .timeline-bar-wrapper { display: flex; align-items: center; gap: 12px; }
-        .timeline-label { flex: 0 0 100px; font-size: 0.85rem; font-weight: 600; color: var(--color-text); }
-        .timeline-bar-container { flex: 1; height: 40px; background: var(--color-background-alt); border-radius: 8px; position: relative; overflow: hidden; }
-        .timeline-bar { height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.85rem; transition: width 0.5s ease; }
-        .timeline-bar.egenmelding { background: var(--chart-4); }
-        .timeline-bar.arbeidsgiver { background: var(--chart-1); }
-        .timeline-bar.nav { background: var(--chart-2); }
-        .timeline-amount { flex: 0 0 120px; text-align: right; font-weight: 700; color: var(--color-text); font-size: 0.9rem; }
-        .sixg-impact { background: var(--color-warning-bg); border: 2px solid #FF9800; border-radius: 12px; padding: 24px; margin: 24px 0; display: none; }
-        .sixg-impact h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 16px 0; color: var(--color-text); display: flex; align-items: center; gap: 8px; }
-        .sixg-progress { background: var(--color-surface); height: 40px; border-radius: 8px; overflow: hidden; position: relative; margin: 16px 0; border: 1px solid var(--color-warning-border); display: flex; }
-        .sixg-bar { height: 100%; display: flex; align-items: center; padding: 0 12px; font-weight: 600; font-size: 0.85rem; }
-        .sixg-bar.covered { background: var(--color-success); color: white; }
-        .sixg-bar.lost { background: var(--color-error); color: white; }
-        .sixg-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-        .sixg-stat { background: var(--color-surface); padding: 16px; border-radius: 8px; border: 1px solid var(--color-warning-border); }
-        .sixg-stat-label { font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 4px; }
-        .sixg-stat-value { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
-        .employer-cost { background: var(--color-success-bg); border: 2px solid var(--color-success); border-radius: 12px; padding: 24px; margin: 24px 0; display: none; }
-        .employer-cost h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 16px 0; color: var(--color-text); display: flex; align-items: center; gap: 8px; }
-        .employer-cost-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
-        .employer-cost-card { background: var(--color-surface); padding: 16px; border-radius: 8px; text-align: center; border: 1px solid var(--color-success-border); }
-        .employer-cost-label { font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 8px; }
-        .employer-cost-value { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); }
-        @media (max-width: 600px) {
-            .employer-cost-grid { grid-template-columns: 1fr; }
-        }
         .callout { border-radius: 12px; padding: 20px 24px; margin: 24px 0; display: flex; gap: 16px; }
         .callout-text { margin: 0; font-size: 0.9rem; line-height: 1.6; }
         .callout.warning .callout-icon { color: var(--color-warning-text); }
@@ -278,52 +234,21 @@
                 Calculate sick pay
             </button>
                 
-        <!-- Results Section -->
-        <div id="results" class="results-section">
-            <table class="results-table">
-                <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Annual salary (basis)</td>
-                        <td id="resultAarslonn">-</td>
-                    </tr>
-                    <tr>
-                        <td>Daily rate</td>
-                        <td id="resultDagssats">-</td>
-                    </tr>
-                    <tr id="rowArbeidsgiver">
-                        <td>From employer (day 1–16)</td>
-                        <td id="resultArbeidsgiver">-</td>
-                    </tr>
-                    <tr id="rowNAV">
-                        <td>From NAV (day 17+)</td>
-                        <td id="resultNAV">-</td>
-                    </tr>
-                    <tr>
-                        <td>Sick days paid</td>
-                        <td id="resultDager">-</td>
-                    </tr>
-                    <tr class="highlight">
-                        <td>Coverage</td>
-                        <td id="resultProsent">-</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="results-total">
-                <div class="total-left">
-                    <div class="total-label">Total sick pay</div>
-                    <div class="total-value" id="resultTotal">0 kr</div>
-                    <div class="total-sub" id="resultInfo">Before tax</div>
+        <!-- Resultat -->
+        <div id="results" class="results-section kr" data-t-dag="Day {n}" data-t-dager="Days {a}–{b}">
+            <div class="kr-card kr-svar">
+                <p class="kr-k">Total sick pay, before tax</p>
+                <p class="kr-big" id="resultTotal">0 kr</p>
+                <p class="kr-sub" id="resultInfo" data-t-en="1 sick day with a monthly salary of {lonn}." data-t-flere="{dager} sick days with a monthly salary of {lonn}. That equals about {mnd} a month." data-t-ingen="Self-employed people get no sick pay for the first 16 days, unless you have bought insurance from NAV."></p>
+                <div class="kr-bar" role="img" aria-label="Who pays for which days">
+                    <i class="kr-c1" id="kbEmp"></i><i class="kr-cn" id="kbNone"></i><i class="kr-c2" id="kbNav"></i>
                 </div>
-                <div class="total-right">
-                    <div class="monthly-label">Per month (approx.)</div>
-                    <div class="monthly-value" id="resultMaaned">0 kr</div>
-                </div>
+                <div class="kr-scale"><span>Day 1</span><span id="kScaleEnd" data-t-slutt="Day {n}"></span></div>
+                <ul class="kr-rows">
+                    <li id="rowArbeidsgiver"><span class="dot kr-c1"></span><span>Employer<small id="subArbeidsgiver" data-t-full="{dager}, 100 % of salary" data-t-g6="{dager}, 100 % up to 6G"></small></span><b id="resultArbeidsgiver">0 kr</b></li>
+                    <li id="rowIngen"><span class="dot kr-cn"></span><span>No sick pay<small id="subIngen" data-t-tekst="{dager}, without insurance from NAV"></small></span><b>0 kr</b></li>
+                    <li id="rowNAV"><span class="dot kr-c2"></span><span>NAV<small id="subNAV" data-t-ansatt="{dager}, 100 % up to 6G" data-t-selv="{dager}, 80 % up to 6G"></small></span><b id="resultNAV">0 kr</b></li>
+                </ul>
             </div>
             <!-- AD UNIT 1 GOES HERE -->
             <div class="ad-container">
@@ -336,118 +261,59 @@
             </div>
         </div>
         </div>
-        
-        <!-- Timeline Visualization -->
-        <div id="timelineVisual" class="timeline-visual">
-            <div class="feature-title">⏱️ Sick pay over time</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                This is how the sick pay periods are divided:
-            </p>
-            <div class="timeline-bars">
-                <div class="timeline-bar-wrapper">
-                    <div class="timeline-label">Day 1–3</div>
-                    <div class="timeline-bar-container">
-                        <div class="timeline-bar egenmelding" id="bar1" style="width: 0%">
-                            <span id="barLabel1"></span>
-                        </div>
-                    </div>
-                    <div class="timeline-amount" id="amount1">0 kr</div>
+
+        <section id="kSlik" class="kr kr-card" style="display: none;">
+            <h2>How the sick pay is calculated</h2>
+            <ul class="kr-rows plain">
+                <li><span>Annual salary<small>Monthly salary × 12</small></span><b id="resultAarslonn">0 kr</b></li>
+                <li><span>Sick pay basis<small id="subGrunnlag" data-t-tekst="Annual salary, but at most 6G ({g6})"></small></span><b id="resultGrunnlag">0 kr</b></li>
+                <li><span>Daily rate<small>The basis divided by 260 working days</small></span><b id="resultDagssats">0 kr</b></li>
+                <li><span>Coverage<small id="subProsent" data-t-ansatt="Employee" data-t-selv="Self-employed without insurance"></small></span><b id="resultProsent">0 %</b></li>
+            </ul>
+        </section>
+
+        <section id="k6G" class="kr kr-card" style="display: none;">
+            <span class="kr-flag">Applies to you: salary above 6G</span>
+            <h2 id="k6GTitle" data-t-tekst="NAV covers salary up to {g6}"></h2>
+            <p class="kr-lead">Sick pay is calculated on at most 6G a year. The part of your salary above 6G is not covered by NAV.</p>
+            <div class="kr-bar" role="img" aria-label="Part of annual salary covered and not covered"><i class="kr-c1" id="k6Bar"></i><i class="kr-cn" id="k6BarIkke"></i></div>
+            <ul class="kr-rows">
+                <li><span class="dot kr-c1"></span><span>Covered (6G)</span><b id="k6Dekket">0 kr</b></li>
+                <li><span class="dot kr-cn"></span><span>Not covered<small>Annual salary above 6G</small></span><b id="k6Ikke">0 kr</b></li>
+            </ul>
+            <p class="kr-note" id="k6Note" data-t-tekst="For these {dager} days that comes to {kr}. Many employers pay full salary above 6G too, so check your employment contract."></p>
+        </section>
+
+        <section id="kKost" class="kr kr-card" style="display: none;">
+            <h2>What the absence costs your employer</h2>
+            <p class="kr-lead">Your employer also pays employer's national insurance contributions on the sick pay it pays itself. The rate is 14.1 % in zone 1.</p>
+            <div class="kr-eq">
+                <div><div class="t">Sick pay from employer</div><div class="v" id="employerSickPay">0 kr</div></div>
+                <span class="op">+</span>
+                <div><div class="t">Employer contributions 14.1 %</div><div class="v" id="employerAGA">0 kr</div></div>
+                <span class="op eqs">=</span>
+                <div class="tot"><div class="t">Cost to employer</div><div class="v" id="employerTotal">0 kr</div></div>
+            </div>
+        </section>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Link copied" data-t-ikke-kopiert="Could not copy the link" style="display: none;">
+            <h2>Save or share</h2>
+            <p class="kr-lead">Your result, or the link to the calculator.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="downloadPDF()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"></path></svg>Download PDF</button>
+                    <button type="button" class="kr-btn" onclick="emailResults()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Send by email</button>
                 </div>
-                
-                <div class="timeline-bar-wrapper">
-                    <div class="timeline-label">Day 4–16</div>
-                    <div class="timeline-bar-container">
-                        <div class="timeline-bar arbeidsgiver" id="bar2" style="width: 0%">
-                            <span id="barLabel2"></span>
-                        </div>
-                    </div>
-                    <div class="timeline-amount" id="amount2">0 kr</div>
-                </div>
-                
-                <div class="timeline-bar-wrapper">
-                    <div class="timeline-label">Day 17+</div>
-                    <div class="timeline-bar-container">
-                        <div class="timeline-bar nav" id="bar3" style="width: 0%">
-                            <span id="barLabel3"></span>
-                        </div>
-                    </div>
-                    <div class="timeline-amount" id="amount3">0 kr</div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>Share</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Share on X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Share on Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Share on LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></button>
                 </div>
             </div>
-        </div>
-        
-        <!-- 6G Impact Section -->
-        <div id="sixgImpact" class="sixg-impact">
-            <h3><span style="font-size: 1.5rem;">⚠️</span> The 6G limit affects you</h3>
-            <p>Your annual salary is above the 6G limit of 819 294 kr. This means you get no sick pay for the amount above this limit.</p>
-            
-            <div class="sixg-progress">
-                <div class="sixg-bar covered" id="sixgCovered" style="width: 0%"></div>
-                <div class="sixg-bar lost" id="sixgLost" style="width: 0%"></div>
-            </div>
-            
-            <div class="sixg-stats">
-                <div class="sixg-stat">
-                    <div class="sixg-stat-label">Your annual salary</div>
-                    <div class="sixg-stat-value" id="sixgSalary">0 kr</div>
-                </div>
-                <div class="sixg-stat">
-                    <div class="sixg-stat-label">You lose in long-term sickness</div>
-                    <div class="sixg-stat-value" id="sixgLoss">0 kr</div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- PIE CHART SECTION -->
-        <div id="pie-chart-section" class="feature-section" style="display: none;">
-            <div class="feature-title">📊 Sick pay breakdown</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                This is how the sick pay is divided:
-            </p>
-            <div style="max-width: 350px; margin: 0 auto;">
-                <canvas id="sykepengerChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- Employer Cost Section -->
-        <div id="employerCost" class="employer-cost">
-            <h3>💼 Your employer’s actual cost</h3>
-            <p>What you see on your payslip is not all your employer pays. Here is the total cost:</p>
-            
-            <div class="employer-cost-grid">
-                <div class="employer-cost-card">
-                    <div class="employer-cost-label">Your sick pay</div>
-                    <div class="employer-cost-value" id="employerSickPay">0 kr</div>
-                </div>
-                <div class="employer-cost-card">
-                    <div class="employer-cost-label">Employer’s contribution (14.1%)</div>
-                    <div class="employer-cost-value" id="employerAGA">0 kr</div>
-                </div>
-                <div class="employer-cost-card">
-                    <div class="employer-cost-label">Total cost</div>
-                    <div class="employer-cost-value" id="employerTotal">0 kr</div>
-                </div>
-            </div>
-            
-            <p style="margin-top: 16px; font-size: 0.85rem; text-align: center;">This shows why sick leave matters to employers – they pay more than you see!</p>
-        </div>
-        
-        <!-- ACTION BUTTONS - Matching bilkostnad exactly -->
-        
-        <div id="action-buttons-section" class="share-bar" style="display: none;">
-            <h3 class="share-bar-title">Share and save</h3>
-            <div class="share-bar-actions">
-                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Download PDF</button>
-                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send by email</button>
-            </div>
-            <p class="share-bar-hint">Share the calculator with others:</p>
-            <div class="share-bar-social">
-                <button type="button" class="share-btn" onclick="shareToX()">X</button>
-                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                <button type="button" class="share-btn" onclick="copyToClipboard()">Copy</button>
-            </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <!-- EMAIL MODAL - ADDED -->
         <div id="emailModal" class="modal">
@@ -698,21 +564,33 @@
     </footer>
     
     <script src="/js/kalk-core.js?v=20261222"></script>
+    <script src="/js/del.js?v=20261223" defer=""></script>
     <script>
         // Constants
         // G og 6G ligger i js/kalk-core.js, felles for alle språkversjoner.
         const MAX_6G = KalkCore.MAX_6G;
-        const WORK_DAYS_PER_YEAR = 260;
         const AGA_RATE = 0.141;
         
-        let sykepengerChart = null;
-        
         function formatNumber(num) {
-            return Math.round(num).toLocaleString('no-NO') + ' kr';
+            return Math.round(num).toLocaleString('no-NO') + '\u00a0kr';
         }
         
-        function formatNumberPlain(num) {
-            return Math.round(num).toLocaleString('no-NO');
+        // Tekstmaler står i data-t-*-attributtene i HTML-en ({navn} byttes ut)
+        function fillTemplate(tpl, values) {
+            return (tpl || '').replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+        }
+        function setTemplate(id, key, values) {
+            const el = document.getElementById(id);
+            el.textContent = fillTemplate(el.getAttribute('data-t-' + key), values || {});
+        }
+        function dagSpan(from, to) {
+            const r = document.getElementById('results');
+            return from === to ? fillTemplate(r.getAttribute('data-t-dag'), { n: from }) : fillTemplate(r.getAttribute('data-t-dager'), { a: from, b: to });
+        }
+        function setBar(id, days, total) {
+            const el = document.getElementById(id);
+            el.hidden = days <= 0;
+            el.style.width = (days / total * 100) + '%';
         }
         
         function calculate() {
@@ -730,184 +608,71 @@
             }
             
             const sp = KalkCore.sykepenger(monthlySalary, sickDays, employmentType);
-            const annualSalary = sp.aarslonn;
-            const cappedSalary = sp.grunnlag;
-            const dailyRate = sp.dagsats;
-            const employerPay = sp.arbeidsgiver, navPay = sp.nav, totalPay = sp.total;
-            const paidDays = sp.betalteDager, coveragePercent = sp.dekning;
-            if (employmentType === 'employee') {
-                document.getElementById('rowArbeidsgiver').style.display = '';
-                document.getElementById('rowNAV').style.display = sp.navDager > 0 ? '' : 'none';
-                document.getElementById('resultArbeidsgiver').textContent = formatNumber(employerPay) + ' (' + sp.arbeidsgiverDager + ' days)';
-                document.getElementById('resultNAV').textContent = formatNumber(navPay) + ' (' + sp.navDager + ' days)';
+            const employee = employmentType === 'employee';
+            const noPayDays = employee ? 0 : Math.min(sickDays, 16);
+            const g6 = formatNumber(MAX_6G);
+            
+            // Svaret
+            document.getElementById('resultTotal').textContent = formatNumber(sp.total);
+            if (!employee && sp.navDager === 0) setTemplate('resultInfo', 'ingen');
+            else setTemplate('resultInfo', sickDays === 1 ? 'en' : 'flere', { dager: sickDays, lonn: formatNumber(monthlySalary), mnd: formatNumber(sp.perMaaned) });
+            
+            // Hvem betaler hvilke dager
+            setBar('kbEmp', sp.arbeidsgiverDager, sickDays);
+            setBar('kbNone', noPayDays, sickDays);
+            setBar('kbNav', sp.navDager, sickDays);
+            setTemplate('kScaleEnd', 'slutt', { n: sickDays });
+            document.getElementById('kScaleEnd').hidden = sickDays === 1;
+            document.getElementById('rowArbeidsgiver').hidden = !employee;
+            document.getElementById('rowIngen').hidden = employee;
+            document.getElementById('rowNAV').hidden = sp.navDager === 0;
+            document.getElementById('resultArbeidsgiver').textContent = formatNumber(sp.arbeidsgiver);
+            document.getElementById('resultNAV').textContent = formatNumber(sp.nav);
+            if (employee) setTemplate('subArbeidsgiver', sp.over6G ? 'g6' : 'full', { dager: dagSpan(1, sp.arbeidsgiverDager) });
+            else setTemplate('subIngen', 'tekst', { dager: dagSpan(1, noPayDays) });
+            if (sp.navDager > 0) setTemplate('subNAV', employee ? 'ansatt' : 'selv', { dager: dagSpan(17, sickDays) });
+            
+            // Slik er det regnet ut
+            document.getElementById('resultAarslonn').textContent = formatNumber(sp.aarslonn);
+            document.getElementById('resultGrunnlag').textContent = formatNumber(sp.grunnlag);
+            setTemplate('subGrunnlag', 'tekst', { g6: g6 });
+            document.getElementById('resultDagssats').textContent = formatNumber(sp.dagsats);
+            document.getElementById('resultProsent').textContent = sp.dekning + ' %';
+            setTemplate('subProsent', employee ? 'ansatt' : 'selv');
+            
+            // Lønn over 6G
+            const k6 = document.getElementById('k6G');
+            if (sp.over6G) {
+                const covered = sp.grunnlag / sp.aarslonn * 100;
+                setTemplate('k6GTitle', 'tekst', { g6: g6 });
+                document.getElementById('k6Bar').style.width = covered + '%';
+                document.getElementById('k6BarIkke').style.width = (100 - covered) + '%';
+                document.getElementById('k6Dekket').textContent = g6;
+                document.getElementById('k6Ikke').textContent = formatNumber(sp.aarslonn - sp.grunnlag);
+                const note = document.getElementById('k6Note');
+                note.hidden = !employee;
+                if (employee) setTemplate('k6Note', 'tekst', { dager: sickDays, kr: formatNumber((sp.aarslonn - sp.grunnlag) / 260 * sickDays) });
+                k6.style.display = 'block';
             } else {
-                document.getElementById('rowArbeidsgiver').style.display = 'none';
-                document.getElementById('rowNAV').style.display = '';
-                document.getElementById('resultNAV').textContent = formatNumber(navPay) + ' (' + sp.navDager + ' days)';
-            }
-            document.getElementById('resultAarslonn').textContent = formatNumber(cappedSalary) + (annualSalary > MAX_6G ? ' (max 6G)' : '');
-            document.getElementById('resultDagssats').textContent = formatNumber(dailyRate);
-            document.getElementById('resultDager').textContent = paidDays + ' days';
-            document.getElementById('resultTotal').textContent = formatNumber(totalPay);
-            document.getElementById('resultMaaned').textContent = formatNumber(totalPay / (sickDays / 21.67));
-            document.getElementById('resultProsent').textContent = coveragePercent + '%';
-            document.getElementById('resultInfo').textContent = (employmentType === 'selfEmployed' && sickDays <= 16) ? 'No payment for the first 16 days' : 'Before tax';
-            
-            // Show results
-            document.getElementById('results').style.display = 'block';
-            
-            // Update Timeline Visualization
-            updateTimeline(employmentType, sickDays, dailyRate);
-            
-            // Update 6G Impact
-            update6GImpact(annualSalary, cappedSalary, sickDays, dailyRate);
-            
-            // Update Chart
-            updateChart(employmentType, employerPay, navPay);
-            
-            // Update Employer Cost
-            updateEmployerCost(employerPay);
-            
-            // Show all feature sections
-            document.getElementById('pie-chart-section').style.display = 'block';
-            document.getElementById('action-buttons-section').style.display = 'block';
-            
-            // Scroll to results
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        
-        function updateTimeline(employmentType, sickDays, dailyRate) {
-            const day1to3 = Math.min(sickDays, 3);
-            const day4to16 = Math.min(Math.max(0, sickDays - 3), 13);
-            const day17plus = Math.max(0, sickDays - 16);
-            
-            let amount1 = 0, amount2 = 0, amount3 = 0;
-            let label1 = '', label2 = '', label3 = '';
-            
-            if (employmentType === 'employee') {
-                amount1 = day1to3 * dailyRate;
-                amount2 = day4to16 * dailyRate;
-                amount3 = day17plus * dailyRate;
-                label1 = day1to3 > 0 ? '100% employer' : '';
-                label2 = day4to16 > 0 ? '100% employer' : '';
-                label3 = day17plus > 0 ? '100% NAV' : '';
-            } else {
-                amount1 = 0;
-                amount2 = 0;
-                amount3 = day17plus * dailyRate * 0.8;
-                label1 = day1to3 > 0 ? 'No payment' : '';
-                label2 = day4to16 > 0 ? 'No payment' : '';
-                label3 = day17plus > 0 ? '80% NAV' : '';
+                k6.style.display = 'none';
             }
             
-            const maxAmount = Math.max(amount1, amount2, amount3, 1);
-            
-            document.getElementById('bar1').style.width = ((amount1 / maxAmount) * 100) + '%';
-            document.getElementById('bar2').style.width = ((amount2 / maxAmount) * 100) + '%';
-            document.getElementById('bar3').style.width = ((amount3 / maxAmount) * 100) + '%';
-            
-            document.getElementById('barLabel1').textContent = label1;
-            document.getElementById('barLabel2').textContent = label2;
-            document.getElementById('barLabel3').textContent = label3;
-            
-            document.getElementById('amount1').textContent = formatNumber(amount1);
-            document.getElementById('amount2').textContent = formatNumber(amount2);
-            document.getElementById('amount3').textContent = formatNumber(amount3);
-            
-            document.getElementById('timelineVisual').style.display = 'block';
-        }
-        
-        function update6GImpact(annualSalary, cappedSalary, sickDays, dailyRate) {
-            if (annualSalary > MAX_6G) {
-                const loss = annualSalary - MAX_6G;
-                const lossFromSickness = (loss / WORK_DAYS_PER_YEAR) * sickDays;
-                
-                const coveredPercent = (cappedSalary / annualSalary) * 100;
-                const lostPercent = 100 - coveredPercent;
-                
-                document.getElementById('sixgCovered').style.width = coveredPercent + '%';
-                document.getElementById('sixgCovered').textContent = formatNumber(cappedSalary) + ' (covered)';
-                document.getElementById('sixgLost').style.width = lostPercent + '%';
-                document.getElementById('sixgLost').textContent = formatNumber(loss) + ' (not covered)';
-                
-                document.getElementById('sixgSalary').textContent = formatNumber(annualSalary);
-                document.getElementById('sixgLoss').textContent = formatNumber(lossFromSickness);
-                
-                document.getElementById('sixgImpact').style.display = 'block';
-            } else {
-                document.getElementById('sixgImpact').style.display = 'none';
-            }
-        }
-        
-        function updateChart(employmentType, employerPay, navPay) {
-            const ctx = document.getElementById('sykepengerChart');
-            
-            if (sykepengerChart) {
-                sykepengerChart.destroy();
-            }
-            
-            let labels, data, colors;
-            
-            if (employmentType === 'employee') {
-                labels = ['Employer (day 1–16)', 'NAV (day 17+)'];
-                data = [employerPay, navPay];
-                colors = [0, 1];
-            } else {
-                labels = ['NAV (day 17+, 80%)'];
-                data = [navPay];
-                colors = [1];
-            }
-            
-            sykepengerChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        data: data,
-                        backgroundColor: ctx => KalkTheme.chartColor(colors[ctx.dataIndex]),
-                        borderColor: KalkTheme.surfaceColor,
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: {
-                                    family: "'Inter', sans-serif",
-                                    size: 12
-                                },
-                                padding: 15
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return context.label + ': ' + formatNumber(context.parsed);
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        function updateEmployerCost(employerPay) {
-            if (employerPay > 0) {
-                const aga = employerPay * AGA_RATE;
-                const total = employerPay + aga;
-                
-                document.getElementById('employerSickPay').textContent = formatNumber(employerPay);
+            // Arbeidsgiverens kostnad
+            const cost = document.getElementById('kKost');
+            if (sp.arbeidsgiver > 0) {
+                const aga = sp.arbeidsgiver * AGA_RATE;
+                document.getElementById('employerSickPay').textContent = formatNumber(sp.arbeidsgiver);
                 document.getElementById('employerAGA').textContent = formatNumber(aga);
-                document.getElementById('employerTotal').textContent = formatNumber(total);
-                
-                document.getElementById('employerCost').style.display = 'block';
+                document.getElementById('employerTotal').textContent = formatNumber(sp.arbeidsgiver + aga);
+                cost.style.display = 'block';
             } else {
-                document.getElementById('employerCost').style.display = 'none';
+                cost.style.display = 'none';
             }
+            
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('kSlik').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         
         // PDF Download
@@ -942,32 +707,6 @@
             doc.text('This is an estimate. Contact NAV for exact information.', 20, 285);
             
             doc.save('sykepenger-2026.pdf');
-        }
-        
-        // Social Sharing
-        function shareToX() {
-            const text = 'I used the sick pay calculator on Kalkulatornorge.no to work out my sick pay! 💰🏥';
-            const url = 'https://kalkulatornorge.no/sykepenger.html';
-            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
-        }
-        
-        function shareToFacebook() {
-            const url = 'https://kalkulatornorge.no/sykepenger.html';
-            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank');
-        }
-        
-        function shareToLinkedIn() {
-            const url = 'https://kalkulatornorge.no/sykepenger.html';
-            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), '_blank');
-        }
-        
-        function copyToClipboard() {
-            const url = 'https://kalkulatornorge.no/sykepenger.html';
-            navigator.clipboard.writeText(url).then(() => {
-                alert('✅ Link copied to the clipboard!');
-            }).catch(() => {
-                alert('❌ Could not copy the link');
-            });
         }
         
         // Email Results
