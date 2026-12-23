@@ -348,7 +348,6 @@
  "NETTOINNTEKT:\n": "ДОХІД НА РУКИ:\n",
  "Total skatt: ": "Податок разом: ",
  "Trygdeavgift: ": "Соцстрахування: ",
- "Kommuneskatt: ": "Податок на загальний дохід: ",
  "Trinnskatt: ": "Прогресивний податок: ",
  "SKATT:\n": "ПОДАТОК:\n",
  "Bruttoinntekt: ": "Валовий дохід: ",
@@ -382,7 +381,6 @@
  " kr \n                        <span style=\"color: var(--color-text-secondary);\">(": " kr \n                        <span style=\"color: var(--color-text-secondary);\">(",
  "%)</span>\n                    </div>\n                    <div>\n                        <strong>Trygdeavgift:</strong> ": "%)</span>\n                    </div>\n                    <div>\n                        <strong>Соцстрахування:</strong> ",
  "%)</span>\n                    </div>\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Trinnskatt:</strong> ": "%)</span>\n                    </div>\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Прогресивний податок:</strong> ",
- "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Kommuneskatt:</strong> ": "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Податок на загальний дохід:</strong> ",
  "'Inter', sans-serif": "'Inter', sans-serif",
  "Vennligst oppgi en gyldig årsinntekt": "Введіть, будь ласка, правильний річний дохід",
  "Trygdeavgift (": "Внесок на соцстрахування (",
@@ -879,5 +877,15 @@
  "Skattekalkulator ": "Податковий калькулятор ",
  " virkedager": " робочих днів",
  " dager": " дн.",
- " timer": " год"
+ " timer": " год",
+ " som i ": " як у ",
+ "Samme skatt i ": "Такий самий податок у ",
+ "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Skatt på alminnelig inntekt:</strong> ": "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Податок на загальний дохід:</strong> ",
+ "</p>\n                </div>": "</p>\n                </div>",
+ " kr.": " kr.",
+ " var skatten ": " податок становив ",
+ "Med satsene for ": "За ставками ",
+ "Det samme gjaldt i ": "Так само було у ",
+ "</strong>\n                    <p style=\"margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary);\">Inntekten er under grensen for trygdeavgift (99 650 kr), og etter minstefradraget er den lavere enn personfradraget. ": "</strong>\n                    <p style=\"margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary);\">Ваш дохід нижчий за межу для внеску на соцстрахування (99 650 kr), а після стандартного відрахування він менший за неоподатковувану суму. ",
+ "\n                <div style=\"padding: 1rem; background: var(--color-success-bg); border-left: 4px solid var(--color-success); border-radius: 4px; font-family: Inter, sans-serif;\">\n                    <strong style=\"color: var(--color-success);\">Du betaler ingen skatt i ": "\n                <div style=\"padding: 1rem; background: var(--color-success-bg); border-left: 4px solid var(--color-success); border-radius: 4px; font-family: Inter, sans-serif;\">\n                    <strong style=\"color: var(--color-success);\">Ви не сплачуєте податку у "
 }

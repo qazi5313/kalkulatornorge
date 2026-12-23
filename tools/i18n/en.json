@@ -348,7 +348,6 @@
  "NETTOINNTEKT:\n": "NET INCOME:\n",
  "Total skatt: ": "Total tax: ",
  "Trygdeavgift: ": "National insurance: ",
- "Kommuneskatt: ": "Tax on ordinary income: ",
  "Trinnskatt: ": "Bracket tax: ",
  "SKATT:\n": "TAX:\n",
  "Bruttoinntekt: ": "Gross income: ",
@@ -382,7 +381,6 @@
  " kr \n                        <span style=\"color: var(--color-text-secondary);\">(": " kr \n                        <span style=\"color: var(--color-text-secondary);\">(",
  "%)</span>\n                    </div>\n                    <div>\n                        <strong>Trygdeavgift:</strong> ": "%)</span>\n                    </div>\n                    <div>\n                        <strong>National insurance:</strong> ",
  "%)</span>\n                    </div>\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Trinnskatt:</strong> ": "%)</span>\n                    </div>\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Bracket tax:</strong> ",
- "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Kommuneskatt:</strong> ": "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Tax on ordinary income:</strong> ",
  "'Inter', sans-serif": "'Inter', sans-serif",
  "Vennligst oppgi en gyldig årsinntekt": "Please enter a valid annual income",
  "Trygdeavgift (": "National insurance contribution (",
@@ -879,5 +877,15 @@
  "Skattekalkulator ": "Tax calculator ",
  " virkedager": " working days",
  " dager": " days",
- " timer": " hours"
+ " timer": " hours",
+ " som i ": " as in ",
+ "Samme skatt i ": "Same tax in ",
+ "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Skatt på alminnelig inntekt:</strong> ": "\n                <div style=\"text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;\">\n                    <div style=\"margin-bottom: 0.5rem;\">\n                        <strong>Tax on ordinary income:</strong> ",
+ "</p>\n                </div>": "</p>\n                </div>",
+ " kr.": " kr.",
+ " var skatten ": " the tax was ",
+ "Med satsene for ": "With the rates for ",
+ "Det samme gjaldt i ": "The same applied in ",
+ "</strong>\n                    <p style=\"margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary);\">Inntekten er under grensen for trygdeavgift (99 650 kr), og etter minstefradraget er den lavere enn personfradraget. ": "</strong>\n                    <p style=\"margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary);\">Your income is below the limit for national insurance contributions (99 650 kr), and after the standard deduction it is lower than the personal allowance. ",
+ "\n                <div style=\"padding: 1rem; background: var(--color-success-bg); border-left: 4px solid var(--color-success); border-radius: 4px; font-family: Inter, sans-serif;\">\n                    <strong style=\"color: var(--color-success);\">Du betaler ingen skatt i ": "\n                <div style=\"padding: 1rem; background: var(--color-success-bg); border-left: 4px solid var(--color-success); border-radius: 4px; font-family: Inter, sans-serif;\">\n                    <strong style=\"color: var(--color-success);\">You pay no tax in "
 }

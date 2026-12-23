@@ -4,6 +4,7 @@
 //
 //   node tools/i18n/build.mjs            bygg alle sider (stopper hvis en tekst mangler oversettelse)
 //   node tools/i18n/build.mjs --missing  skriv manglende tekster til tools/i18n/missing-<språk>.json
+//   node tools/i18n/build.mjs --prune    bygg og fjern oversettelser av tekster som ikke finnes lenger
 //   node tools/i18n/build.mjs --check    sjekk at /en/ og /uk/ er bygget fra de norske sidene slik de er nå (brukes av npm test)
 //
 // Endre aldri filene i /en/ og /uk/ for hånd. Endre den norske siden eller oversettelsesfila, og bygg på nytt.
@@ -23,6 +24,7 @@ const LANG_META = {
 const BUILD = { 'index.html': 'index.html', ...PAGE_SLUGS };
 const missingMode = process.argv.includes('--missing');
 const checkMode = process.argv.includes('--check');
+const pruneMode = process.argv.includes('--prune');
 const stale = [];
 
 function urlFor(lang, noFile) {
@@ -63,7 +65,7 @@ for (const lang of LANGS) {
       if (!missing.has(t)) missing.set(t, noFile);
       return t;
     };
-    const $ = transform(html, tr);
+    const $ = transform(html, tr, { known: new Set(Object.keys(dict)) });
 
     // Engelsk bruker desimalpunktum: tall som står alene i teksten (7,5 % -> 7.5 %)
     if (lang === 'en') {
@@ -117,7 +119,11 @@ for (const lang of LANGS) {
     if (!checkMode) console.log(`✓ ${lang}: ${Object.keys(BUILD).length} sider bygget`);
   }
   const unused = Object.keys(dict).filter((k) => !used.has(k));
-  if (unused.length && !missingMode) console.log(`  (${unused.length} oversettelser brukes ikke lenger og kan slettes)`);
+  if (unused.length && pruneMode && !missing.size) {
+    for (const k of unused) delete dict[k];
+    writeFileSync(dictPath, JSON.stringify(dict, null, 1) + '\n');
+    console.log(`  fjernet ${unused.length} oversettelser som ikke brukes lenger`);
+  } else if (unused.length && !missingMode) console.log(`  (${unused.length} oversettelser brukes ikke lenger; kjør med --prune for å fjerne dem)`);
 }
 if (checkMode) {
   if (stale.length) { console.log(`✗ Disse sidene er ikke bygget på nytt etter endringer i de norske sidene eller oversettelsene: ${stale.join(', ')}\n  Kjør: node tools/i18n/build.mjs`); process.exit(1); }

@@ -398,7 +398,7 @@
     <h3 style="font-family: 'Source Serif 4', serif; color: var(--color-primary); margin-top: 2rem; margin-bottom: 1rem;">
         📊 Your tax in detail
     </h3>
-    <div style="max-width: 400px; margin: 0 auto; padding: 1.5rem; background: var(--color-surface); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <div id="taxChartBox" style="max-width: 400px; margin: 0 auto; padding: 1.5rem; background: var(--color-surface); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
         <canvas id="taxBreakdownChart"></canvas>
     </div>
     <div id="breakdown-details" style="margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--color-text);">
@@ -848,14 +848,32 @@
             // Destroy existing chart if it exists
             if (window.taxChart) {
                 window.taxChart.destroy();
+                window.taxChart = null;
             }
+            kommuneskatt = Math.round(kommuneskatt);
+            trinnskatt = Math.round(trinnskatt);
+            trygdeavgift = Math.round(trygdeavgift);
+            const chartBox = document.getElementById('taxChartBox');
+
+            // Ingen skatt (lav inntekt): ingen graf med tomme deler og ingen deling på null
+            if (kommuneskatt + trinnskatt + trygdeavgift === 0) {
+                chartBox.style.display = 'none';
+                const prevZero = Math.round(tax2025) === 0;
+                document.getElementById('breakdown-details').innerHTML = `
+                <div style="padding: 1rem; background: var(--color-success-bg); border-left: 4px solid var(--color-success); border-radius: 4px; font-family: Inter, sans-serif;">
+                    <strong style="color: var(--color-success);">You pay no tax in ${TAX_YEAR}</strong>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary);">Your income is below the limit for national insurance contributions (99 650 kr), and after the standard deduction it is lower than the personal allowance. ${prevZero ? 'The same applied in ' + (TAX_YEAR - 1) + '.' : 'With the rates for ' + (TAX_YEAR - 1) + ' the tax was ' + Math.round(tax2025).toLocaleString('nb-NO') + ' kr.'}</p>
+                </div>`;
+                return;
+            }
+            chartBox.style.display = '';
             
             // Create the chart
             const ctx = document.getElementById('taxBreakdownChart').getContext('2d');
             window.taxChart = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Kommuneskatt', 'Trinnskatt', 'Trygdeavgift'],
+                    labels: ['Tax on ordinary income', 'Bracket tax', 'National insurance contribution'],
                     datasets: [{
                         data: [kommuneskatt, trinnskatt, trygdeavgift],
                         backgroundColor: KalkTheme.segmentColor,
@@ -926,7 +944,7 @@
             // Add year-over-year comparison
             const comparisonHTML = `<div style="margin-top: 1.5rem; padding: 1rem; background: ${difference > 0 ? 'var(--color-error-bg)' : 'var(--color-success-bg)'}; border-left: 4px solid ${difference > 0 ? 'var(--color-primary)' : 'var(--color-success)'}; border-radius: 4px;">
                 <strong style="color: ${difference > 0 ? 'var(--color-primary)' : 'var(--color-success)'}; font-family: Inter, sans-serif;">
-                    ${difference > 0 ? 'Higher tax in ' + TAX_YEAR : 'Lower tax in ' + TAX_YEAR} than in ${TAX_YEAR - 1} (same income)
+                    ${Math.round(difference) === 0 ? `Same tax in ${TAX_YEAR} as in ${TAX_YEAR - 1}` : difference > 0 ? `Higher tax in ${TAX_YEAR} than in ${TAX_YEAR - 1}` : `Lower tax in ${TAX_YEAR} than in ${TAX_YEAR - 1}`} (same income)
                 </strong>
                 <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary); font-family: Inter, sans-serif;">
                     ${TAX_YEAR - 1}: ${Math.round(tax2025).toLocaleString('nb-NO')} kr | ${TAX_YEAR}: ${Math.round(kommuneskatt + trinnskatt + trygdeavgift).toLocaleString('nb-NO')} kr
