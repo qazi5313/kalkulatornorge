@@ -253,6 +253,58 @@
       "kilde": "Skatteetaten trinnskatt 2026; Regjeringen skattesatser 2026 (personfradrag 114 540, minstefradrag 46 % maks 95 700, trygdeavgift 7,6 %). Kryssjekk: Gratis Kalkulator viser 144 183 kr for 600 000 kr."
     },
     {
+      "page": "skatt.html",
+      "name": "Skatt 300 000 kr (2027, lønnsknapp)",
+      "set": {
+        "taxYear": "2027",
+        "income": 300000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 41047
+      },
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Utregning: minstefradrag 99 550; alminnelig 200 450 − 121 155 = 79 295 × 22 % = 17 445; trinnskatt (300 000 − 235 150) × 1,7 % = 1 102; trygdeavgift 7,5 % = 22 500; sum 41 047."
+    },
+    {
+      "page": "skatt.html",
+      "name": "Skatt 300 000 kr (2026, lønnsknapp)",
+      "set": {
+        "taxYear": "2026",
+        "income": 300000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 43804
+      },
+      "kilde": "Som over. Kryssjekk: Smartepenger viser 93 782 kr (avrunding). Utregning: minstefradrag 95 700; alminnelig 204 300 − 114 540 = 89 760 × 22 % = 19 747; trinnskatt (300 000 − 226 100) × 1,7 % = 1 256; trygdeavgift 7,6 % = 22 800; sum 43 804 (43 803,5 avrundet opp)."
+    },
+    {
+      "page": "skatt.html",
+      "name": "Skatt 500 000 kr (2027, lønnsknapp)",
+      "set": {
+        "taxYear": "2027",
+        "income": 500000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 107333
+      },
+      "kilde": "Stortingets skattevedtak 2027 (vedtatt 14.12.2026, Lovdata FOR-2026-12-14-2922, §§ 3-1, 6-1, 6-3) og vedtak om avgifter til folketrygden 2027 (§ 7); nedre grense: folketrygdloven § 23-3 fjerde ledd. Kontrollert mot Regjeringen, Skattesatser 2027 og Skatteetaten trygdeavgift 2027: personfradrag 121 155, minstefradrag 46 % maks 99 550, trygdeavgift 7,5 % (nedre grense 99 650, opptrapping 25 %), trinnskatt 235 150/1,7 %, 331 050/4,0 %, 754 050/13,7 %, 1 019 300/16,9 %, 1 525 900/17,9 %. Utregning: minstefradrag 99 550; alminnelig 400 450 − 121 155 = 279 295 × 22 % = 61 445; trinnskatt 95 900 × 1,7 % + 168 950 × 4,0 % = 1 630 + 6 758 = 8 388; trygdeavgift 37 500; sum 107 333."
+    },
+    {
+      "page": "skatt.html",
+      "name": "Skatt 500 000 kr (2026, lønnsknapp)",
+      "set": {
+        "taxYear": "2026",
+        "income": 500000,
+        "deductions": 0
+      },
+      "expect": {
+        "resultTotalSkatt": 110583
+      },
+      "kilde": "Som over. Kryssjekk: Smartepenger viser 93 782 kr (avrunding). Utregning: minstefradrag 95 700; alminnelig 404 300 − 114 540 = 289 760 × 22 % = 63 747; trinnskatt 92 200 × 1,7 % + 181 700 × 4,0 % = 1 567 + 7 268 = 8 835; trygdeavgift 38 000; sum 110 583."
+    },
+    {
       "page": "brutto-netto.html",
       "name": "Brutto/netto 500 000 kr (2027)",
       "set": {

@@ -41,6 +41,7 @@ const cases = baseCases.flatMap((c) => [c, ...(PAGE_SLUGS[c.page]
   : [])]);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 let failed = 0;
+let checked = 0;
 
 for (const c of cases) {
   const page = await browser.newPage();
@@ -83,9 +84,40 @@ for (const c of cases) {
   }
 }
 
+// Seksjonen "Hva betyr skatten for deg?" (lønnsknappene): hver knapp må vise forskjellen
+// mellom fasiten for 2026 og 2027 i cases.json, på alle språk der seksjonen finnes.
+const skfPages = ['skatt.html', ...LANGS.map((l) => `${l}/${PAGE_SLUGS['skatt.html']}`)];
+const fasitTotal = (inc, year) => baseCases.find((c) => c.page === 'skatt.html' && Number(c.set.income) === inc
+  && String(c.set.taxYear) === String(year) && !Number(c.set.deductions || 0))?.expect.resultTotalSkatt;
+const digits = (t) => Number(String(t).replace(/[^\d]/g, ''));
+for (const p of skfPages) {
+  const page = await browser.newPage();
+  await page.route('**/*', (route) => (/googlesyndication|googletagmanager|google-analytics|doubleclick/.test(route.request().url()) ? route.abort() : route.continue()));
+  await page.goto(base + p, { waitUntil: 'domcontentloaded' });
+  if (await page.locator('.skf').count() === 0) { await page.close(); continue; }
+  const values = await page.locator('input[name="skf-lonn"]').evaluateAll((els) => els.map((e) => Number(e.value)));
+  for (const v of values) {
+    const problems = [];
+    const a = fasitTotal(v, 2026), b = fasitTotal(v, 2027);
+    if (a === undefined || b === undefined) problems.push(`mangler fasit for ${v} kr (2026 og 2027) i cases.json`);
+    else {
+      await page.locator(`input[name="skf-lonn"][value="${v}"] + span`).click();
+      const month = digits(await page.locator('[data-skf="answer"] strong').textContent());
+      const legend = (await page.locator('[data-skf="legend"] b').allTextContents()).map(digits);
+      if (month !== Math.round(Math.abs(a - b) / 12)) problems.push(`per måned viste ${month}, fasit ${Math.round(Math.abs(a - b) / 12)}`);
+      if (Math.abs(legend[0] - (v - b)) > TOLERANCE) problems.push(`"du beholder" viste ${legend[0]}, fasit ${v - b}`);
+      if (Math.abs(legend.reduce((x, y) => x + y, 0) - v) > 2) problems.push('delene summerer ikke til lønna');
+    }
+    if (problems.length) { failed++; console.log(`✗ ${p} – lønnsknapp ${v} kr\n    ${problems.join('\n    ')}`); }
+    else console.log(`✓ ${p} – lønnsknapp ${v} kr`);
+    checked++;
+  }
+  await page.close();
+}
+
 await browser.close();
 server.close();
-console.log(`\n${cases.length - failed} av ${cases.length} tester OK`);
+console.log(`\n${cases.length + checked - failed} av ${cases.length + checked} tester OK`);
 if (failed) {
   console.log('IKKE PUBLISER: minst én kalkulator viser feil tall.');
   process.exit(1);
