@@ -44,6 +44,9 @@ const MAP = {
   'bilkostnad.html': { f: 'bilkostnad', args: (s) => [{ biltype: s.biltype, periode: String(s.periode), kjopspris: Number(s.kjopspris), verditapProsent: Number(s.verditap),
       km: Number(s.kmAar), forbruk: Number(s.forbruk), pris: Number(s.pris), forsikring: Number(s.forsikring), service: Number(s.service), andre: Number(s.andreKost) }],
     fields: { resultVerditap: 'verditap', resultDrivstoff: 'energi', resultAvgift: 'avgift', resultTotal: 'total' } },
+  'barnebidrag.html': { f: 'barnebidrag', args: (s) => [{ alder: s.childAge, bpInntekt: Number(s.payerIncome), bmInntekt: Number(s.receiverIncome), samvaer: Number(s.custody),
+      bpSamboer: s.payerHousehold === 'samboer', egneBarn: Number(s.payerKids || 0), utvidet: Boolean(s.extendedBenefit) }],
+    fields: { resultNetCost: 'u', resultShare: 'andelsbelop', resultLimited: 'foerSamvaer', resultCustody: 'samvaer', resultMonthly: 'bidrag' } },
   'overtid.html': { f: 'overtid', args: (s) => [Number(s.salary), Number(s.hoursPerWeek || 37.5), Number(s.overtimeHours), Number(s.overtimeType || 40)],
     fields: { resultTotal: 'total' } }
 };

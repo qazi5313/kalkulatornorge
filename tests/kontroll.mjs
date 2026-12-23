@@ -164,6 +164,15 @@ Object.assign(CHECKS, {
     if (!near(v.resultMaaned * 12, v.resultTotal, 7)) e.push('per måned × 12 ≠ per år');
     return e;
   },
+  'barnebidrag.html': (r, p) => {
+    const v = r.v; const e = [];
+    const limit = v.resultLimited !== undefined ? v.resultLimited : v.resultShare;
+    if (!near(v.resultMonthly, Math.max(0, limit + v.resultCustody), 1)) e.push('bidrag ≠ (andel eller grense) − samværsfradrag');
+    if (limit > p.payerIncome * 0.25 / 12 + 1) e.push('bidraget er over 25 % av inntekten');
+    if (limit > v.resultNetCost * 5 / 6 + 1) e.push('bidraget er over 5/6 av underholdskostnaden');
+    if (!near(v.resultYearly, v.resultMonthly * 12, 12)) e.push('per år ≠ per måned × 12');
+    return e;
+  },
   'timelonn-frilanser.html': (r, p) => {
     const v = r.v; const e = [];
     if (!near(v.resultNet + v.resultTax + v.resultPension + v.resultExpenses + v.resultBuffer, v.resultTotal, 3)) e.push('delene summerer ikke til omsetningen');
@@ -185,6 +194,7 @@ const GRIDS = {
   'mva.html': grid({ amount: [0.01, 100, 999999], rate: ['25', '15', '12'] }),
   'stromkostnad.html': grid({ year: ['2026', '2027'], consumption: [1, 5000, 6000], spotPrice: [0, 150], gridVariable: [30], gridFixed: [300], region: ['south', 'north', 'innsats'], useNorgespris: [false, true] }),
   'bilkostnad.html': grid({ biltype: ['elbil', 'bensin', 'diesel', 'diesel-uten-filter', 'hybrid'], periode: ['2026', '2027'], kjopspris: [1, 450000], verditap: [0, 15], kmAar: [0, 15000], forsikring: [0, 12000] }),
+  'barnebidrag.html': grid({ childAge: ['0-5', '15-18'], payerIncome: [1, 300000, 550000, 2000000], payerHousehold: ['enslig', 'samboer'], payerKids: [0, 3], receiverIncome: [0, 400000], extendedBenefit: [false, true], custody: ['0', '4'] }),
   'timelonn-frilanser.html': grid({ targetSalary: [100000, 600000, 2000000], taxRate: ['', 35], expenses: [0, 100000], pensionRate: [7], buffer: [10], weeksPerYear: [46], hoursPerWeek: [30] })
 };
 
@@ -216,7 +226,7 @@ for (const nb of Object.keys(GRIDS)) {
 const ONE = { 'skatt.html': { income: 600000 }, 'brutto-netto.html': { salary: 600000 }, 'feriepenger.html': { salary: 900000, over60: true },
   'sykepenger.html': { salary: 80000, sickDays: 20 }, 'overtid.html': { salary: 50000, overtimeHours: 10 },
   'arbeidsgiveravgift.html': { salary: 600000, zone: '1a', employees: 3 }, 'pendlerfradrag.html': { distance: 35, workdays: 230, extraCosts: 4000 },
-  'mva.html': { amount: 1000, rate: '25' }, 'stromkostnad.html': { consumption: 1000, spotPrice: 150, gridVariable: 30, gridFixed: 300 }, 'bilkostnad.html': { kjopspris: 400000 }, 'timelonn-frilanser.html': { targetSalary: 600000 } };
+  'mva.html': { amount: 1000, rate: '25' }, 'stromkostnad.html': { consumption: 1000, spotPrice: 150, gridVariable: 30, gridFixed: 300 }, 'bilkostnad.html': { kjopspris: 400000 }, 'barnebidrag.html': { payerIncome: 600000 }, 'timelonn-frilanser.html': { targetSalary: 600000 } };
 for (const nb of Object.keys(ONE)) {
   for (const path of pagesFor(nb)) {
     const { page, errors } = await open(path);
