@@ -84,7 +84,7 @@
             y += 6;
             doc.setFontSize(9);
             doc.text('Beregningen er veiledende. Se ' + pageUrl() + ' for detaljer.', 20, y);
-            var name = pageTitle().toLowerCase().replace(/[^a-z0-9æøå]+/g, '-').replace(/^-+|-+$/g, '');
+            var name = pageTitle().toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
             doc.save((name.length > 5 ? name : 'kalkulatornorge') + '.pdf');
         });
     }

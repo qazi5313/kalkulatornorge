@@ -121,6 +121,36 @@ const CHECKS = {
   }
 };
 
+Object.assign(CHECKS, {
+  'arbeidsgiveravgift.html': (r, p) => {
+    const v = r.v; const e = [];
+    if (!near(v.kAgaGrunnlag + v.resultTotalAGA, v.resultTotal, 2)) e.push('lønn + avgift ≠ total lønnskostnad');
+    if (!near(v.kAgaGrunnlag, p.salary * p.employees, 1)) e.push('lønn ≠ lønn × ansatte');
+    if (v.resultTotalAGA > p.salary * p.employees * 0.141 + 1) e.push('avgiften er over 14,1 %');
+    if (p.employees > 1 && !near(v.resultAGA * p.employees, v.resultTotalAGA, p.employees)) e.push('per ansatt × ansatte ≠ total avgift');
+    return e;
+  },
+  'pendlerfradrag.html': (r, p) => {
+    const v = r.v; const e = [];
+    const bf = p.extraCosts > 3300 ? p.extraCosts : 0;
+    const want = Math.max(0, Math.min(p.distance * 2 * p.workdays * 1.9 + bf, 120000) - 12000);
+    if (!near(v.resultDeduction, want, 1)) e.push(`fradrag ${v.resultDeduction}, ventet ${Math.round(want)}`);
+    if (!near(v.resultSavings, v.resultDeduction * 0.22, 1)) e.push('skattesparing ≠ 22 % av fradraget');
+    return e;
+  },
+  'mva.html': (r, p) => {
+    const v = r.v; const e = [];
+    if (!near(v.resultTotal, p.amount * (1 + Number(p.rate) / 100), 0.01)) e.push(`pris med mva ${v.resultTotal}, ventet ${p.amount * (1 + Number(p.rate) / 100)}`);
+    return e;
+  },
+  'timelonn-frilanser.html': (r, p) => {
+    const v = r.v; const e = [];
+    if (!near(v.resultNet + v.resultTax + v.resultPension + v.resultExpenses + v.resultBuffer, v.resultTotal, 3)) e.push('delene summerer ikke til omsetningen');
+    if (!near(v.resultHourlyExMva * v.resultHours, v.resultTotal, v.resultHours)) e.push('timepris × timer ≠ omsetning');
+    return e;
+  }
+});
+
 const grid = (o) => Object.entries(o).reduce((acc, [k, vals]) => acc.flatMap((a) => vals.map((x) => ({ ...a, [k]: x }))), [{}]);
 const GRIDS = {
   'skatt.html': grid({ taxYear: ['2026', '2027'], income: [1, 56000, 99650, 99651, 150000, 300000, 600000, 1100000, 3000000], deductions: [0, 40000] }),
@@ -128,10 +158,14 @@ const GRIDS = {
                         ...grid({ mode: ['nettoToBrutto'], taxYear: ['2027'], salary: [80000, 350000, 1200000] })],
   'feriepenger.html': grid({ salary: [1, 300000, 819294, 2000000], rate: ['0.102', '0.12'], over60: [false, true] }),
   'sykepenger.html': grid({ salary: [1000, 50000, 68275, 68276, 150000], sickDays: [1, 16, 17, 260], employmentType: ['employee', 'selfEmployed'] }),
-  'overtid.html': grid({ salary: [20000, 55000], hoursPerWeek: [37.5, 20], overtimeHours: [0.5, 1, 37.5], overtimeType: ['40', '100'] })
+  'overtid.html': grid({ salary: [20000, 55000], hoursPerWeek: [37.5, 20], overtimeHours: [0.5, 1, 37.5], overtimeType: ['40', '100'] }),
+  'arbeidsgiveravgift.html': grid({ salary: [1, 600000, 24285714, 30000000], zone: ['1', '1a', '2', '3', '4', '4a', '5'], employees: [1, 3] }),
+  'pendlerfradrag.html': grid({ distance: [1, 10, 27.5, 35, 300], workdays: [230, 100], extraCosts: [0, 3300, 3301] }),
+  'mva.html': grid({ amount: [0.01, 100, 999999], rate: ['25', '15', '12'] }),
+  'timelonn-frilanser.html': grid({ targetSalary: [100000, 600000, 2000000], taxRate: ['', 35], expenses: [0, 100000], pensionRate: [7], buffer: [10], weeksPerYear: [46], hoursPerWeek: [30] })
 };
 
-const pagesFor = (nb) => [nb, ...LANGS.map((l) => `${l}/${PAGE_SLUGS[nb]}`)];
+const pagesFor = (nb) => [nb, ...(PAGE_SLUGS[nb] ? LANGS.map((l) => `${l}/${PAGE_SLUGS[nb]}`) : [])];
 
 // 1. Kanttilfeller
 for (const nb of Object.keys(GRIDS)) {
@@ -157,7 +191,9 @@ for (const nb of Object.keys(GRIDS)) {
 
 // 2. Knappene og 3. utseende
 const ONE = { 'skatt.html': { income: 600000 }, 'brutto-netto.html': { salary: 600000 }, 'feriepenger.html': { salary: 900000, over60: true },
-  'sykepenger.html': { salary: 80000, sickDays: 20 }, 'overtid.html': { salary: 50000, overtimeHours: 10 } };
+  'sykepenger.html': { salary: 80000, sickDays: 20 }, 'overtid.html': { salary: 50000, overtimeHours: 10 },
+  'arbeidsgiveravgift.html': { salary: 600000, zone: '1a', employees: 3 }, 'pendlerfradrag.html': { distance: 35, workdays: 230, extraCosts: 4000 },
+  'mva.html': { amount: 1000, rate: '25' }, 'timelonn-frilanser.html': { targetSalary: 600000 } };
 for (const nb of Object.keys(ONE)) {
   for (const path of pagesFor(nb)) {
     const { page, errors } = await open(path);

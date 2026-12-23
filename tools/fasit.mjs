@@ -12,6 +12,13 @@ const CORE = join(ROOT, 'js', 'kalk-core.js');
 const { cases } = JSON.parse(readFileSync(join(ROOT, 'tests', 'cases.json'), 'utf8'));
 const DEFAULT_YEAR = 2027;
 
+// Netto for fast ansatt hentes fra fasiten for skattesiden (2027), ikke fra koden
+const nettoFraFasit = (lonn) => {
+  const c = cases.find((x) => x.page === 'skatt.html' && Number(x.set.income) === lonn && String(x.set.taxYear) === '2027' && !Number(x.set.deductions || 0));
+  if (!c) throw new Error(`timelonn-frilanser: mangler skatte-fasit for ${lonn} kr i 2027`);
+  return lonn - c.expect.resultTotalSkatt;
+};
+
 // Felt-id på siden -> felt i svaret fra KalkCore (abs: siden viser beløpet med minus)
 const MAP = {
   'skatt.html': { f: 'skatt', args: (s) => [Number(s.income), Number(s.deductions || 0), Number(s.taxYear || DEFAULT_YEAR)],
@@ -22,6 +29,15 @@ const MAP = {
     fields: { resultTotal: 'total', resultBonus: 'bonus' } },
   'sykepenger.html': { f: 'sykepenger', args: (s) => [Number(s.salary), Number(s.sickDays), s.employmentType || 'employee'],
     fields: { resultTotal: 'total', resultArbeidsgiver: 'arbeidsgiver', resultNAV: 'nav' } },
+  'arbeidsgiveravgift.html': { f: 'arbeidsgiveravgift', args: (s) => [Number(s.salary), String(s.zone), Number(s.employees || 1)],
+    fields: { resultTotalAGA: 'aga', resultAGA: 'agaPerAnsatt', resultTotal: 'total' } },
+  'pendlerfradrag.html': { f: 'reisefradrag', args: (s) => [Number(s.distance), Number(s.workdays || 230), Number(s.extraCosts || 0)],
+    fields: { resultDeduction: 'fradrag', resultSavings: 'skattesparing' } },
+  'mva.html': { f: 'mva', args: (s) => [Number(s.amount), Number(s.rate) / 100, false],
+    fields: { resultTotal: 'inkl' } },
+  'timelonn-frilanser.html': { f: 'frilanser', args: (s) => [{ netto: nettoFraFasit(Number(s.targetSalary)), skattProsent: s.taxRate === '' ? 0 : Number(s.taxRate),
+      pensjonProsent: Number(s.pensionRate), kostnader: Number(s.expenses), bufferProsent: Number(s.buffer), uker: Number(s.weeksPerYear), timerPerUke: Number(s.hoursPerWeek), year: 2027 }],
+    fields: { resultNet: 'netto', resultTax: 'skatt', resultTotal: 'omsetning', resultHourlyExMva: 'timeprisEks' } },
   'overtid.html': { f: 'overtid', args: (s) => [Number(s.salary), Number(s.hoursPerWeek || 37.5), Number(s.overtimeHours), Number(s.overtimeType || 40)],
     fields: { resultTotal: 'total' } }
 };

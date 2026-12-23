@@ -4,9 +4,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arbeidsgiveravgift Kalkulator 2026 – Beregn AGA per sone</title>
-    <meta name="description" content="Gratis arbeidsgiveravgift kalkulator for 2026. Beregn AGA for alle soner fra 0% til 14,1%. Se hvilken sone din kommune tilhører.">
-    <meta name="keywords" content="arbeidsgiveravgift, AGA, arbeidsgiveravgift soner, arbeidsgiveravgift 2026, lønnskostnad, arbeidsgiverkostnad">
+    <title>Arbeidsgiveravgift Kalkulator 2027 – Beregn AGA per sone</title>
+    <meta name="description" content="Gratis arbeidsgiveravgift kalkulator for 2027. Beregn AGA for alle soner fra 0% til 14,1%. Se hvilken sone din kommune tilhører.">
+    <meta name="keywords" content="arbeidsgiveravgift, AGA, arbeidsgiveravgift soner, arbeidsgiveravgift 2027, lønnskostnad, arbeidsgiverkostnad">
     <link rel="canonical" href="https://kalkulatornorge.no/arbeidsgiveravgift.html">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,11 +22,11 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-    <meta property="og:title" content="Arbeidsgiveravgift Kalkulator 2026 | Kalkulatornorge.no">
+    <meta property="og:title" content="Arbeidsgiveravgift Kalkulator 2027 | Kalkulatornorge.no">
     <meta property="og:description" content="Beregn arbeidsgiveravgift for alle soner fra 0% til 14,1%.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/arbeidsgiveravgift.html">
@@ -35,7 +35,7 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Hva er arbeidsgiveravgift-satsene i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Satsene varierer fra 0% i sone 5 (Finnmark og Nord-Troms) til 14,1% i sone 1 (sentrale strøk som Oslo, Bergen, Trondheim). Det finnes syv ulike soner med satsene 0%, 5,1%, 6,4%, 7,9%, 10,6% og 14,1%."}},
+        {"@type": "Question", "name": "Hva er arbeidsgiveravgift-satsene i 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Satsene varierer fra 0% i sone 5 (Finnmark og Nord-Troms) til 14,1% i sone 1 (sentrale strøk som Oslo, Bergen, Trondheim). Det finnes syv ulike soner med satsene 0%, 5,1%, 6,4%, 7,9%, 10,6% og 14,1%."}},
         {"@type": "Question", "name": "Må enkeltpersonforetak betale arbeidsgiveravgift?", "acceptedAnswer": {"@type": "Answer", "text": "Nei, innehaver av enkeltpersonforetak betaler ikke arbeidsgiveravgift for egne uttak. Men hvis du har ansatte i foretaket, må du betale arbeidsgiveravgift for deres lønn."}},
         {"@type": "Question", "name": "Er ekstra arbeidsgiveravgift på høye lønninger fjernet?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, den ekstra arbeidsgiveravgiften på 5% for lønn over 850 000 kr ble fjernet fra og med 2025. Nå gjelder kun den ordinære sonesatsen."}}
       ]
@@ -44,18 +44,6 @@
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -94,21 +82,6 @@
         .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: var(--color-text); text-decoration: none; border-radius: 8px; font-size: 0.9rem; transition: background 0.15s; }
         .dropdown-item.active { background: var(--color-primary-light); color: var(--color-primary); font-weight: 600; }
         .dropdown-item-icon svg { width: 16px; height: 16px; }
-        .feature-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-top: 24px; }
-        .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-        .savings-card { background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2); border-radius: 10px; padding: 16px; text-align: center; }
-        .savings-amount { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
-        .bigmac-section { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 12px; padding: 20px; margin-top: 16px; text-align: center; }
-        .bigmac-icon { font-size: 3rem; margin-bottom: 8px; }
-        .bigmac-text { font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 8px; }
-        .bigmac-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-warning-text); }
-        .bigmac-sub { font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 6px; }
-        .regional-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-        .regional-card { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px; }
-        @media (max-width: 600px) {
-            .savings-grid { grid-template-columns: 1fr; }
-            .regional-grid { grid-template-columns: 1fr; }
-        }
     </style>
 </head>
 <body class="calc-page">
@@ -161,7 +134,7 @@
         
         <div class="calc-header">
             <div class="calc-icon"><svg viewBox="0 0 18 15" fill="none"><path d="M7 9H11V8H18V14.5C18 14.7761 17.7761 15 17.5 15H0.5C0.223858 15 0 14.7761 0 14.5V8H7V9ZM11 2V1H7V2H11ZM17.5 2C17.7761 2 18 2.22386 18 2.5V7H0V2.5C0 2.22386 0.223858 2 0.5 2H6V0H12V2H17.5Z" fill="#C4533A"/></svg></div>
-            <h1>Arbeidsgiveravgift Kalkulator 2026</h1>
+            <h1>Arbeidsgiveravgift Kalkulator 2027</h1>
             <p>Beregn arbeidsgiveravgift (AGA) basert på sone og lønnskostnader</p>
         </div>
         
@@ -175,13 +148,13 @@
             <div class="form-group">
                 <label class="form-label" for="zone">Arbeidsgiveravgift-sone</label>
                 <select class="form-select" id="zone">
-                    <option value="1">Sone 1 — 14,1% (Oslo, Bergen, Trondheim, Stavanger)</option>
-                    <option value="1a">Sone 1a — 10,6%* (Deler av Troms, enkelte kommuner)</option>
-                    <option value="2">Sone 2 — 10,6% (Deler av Vestland, Møre og Romsdal)</option>
-                    <option value="3">Sone 3 — 6,4% (Deler av Nordland, Trøndelag)</option>
-                    <option value="4">Sone 4 — 5,1% (Store deler av Nord-Norge)</option>
-                    <option value="4a">Sone 4a — 7,9% (Enkelte kommuner i Nord-Norge)</option>
-                    <option value="5">Sone 5 — 0% (Finnmark, Nord-Troms)</option>
+                    <option value="1">Sone 1 — 14,1 % (blant annet Oslo, Bergen, Trondheim, Stavanger)</option>
+                    <option value="1a">Sone 1a — 10,6 % inntil fribeløpet, deretter 14,1 %</option>
+                    <option value="2">Sone 2 — 10,6 %</option>
+                    <option value="3">Sone 3 — 6,4 %</option>
+                    <option value="4">Sone 4 — 5,1 %</option>
+                    <option value="4a">Sone 4a — 7,9 %</option>
+                    <option value="5">Sone 5 — 0 % (Finnmark og Nord-Troms)</option>
                 </select>
                 <span class="form-hint">Sjekk <a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/arbeidsgiveravgift/soner/" target="_blank" rel="noopener">Skatteetatens soneoversikt</a> for din kommune</span>
             </div>
@@ -197,27 +170,22 @@
                 Beregn arbeidsgiveravgift
             </button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Beskrivelse</th><th>Beløp</th></tr></thead>
-                    <tbody>
-                        <tr><td>Bruttolønn per ansatt</td><td id="resultSalary">0 kr</td></tr>
-                        <tr><td>Valgt sone</td><td id="resultZone">Sone 1</td></tr>
-                        <tr class="highlight"><td>AGA-sats</td><td id="resultRate">14,1%</td></tr>
-                        <tr><td>Arbeidsgiveravgift per ansatt</td><td id="resultAGA">0 kr</td></tr>
-                        <tr id="rowMultiple" style="display: none;"><td>Antall ansatte</td><td id="resultEmployees">1</td></tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Total lønnskostnad</div>
-                        <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub">Lønn + arbeidsgiveravgift</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Arbeidsgiveravgift i året</p>
+                    <p class="kr-big" id="resultTotalAGA">0 kr</p>
+                    <p class="kr-sub" id="kAgaSub" data-t-en="{sats} av {lonn} i lønn, {sone}." data-t-flere="{sats} av {lonn} i lønn for {n} ansatte, {sone}."></p>
+                    <div class="kr-bar" role="img" aria-label="Lønn og arbeidsgiveravgift">
+                        <i class="kr-c1" id="kbAgaLonn"></i><i class="kr-c3" id="kbAgaAvgift"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Total AGA</div>
-                        <div class="monthly-value" id="resultTotalAGA">0 kr</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span>Lønn<small id="kAgaLonnSub" data-t-en="Bruttolønn i året" data-t-flere="{n} ansatte × {lonn}"></small></span><b id="kAgaGrunnlag">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Arbeidsgiveravgift<small id="resultRate"></small></span><b id="kAgaAvgift">0 kr</b></li>
+                        <li id="rowMultiple" hidden><span></span><span>Per ansatt</span><b id="resultAGA">0 kr</b></li>
+                        <li class="sum"><span></span><span>Total lønnskostnad<small>Lønn + arbeidsgiveravgift</small></span><b id="resultTotal">0 kr</b></li>
+                    </ul>
+                    <p class="kr-note" id="kAgaFri" hidden>Fribeløpet i sone 1a (850 000 kr i spart avgift per foretak) er brukt opp. Lønn utover dette får 14,1 %.</p>
+                    <p class="kr-note" id="kAga1a" hidden>Sone 1a: 10,6 % gjelder så lenge foretaket ikke har brukt opp fribeløpet på 850 000 kr. Annen bagatellmessig støtte foretaket har fått, regnes med i fribeløpet.</p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -236,110 +204,32 @@
             </div>
         </div>
         
-        <!-- NEW: 6 Base Features -->
+        <section id="kAgaSoner" class="kr kr-card" style="display: none;">
+            <h2>Samme lønn i alle soner</h2>
+            <p class="kr-lead" id="kAgaSonerLead" data-t-tekst="Arbeidsgiveravgift i året for {lonn} i lønn. Sonen avgjøres av hvor virksomheten er registrert."></p>
+            <div class="kr-cmp" id="kAgaSonerListe"></div>
+            <p class="kr-note">Sone 1a er vist med 10,6 %, som gjelder til fribeløpet er brukt opp. Satser for 2027 etter Stortingets vedtak om avgifter til folketrygden.</p>
+        </section>
 
-        <!-- Pie Chart Section -->
-        <div id="pie-chart-section" class="feature-section" style="display: none;">
-            <div class="feature-title">📊 Lønnskostnad fordeling</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Slik fordeler arbeidsgiveravgiften seg på total lønnskostnad:
-            </p>
-            <div style="max-width: 350px; margin: 0 auto;">
-                <canvas id="agaPieChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- Zone Comparison Chart -->
-        <div id="zone-comparison-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🗺️ Sammenligning med andre soner</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Årlig AGA-kostnad for samme lønn i alle soner:
-            </p>
-            <div style="max-width: 600px; margin: 0 auto;">
-                <canvas id="zoneComparisonChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- Year over Year Comparison -->
-        <div id="year-comparison-section" class="feature-section" style="display: none;">
-            <div class="feature-title">📅 Endring fra 2025</div>
-            <div id="year-comparison-content" style="color: var(--color-text-secondary); font-size: 0.95rem;">
-                <!-- Year comparison will appear here -->
-            </div>
-        </div>
-        
-        
-        <div id="savings-section" class="feature-section" style="display: none;">
-            <div class="feature-title">💰 Hva betyr dette for deg?</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Sammenlign med andre soner og se besparelsen:</p>
-            <div class="savings-grid">
-                <div class="savings-card">
-                    <div class="savings-label">Sone 5 (0%)</div>
-                    <div class="savings-amount" id="savingsSone5">-</div>
-                    <div class="savings-sub">Ingen AGA</div>
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
                 </div>
-                <div class="savings-card">
-                    <div class="savings-label">Sone 4 (5,1%)</div>
-                    <div class="savings-amount" id="savingsSone4">-</div>
-                    <div class="savings-sub">Lav sats</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">Din besparelse</div>
-                    <div class="savings-amount" id="savingsCurrent">-</div>
-                    <div class="savings-sub">vs. Sone 1</div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
                 </div>
             </div>
-        </div>
-        
-        <div id="bigmac-section" class="bigmac-section" style="display: none;">
-            <div class="bigmac-icon">🍔</div>
-            <div class="bigmac-text">Total AGA-kostnad tilsvarer</div>
-            <div class="bigmac-value" id="bigmacCount">-</div>
-            <div class="bigmac-sub" id="bigmacSub">Big Mac-måltider</div>
-        </div>
-        
-        <div id="regional-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🗺️ Regionalt perspektiv</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Årlig besparelse ved å etablere virksomhet i ulike regioner:</p>
-            <div class="regional-grid">
-                <div class="regional-card">
-                    <div class="regional-city">Oslo (Sone 1)</div>
-                    <div class="regional-amount" id="regionalOslo">-</div>
-                    <div class="regional-note">Høyeste AGA-sats</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Trøndelag (Sone 3)</div>
-                    <div class="regional-amount" id="regionalTrondelag">-</div>
-                    <div class="regional-note">Middels sats</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Nord-Norge (Sone 4)</div>
-                    <div class="regional-amount" id="regionalNordNorge">-</div>
-                    <div class="regional-note">Lav sats</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Finnmark (Sone 5)</div>
-                    <div class="regional-amount" id="regionalFinnmark">-</div>
-                    <div class="regional-note">Ingen AGA</div>
-                </div>
-            </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
 
-        <div id="action-buttons-section" class="share-bar" style="display: none;">
-            <h3 class="share-bar-title">Del og lagre</h3>
-            <div class="share-bar-actions">
-                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Last ned PDF</button>
-                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send på e-post</button>
-            </div>
-            <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-            <div class="share-bar-social">
-                <button type="button" class="share-btn" onclick="shareToX()">X</button>
-                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                <button type="button" class="share-btn" onclick="copyToClipboard()">Kopier</button>
-            </div>
-        </div>
-        
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
             <p>Arbeidsgiveravgift beregnes av bruttolønn inkludert feriepenger og andre ytelser. Satsen avhenger av hvilken sone virksomheten er registrert i.</p>
@@ -352,23 +242,23 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
                 </svg>
-                <h3>Satser for arbeidsgiveravgift 2026</h3>
+                <h3>Satser for arbeidsgiveravgift 2027</h3>
             </div>
             <table class="info-table">
                 <thead>
                     <tr>
                         <th>Sone</th>
-                        <th>Sats 2026</th>
+                        <th>Sats 2027</th>
                         <th>Områder (eksempler)</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr><td>Sone 1</td><td><span class="rate-badge">14,1%</span></td><td>Oslo, Bergen, Trondheim, Stavanger</td></tr>
-                    <tr><td>Sone 1a</td><td><span class="rate-badge">10,6%*</span></td><td>Deler av Troms, enkelte kommuner</td></tr>
-                    <tr><td>Sone 2</td><td><span class="rate-badge">10,6%</span></td><td>Deler av Vestland, Møre og Romsdal</td></tr>
-                    <tr><td>Sone 3</td><td><span class="rate-badge">6,4%</span></td><td>Deler av Nordland, Trøndelag</td></tr>
-                    <tr><td>Sone 4</td><td><span class="rate-badge">5,1%</span></td><td>Store deler av Nord-Norge</td></tr>
-                    <tr><td>Sone 4a</td><td><span class="rate-badge">7,9%</span></td><td>Enkelte kommuner i Nord-Norge</td></tr>
+                    <tr><td>Sone 1a</td><td><span class="rate-badge">10,6%*</span></td><td rowspan="5">Se <a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/arbeidsgiveravgift/soner/" target="_blank" rel="noopener">Skatteetatens soneoversikt</a></td></tr>
+                    <tr><td>Sone 2</td><td><span class="rate-badge">10,6%</span></td></tr>
+                    <tr><td>Sone 3</td><td><span class="rate-badge">6,4%</span></td></tr>
+                    <tr><td>Sone 4</td><td><span class="rate-badge">5,1%</span></td></tr>
+                    <tr><td>Sone 4a</td><td><span class="rate-badge">7,9%</span></td></tr>
                     <tr><td>Sone 5</td><td><span class="rate-badge">0%</span></td><td>Finnmark, Nord-Troms</td></tr>
                 </tbody>
             </table>
@@ -472,7 +362,7 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Satser for 2026 · sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Satser for 2027 · sist oppdatert desember 2026</span>
                 </div>
                 <ul>
                 <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/arbeidsgiveravgift/" target="_blank" rel="noopener">Skatteetaten: Arbeidsgiveravgift</a> – hvem som skal betale og hvordan</li>
@@ -521,106 +411,78 @@
         </div>
     </footer>
     
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="js/share.js?v=20261223c" defer></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
-        const ZONE_RATES = {
-            '1': { rate: 0.141, name: 'Sone 1', description: 'Oslo, Bergen, Trondheim, Stavanger' },
-            '1a': { rate: 0.106, name: 'Sone 1a', description: 'Deler av Troms (10,6% inntil fribeløp)' },
-            '2': { rate: 0.106, name: 'Sone 2', description: 'Deler av Vestland, Møre og Romsdal' },
-            '3': { rate: 0.064, name: 'Sone 3', description: 'Deler av Nordland, Trøndelag' },
-            '4': { rate: 0.051, name: 'Sone 4', description: 'Store deler av Nord-Norge' },
-            '4a': { rate: 0.079, name: 'Sone 4a', description: 'Enkelte kommuner i Nord-Norge' },
-            '5': { rate: 0.0, name: 'Sone 5', description: 'Finnmark, Nord-Troms' }
-        };
-        
-        const BIGMAC_PRICE = 125;
+        // Satsene og regnestykket ligger i js/kalk-core.js (KalkCore.arbeidsgiveravgift), med kontroll mot fasiten.
+        const ZONE_NAMES = { '1': 'sone 1', '1a': 'sone 1a', '2': 'sone 2', '3': 'sone 3', '4': 'sone 4', '4a': 'sone 4a', '5': 'sone 5' };
+        const ZONE_LABELS = { '1': 'Sone 1', '1a': 'Sone 1a', '2': 'Sone 2', '3': 'Sone 3', '4': 'Sone 4', '4a': 'Sone 4a', '5': 'Sone 5' };
 
         function formatNumber(num) {
-            return Math.round(num).toLocaleString('nb-NO') + ' kr';
+            return Math.round(num).toLocaleString('no-NO') + '\u00a0kr';
+        }
+        function formatPercent(rate) {
+            return (rate * 100).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0%';
+        }
+        function setTemplate(id, key, values) {
+            const el = document.getElementById(id);
+            el.textContent = (el.getAttribute('data-t-' + key) || '').replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
         }
 
         function calculate() {
             const salary = parseFloat(document.getElementById('salary').value) || 0;
             const zone = document.getElementById('zone').value;
-            const employees = parseInt(document.getElementById('employees').value) || 1;
+            const employees = Math.max(1, parseInt(document.getElementById('employees').value) || 1);
             
             if (salary <= 0) {
                 alert('Vennligst oppgi en gyldig bruttolønn');
                 return;
             }
             
-            const zoneData = ZONE_RATES[zone];
-            const agaPerEmployee = salary * zoneData.rate;
-            const totalAGA = agaPerEmployee * employees;
-            const totalSalary = salary * employees;
-            const totalCost = totalSalary + totalAGA;
+            const r = KalkCore.arbeidsgiveravgift(salary, zone, employees);
+            const many = employees > 1;
             
-            document.getElementById('resultSalary').textContent = formatNumber(salary);
-            document.getElementById('resultZone').textContent = zoneData.name;
-            document.getElementById('resultRate').textContent = (zoneData.rate * 100).toFixed(1) + '%';
-            document.getElementById('resultAGA').textContent = formatNumber(agaPerEmployee);
-            document.getElementById('resultTotal').textContent = formatNumber(totalCost);
-            document.getElementById('resultTotalAGA').textContent = formatNumber(totalAGA);
+            document.getElementById('resultTotalAGA').textContent = formatNumber(r.aga);
+            setTemplate('kAgaSub', many ? 'flere' : 'en', { sats: formatPercent(r.sats), lonn: formatNumber(salary), n: employees, sone: ZONE_NAMES[zone] });
+            document.getElementById('kbAgaLonn').style.width = (r.grunnlag / r.total * 100) + '%';
+            document.getElementById('kbAgaAvgift').style.width = (r.aga / r.total * 100) + '%';
+            setTemplate('kAgaLonnSub', many ? 'flere' : 'en', { n: employees, lonn: formatNumber(salary) });
+            document.getElementById('kAgaGrunnlag').textContent = formatNumber(r.grunnlag);
+            document.getElementById('resultRate').textContent = formatPercent(r.sats);
+            document.getElementById('kAgaAvgift').textContent = formatNumber(r.aga);
+            document.getElementById('rowMultiple').hidden = !many;
+            document.getElementById('resultAGA').textContent = formatNumber(r.agaPerAnsatt);
+            document.getElementById('resultTotal').textContent = formatNumber(r.total);
+            document.getElementById('kAgaFri').hidden = !r.fribelopBrukt;
+            document.getElementById('kAga1a').hidden = zone !== '1a' || r.fribelopBrukt;
             
-            const rowMultiple = document.getElementById('rowMultiple');
-            if (employees > 1) {
-                rowMultiple.style.display = '';
-                document.getElementById('resultEmployees').textContent = employees + ' stk';
-            } else {
-                rowMultiple.style.display = 'none';
-            }
+            // Samme lønn i alle soner (per år, med valgt antall ansatte)
+            const rows = ['1', '1a', '2', '3', '4', '4a', '5'].map((z) => ({ z, r: KalkCore.arbeidsgiveravgift(salary, z, employees) }));
+            const max = Math.max(...rows.map((x) => x.r.aga), 1);
+            const list = document.getElementById('kAgaSonerListe');
+            list.textContent = '';
+            rows.forEach(({ z, r: zr }) => {
+                const row = document.createElement('div'); row.className = 'row';
+                const label = document.createElement('span'); label.textContent = ZONE_LABELS[z] + ' (' + formatPercent(zr.sats) + ')';
+                const val = document.createElement('b'); val.textContent = formatNumber(zr.aga);
+                if (z === zone) { label.style.fontWeight = '700'; }
+                row.append(label, val);
+                const bar = document.createElement('div'); bar.className = 'kr-bar';
+                const seg = document.createElement('i'); seg.className = z === zone ? 'kr-c3' : 'kr-c1';
+                seg.style.width = (zr.aga / max * 100) + '%';
+                if (zr.aga <= 0) seg.hidden = true;
+                bar.append(seg);
+                list.append(row, bar);
+            });
+            setTemplate('kAgaSonerLead', 'tekst', { lonn: formatNumber(r.grunnlag) });
             
             document.getElementById('results').style.display = 'block';
-            
-            // NEW: Show and populate 6 features
+            document.getElementById('kAgaSoner').style.display = 'block';
             document.getElementById('action-buttons-section').style.display = 'block';
-            
-            // Show chart sections
-            document.getElementById('pie-chart-section').style.display = 'block';
-            document.getElementById('zone-comparison-section').style.display = 'block';
-            document.getElementById('year-comparison-section').style.display = 'block';
-            
-            // Create Pie Chart - Vibrant colors
-            createAgaPieChart(totalSalary, totalAGA);
-            
-            // Create Zone Comparison Chart
-            createZoneComparisonChart(salary, employees, zone);
-            
-            // Show year-over-year comparison
-            showYearComparison(totalSalary, totalAGA, zone);
-
-            document.getElementById('savings-section').style.display = 'block';
-            document.getElementById('bigmac-section').style.display = 'block';
-            document.getElementById('regional-section').style.display = 'block';
-            
-            // Savings comparison
-            const agaSone5 = 0;
-            const agaSone4 = salary * employees * 0.051;
-            const agaSone1 = salary * employees * 0.141;
-            const savingsVsSone1 = agaSone1 - totalAGA;
-            
-            document.getElementById('savingsSone5').textContent = '0 kr';
-            document.getElementById('savingsSone4').textContent = formatNumber(agaSone4);
-            document.getElementById('savingsCurrent').textContent = formatNumber(Math.max(0, savingsVsSone1));
-            
-            // BigMac Index
-            const bigmacCount = Math.floor(totalAGA / BIGMAC_PRICE);
-            const bigmacMonthly = Math.floor(bigmacCount / 12);
-            document.getElementById('bigmacCount').textContent = bigmacCount.toLocaleString('nb-NO');
-            document.getElementById('bigmacSub').textContent = 'Ca. ' + bigmacMonthly.toLocaleString('nb-NO') + ' måltider per måned';
-            
-            // Regional comparison
-            const osloAGA = salary * employees * 0.141;
-            const trondelagAGA = salary * employees * 0.064;
-            const nordnorgeAGA = salary * employees * 0.051;
-            
-            document.getElementById('regionalOslo').textContent = formatNumber(osloAGA);
-            document.getElementById('regionalTrondelag').textContent = formatNumber(trondelagAGA);
-            document.getElementById('regionalNordNorge').textContent = formatNumber(nordnorgeAGA);
-            document.getElementById('regionalFinnmark').textContent = '0 kr';
-            
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-
+        
         function toggleDropdown() {
             document.getElementById('dropdownMenu').classList.toggle('open');
         }
@@ -645,243 +507,12 @@
         document.getElementById('employees').addEventListener('keypress', function(e) { if (e.key === 'Enter') calculate(); });
         
         // NEW: PDF, Social, Email functions
-        function downloadPDF() {
-            const salary = parseFloat(document.getElementById('salary').value) || 0;
-            const zone = document.getElementById('zone').selectedOptions[0].text;
-            const employees = parseInt(document.getElementById('employees').value) || 1;
-            const aga = document.getElementById('resultAGA').textContent;
-            const total = document.getElementById('resultTotal').textContent;
-
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(16);
-            doc.text('Arbeidsgiveravgift 2026 - Resultat', 20, 20);
-            
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(10);
-            doc.text('Generert: ' + new Date().toLocaleDateString('nb-NO'), 20, 30);
-            
-            doc.setFontSize(11);
-            let y = 45;
-            
-            doc.text('INNDATA:', 20, y); y += 8;
-            doc.text('Bruttolonn: ' + formatNumber(salary), 25, y); y += 8;
-            doc.text('Sone: ' + zone, 25, y); y += 8;
-            doc.text('Ansatte: ' + employees, 25, y); y += 12;
-            
-            doc.text('RESULTAT:', 20, y); y += 8;
-            doc.text('AGA per ansatt: ' + aga, 25, y); y += 12;
-            
-            doc.setFont('helvetica', 'bold');
-            doc.text('Total lonnskostnad: ' + total, 25, y);
-            
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9);
-            doc.text('Beregnet med Kalkulatornorge.no', 20, doc.internal.pageSize.height - 10);
-            
-            doc.save('arbeidsgiveravgift-2026.pdf');
-        }
-
-        function shareToX() {
-            const text = 'Jeg har beregnet arbeidsgiveravgift med Kalkulatornorge.no!';
-            const url = 'https://kalkulatornorge.no/arbeidsgiveravgift.html';
-            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
-        }
-
-        function shareToFacebook() {
-            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://kalkulatornorge.no/arbeidsgiveravgift.html'), '_blank');
-        }
-
-        function shareToLinkedIn() {
-            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent('https://kalkulatornorge.no/arbeidsgiveravgift.html'), '_blank');
-        }
-
-        function copyToClipboard() {
-            const text = 'Beregn arbeidsgiveravgift med Kalkulatornorge.no! https://kalkulatornorge.no/arbeidsgiveravgift.html';
-            navigator.clipboard.writeText(text).then(function() {
-                alert('Teksten er kopiert til utklippstavlen!');
-            });
-        }
-
-        function emailResults() {
-            const salary = parseFloat(document.getElementById('salary').value) || 0;
-            const zone = document.getElementById('zone').selectedOptions[0].text;
-            const employees = parseInt(document.getElementById('employees').value) || 1;
-            const aga = document.getElementById('resultAGA').textContent;
-            const total = document.getElementById('resultTotal').textContent;
-            
-            const emailContent = 'ARBEIDSGIVERAVGIFT 2026 - RESULTAT\n\nBeregnet: ' + new Date().toLocaleDateString('nb-NO') + '\n\nINNDATA:\n- Bruttolonn: ' + formatNumber(salary) + '\n- Sone: ' + zone + '\n- Ansatte: ' + employees + '\n\nRESULTAT:\n- AGA per ansatt: ' + aga + '\n- Total lonnskostnad: ' + total + '\n\nBeregnet med Kalkulatornorge.no\nhttps://kalkulatornorge.no/arbeidsgiveravgift.html';
-            
-            const modal = document.createElement('div');
-            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px;';
-            modal.innerHTML = '<div style="background: var(--color-surface); border-radius: 12px; padding: 24px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;"><h3 style="margin: 0 0 16px 0; font-family: \'Source Serif 4\', serif;">Send resultat til deg selv</h3><p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Kopier teksten og lim inn i din e-postklient:</p><textarea readonly style="width: 100%; height: 300px; padding: 12px; border: 1px solid var(--color-border); border-radius: 6px; font-family: monospace; font-size: 0.9rem; resize: none;">' + emailContent + '</textarea><div style="display: flex; gap: 12px; margin-top: 16px; justify-content: flex-end;"><button onclick="navigator.clipboard.writeText(\'' + emailContent.replace(/'/g, "\\'").replace(/\n/g, '\\n') + '\'); alert(\'Kopiert!\'); this.closest(\'[style*=fixed]\').remove();" style="padding: 12px 20px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">📋 Kopier</button><button onclick="this.closest(\'[style*=fixed]\').remove();" style="padding: 12px 20px; background: var(--color-background-alt); color: var(--color-text); border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Lukk</button></div></div>';
-            document.body.appendChild(modal);
-            modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
-        }
-        
-        // Pie Chart - Vibrant colors for Lønn vs AGA
-        function createAgaPieChart(salary, aga) {
-            const ctx = document.getElementById('agaPieChart');
-            if (!ctx) return;
-            
-            // Destroy existing chart properly
-            if (window.agaPieChart && typeof window.agaPieChart.destroy === 'function') {
-                window.agaPieChart.destroy();
-            }
-            
-            window.agaPieChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Bruttolønn', 'Arbeidsgiveravgift'],
-                    datasets: [{
-                        data: [salary, aga],
-                        backgroundColor: KalkTheme.segmentColor,
-                        borderWidth: 2,
-                        borderColor: KalkTheme.surfaceColor
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: { family: "'Inter', sans-serif", size: 13 },
-                                padding: 15,
-                                generateLabels: function(chart) {
-                                    const data = chart.data;
-                                    return data.labels.map((label, i) => {
-                                        const value = data.datasets[0].data[i];
-                                        const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
-                                        const percentage = ((value / total) * 100).toFixed(1);
-                                        return {
-                                            text: label + ': ' + formatNumber(value) + ' (' + percentage + '%)',
-                                            fillStyle: KalkTheme.chartColor(i),
-                                            hidden: false,
-                                            index: i
-                                        };
-                                    });
-                                }
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = context.parsed || 0;
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((value / total) * 100).toFixed(1);
-                                    return label + ': ' + formatNumber(value) + ' (' + percentage + '%)';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        // Zone Comparison Horizontal Bar Chart
-        function createZoneComparisonChart(salary, employees, currentZone) {
-            const ctx = document.getElementById('zoneComparisonChart');
-            if (!ctx) return;
-            
-            // Destroy existing chart properly
-            if (window.zoneComparisonChart && typeof window.zoneComparisonChart.destroy === 'function') {
-                window.zoneComparisonChart.destroy();
-            }
-            
-            const zones = ['1', '1a', '2', '3', '4', '4a', '5'];
-            const agaCosts = zones.map(z => salary * employees * ZONE_RATES[z].rate);
-            const zoneNames = zones.map(z => ZONE_RATES[z].name + ' (' + (ZONE_RATES[z].rate * 100).toFixed(1) + '%)');
-            
-            window.zoneComparisonChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: zoneNames,
-                    datasets: [{
-                        label: 'Årlig AGA-kostnad',
-                        data: agaCosts,
-                        backgroundColor: ctx => KalkTheme.chartColor(zones[ctx.dataIndex] === currentZone ? 0 : 1),
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return formatNumber(context.parsed.x);
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value) {
-                                    return formatNumber(value);
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        // Year-over-Year Comparison (2025 vs 2026)
-        function showYearComparison(totalSalary, totalAGA, zone) {
-            const contentDiv = document.getElementById('year-comparison-content');
-            if (!contentDiv) return;
-            
-            // In 2025, there was extra 5% AGA on salary above 850,000 kr
-            // This was removed in 2025, so anyone earning 850k+ benefits
-            const zoneRate = ZONE_RATES[zone].rate;
-            let html = '';
-            
-            if (totalSalary > 850000) {
-                const excessSalary = totalSalary - 850000;
-                const extraAGA2025 = excessSalary * 0.05;
-                
-                html = `
-                    <div style="background: var(--color-success-bg); border-left: 4px solid var(--color-success); padding: 20px; border-radius: 8px;">
-                        <p style="margin: 0 0 12px 0; font-weight: 600; color: var(--color-text);">
-                            ✅ Du sparer penger i 2026!
-                        </p>
-                        <p style="margin: 0 0 8px 0;">
-                            Den ekstra arbeidsgiveravgiften på 5% for lønn over 850 000 kr ble fjernet fra og med 2025.
-                        </p>
-                        <p style="margin: 0; font-size: 1.1rem; color: var(--color-success); font-weight: 700;">
-                            Besparelse: ${formatNumber(extraAGA2025)} per år
-                        </p>
-                    </div>
-                `;
-            } else {
-                html = `
-                    <div style="background: var(--color-background-alt); border-left: 4px solid #9CA3AF; padding: 20px; border-radius: 8px;">
-                        <p style="margin: 0; color: var(--color-text-secondary);">
-                            AGA-satsene for ${ZONE_RATES[zone].name} er uendret fra 2025 til 2026. 
-                            Den ekstra avgiften på 5% over 850 000 kr som ble fjernet i 2025 påvirker ikke denne lønnen.
-                        </p>
-                    </div>
-                `;
-            }
-            
-            contentDiv.innerHTML = html;
-        }
     </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Arbeidsgiveravgift Kalkulator 2026",
+  "name": "Arbeidsgiveravgift Kalkulator 2027",
   "description": "Beregn arbeidsgiveravgift (AGA) per sone. Satser fra 0% til 14,1% avhengig av lokasjon.",
   "url": "https://kalkulatornorge.no/arbeidsgiveravgift.html",
   "applicationCategory": "FinanceApplication",

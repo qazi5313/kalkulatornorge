@@ -4,9 +4,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MVA-kalkulator 2026 – Legg til eller trekk ut moms</title>
-    <meta name="description" content="Gratis MVA-kalkulator for 2026. Legg til eller trekk ut merverdiavgift med 25 %, 15 % eller 12 % sats. Se mva-beløp, pris med og uten moms.">
-    <meta name="keywords" content="mva kalkulator, moms kalkulator, merverdiavgift, trekke fra mva, legge til mva, mva 25 prosent, matmoms 15 prosent, mva-satser 2026">
+    <title>MVA-kalkulator 2027 – Legg til eller trekk ut moms</title>
+    <meta name="description" content="Gratis MVA-kalkulator for 2027. Legg til eller trekk ut merverdiavgift med 25 %, 15 % eller 12 % sats. Se mva-beløp, pris med og uten moms.">
+    <meta name="keywords" content="mva kalkulator, moms kalkulator, merverdiavgift, trekke fra mva, legge til mva, mva 25 prosent, matmoms 15 prosent, mva-satser 2027">
     <link rel="canonical" href="https://kalkulatornorge.no/mva.html">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,10 +22,11 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
-    <script src="js/share.js?v=20261112" defer></script>
-    <meta property="og:title" content="MVA-kalkulator 2026 | Kalkulatornorge.no">
+    <script src="js/share.js?v=20261223c" defer></script>
+    <meta property="og:title" content="MVA-kalkulator 2027 | Kalkulatornorge.no">
     <meta property="og:description" content="Legg til eller trekk ut mva med 25 %, 15 % eller 12 % sats.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/mva.html">
@@ -36,7 +37,7 @@
       "mainEntity": [
         {"@type": "Question", "name": "Hvordan trekker jeg ut mva fra en pris?", "acceptedAnswer": {"@type": "Answer", "text": "Del prisen inkludert mva på 1,25 for å finne beløpet uten mva (ved 25 % sats). Mva-beløpet er prisen minus dette, eller prisen ganget med 0,2. Eksempel: 1 000 kr inkl. mva gir 800 kr eks. mva og 200 kr i mva."}},
         {"@type": "Question", "name": "Hvorfor er mva 20 % av prisen og ikke 25 %?", "acceptedAnswer": {"@type": "Answer", "text": "Satsen på 25 % regnes av prisen uten mva. Når mva er lagt til, utgjør avgiften 25/125 = 20 % av totalprisen. Ved 15 % sats er andelen 13,04 %, og ved 12 % er den 10,71 %."}},
-        {"@type": "Question", "name": "Hvilke mva-satser gjelder i Norge i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Generell sats er 25 %. Mat og alkoholfri drikke, samt vann og avløp, har 15 %. Persontransport, overnatting, kino og en del kultur- og opplevelsestilbud har 12 %."}},
+        {"@type": "Question", "name": "Hvilke mva-satser gjelder i Norge i 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Generell sats er 25 %. Mat og alkoholfri drikke, samt vann og avløp, har 15 %. Persontransport, overnatting, kino og en del kultur- og opplevelsestilbud har 12 %."}},
         {"@type": "Question", "name": "Må jeg registrere meg for mva som enkeltpersonforetak?", "acceptedAnswer": {"@type": "Answer", "text": "Du må registrere deg i Merverdiavgiftsregisteret når avgiftspliktig omsetning og uttak overstiger 50 000 kroner i løpet av en periode på 12 måneder. Under grensen skal du ikke legge mva på fakturaene."}}
       ]
     }
@@ -44,18 +45,6 @@
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -109,15 +98,6 @@
         .result-sentence { padding: 16px 20px; font-size: 0.95rem; color: var(--color-text); line-height: 1.6; }
         #results .results-table td.formula { white-space: normal; overflow-wrap: anywhere; font-weight: 500; font-size: 0.8rem; }
         .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
-        .vbar { margin: 20px 0 4px; }
-        .vbar-track { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: var(--color-background-alt); border: 1px solid var(--color-border); }
-        .vbar-seg { height: 100%; transition: width 0.35s ease; }
-        .vbar-seg.base { background: var(--color-text-muted); opacity: 0.55; }
-        .vbar-seg.accent { background: var(--color-primary); }
-        .vbar-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 8px; font-size: 0.85rem; color: var(--color-text-secondary); }
-        .vbar-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-        .vbar-legend .dot.base { background: var(--color-text-muted); opacity: 0.55; }
-        .vbar-legend .dot.accent { background: var(--color-primary); }
         .cmp { margin: 8px 0 20px; display: grid; gap: 10px; }
         .cmp-row { display: grid; grid-template-columns: minmax(64px, auto) 1fr; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--color-text-secondary); }
         .cmp-fill { height: 26px; border-radius: 6px; min-width: 4px; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px; box-sizing: border-box; font-weight: 600; font-size: 0.8rem; white-space: nowrap; transition: width 0.35s ease; }
@@ -200,7 +180,7 @@
         
         <div class="calc-header">
             <div class="calc-icon"><svg viewBox="0 0 16 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H16V18L13.33 16.5L10.67 18L8 16.5L5.33 18L2.67 16.5L0 18V0ZM3 4H13V5.6H3V4ZM3 7.6H13V9.2H3V7.6ZM3 11.2H9V12.8H3V11.2Z" fill="#C4533A"/></svg></div>
-            <h1>MVA-kalkulator 2026</h1>
+            <h1>MVA-kalkulator 2027</h1>
             <p>Legg til eller trekk ut merverdiavgift med riktig norsk sats</p>
         </div>
         
@@ -246,25 +226,15 @@
             <p class="form-error" id="formError" role="alert"></p>
             <button class="calc-btn" onclick="calculate(true)"><svg width="18" height="20" viewBox="0 0 16 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H16V18L13.33 16.5L10.67 18L8 16.5L5.33 18L2.67 16.5L0 18V0ZM3 4H13V5.6H3V4ZM3 7.6H13V9.2H3V7.6ZM3 11.2H9V12.8H3V11.2Z" fill="currentColor"/></svg>Beregn mva</button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Beskrivelse</th><th>Beløp</th></tr></thead>
-                    <tbody id="resultRows"></tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label" id="totalLabel">Pris inkludert mva</div>
-                        <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub" id="totalSub">Herav mva 0 kr</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k" id="totalLabel">Pris inkludert mva</p>
+                    <p class="kr-big" id="resultTotal">0 kr</p>
+                    <p class="kr-sub"><span id="totalSub">Herav mva 0 kr</span>. Mva er <b id="resultAndel">0 %</b> av prisen inkludert mva.</p>
+                    <div class="kr-bar" role="img" aria-label="Pris uten mva og mva">
+                        <i class="kr-c1" id="barEks"></i><i class="kr-c3" id="barMva"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Mva-andel av totalpris</div>
-                        <div class="monthly-value" id="resultAndel">20 %</div>
-                    </div>
-                </div>
-                <div class="vbar" aria-hidden="true">
-                    <div class="vbar-track"><div class="vbar-seg base" id="barEks"></div><div class="vbar-seg accent" id="barMva"></div></div>
-                    <div class="vbar-legend"><span><span class="dot base"></span><span id="legEks">Uten mva</span></span><span><span class="dot accent"></span><span id="legMva">Mva</span></span></div>
+                    <ul class="kr-rows" id="resultRows"></ul>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -281,22 +251,27 @@
                 </script>
                 </div>
 
-                <div class="share-bar">
-                    <h3 class="share-bar-title">Del og lagre</h3>
-                    <div class="share-bar-actions">
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.pdf()">Last ned PDF</button>
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.email()">Send på e-post</button>
-                    </div>
-                    <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-                    <div class="share-bar-social">
-                        <button type="button" class="share-btn" onclick="KalkShare.x()">X</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.facebook()">Facebook</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.linkedin()">LinkedIn</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.copy()">Kopier</button>
-                    </div>
-                </div>
             </div>
         </div>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+                </div>
+            </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
         
         <div class="info-box">
@@ -307,8 +282,8 @@
         </div>
         
         <div class="seo-content">
-            <h2>🧾 Mva-satser i Norge 2026</h2>
-            <p>Merverdiavgift (mva, ofte kalt moms) legges på de fleste varer og tjenester som selges i Norge. Det finnes tre satser i 2026, i tillegg til omsetning som er fritatt (0 %). Regjeringens budsjettforslag for 2027 holder satsene uendret.</p>
+            <h2>🧾 Mva-satser i Norge 2027</h2>
+            <p>Merverdiavgift (mva, ofte kalt moms) legges på de fleste varer og tjenester som selges i Norge. Det finnes tre satser i 2027, i tillegg til omsetning som er fritatt (0 %). Stortinget vedtok i desember 2026 at satsene er de samme i 2027 som i 2026.</p>
             <table class="info-table">
                 <thead><tr><th>Sats</th><th>Gjelder blant annet</th><th>Andel av pris inkl. mva</th></tr></thead>
                 <tbody>
@@ -368,7 +343,7 @@
                 <div class="collapsible-content"><p>Satsen på 25 % regnes av prisen uten mva. Når mva er lagt til, utgjør avgiften 25/125 = 20 % av totalprisen. Ved 15 % sats er andelen 13,04 %, og ved 12 % er den 10,71 %.</p></div>
             </div>
             <div class="collapsible" onclick="toggleCollapsible(this)">
-                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Hvilke mva-satser gjelder i Norge i 2026?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Hvilke mva-satser gjelder i Norge i 2027?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <div class="collapsible-content"><p>Generell sats er 25 %. Mat og alkoholfri drikke, samt vann og avløp, har 15 %. Persontransport, overnatting, kino og en del kultur- og opplevelsestilbud har 12 %.</p></div>
             </div>
             <div class="collapsible" onclick="toggleCollapsible(this)">
@@ -388,11 +363,12 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Sist oppdatert november 2026</span>
+                    <span class="sources-updated">Sist oppdatert desember 2026</span>
                 </div>
                 <ul>
                 <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/avgiftssatser-2026/id3121982/" target="_blank" rel="noopener">Regjeringen: Avgiftssatser 2026</a> – mva-satsene 25, 15 og 12 %</li>
-                <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/avgiftssatser-2027/id3173439/" target="_blank" rel="noopener">Regjeringen: Avgiftssatser i 2026 og forslag for 2027</a> – satsene foreslås uendret for 2027</li>
+                <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/avgiftssatser-2027/id3173439/" target="_blank" rel="noopener">Regjeringen: Avgiftssatser i 2026 og forslag for 2027</a> – satsene foreslått uendret for 2027</li>
+                <li><a href="https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-003s.pdf" target="_blank" rel="noopener">Stortinget: Innst. 3 S (2026–2027), vedtak om merverdiavgift for 2027</a> – 25, 15 og 12 % vedtatt</li>
                 <li><a href="https://lovdata.no/lov/2009-06-19-58" target="_blank" rel="noopener">Lovdata: Merverdiavgiftsloven</a> – § 2-1 om registreringsgrensen på 50 000 kr, kapittel 5 og 6 om satser og fritak</li>
                 </ul>
                 <p class="sources-box-footer">Kalkulatornorge.no er ikke tilknyttet Skatteetaten, NAV eller andre offentlige etater, og resultatene er estimater. Fant du en feil? <a href="kontakt.html">Gi beskjed</a> · <a href="om-oss.html">Slik lages kalkulatorene</a></p>
@@ -439,6 +415,8 @@
         </div>
     </footer>
     
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
         var mode = 'add';
         var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -484,7 +462,8 @@
         function copyCell(value) { return '<span>' + fmt(value) + '</span><button type="button" class="copy-btn" data-copy="' + plain(value) + '" aria-label="Kopier ' + plain(value) + '">' + COPY_SVG + '</button>'; }
         function render(rows, eks, mva, inkl, totalLabel, totalValue) {
             document.getElementById('resultRows').innerHTML = rows.map(function (r) {
-                return '<tr' + (r.hl ? ' class="highlight"' : '') + '><td>' + esc(r.label) + '</td><td>' + copyCell(r.value) + '</td></tr>';
+                var dot = r.dot ? '<span class="dot ' + r.dot + '"></span>' : '<span></span>';
+                return '<li' + (r.sum ? ' class="sum"' : '') + '>' + dot + '<span>' + esc(r.label) + '</span><b class="kr-copy">' + copyCell(r.value) + '</b></li>';
             }).join('');
             document.getElementById('totalLabel').textContent = totalLabel;
             document.getElementById('resultTotal').textContent = fmt(totalValue);
@@ -493,8 +472,8 @@
             document.getElementById('resultAndel').textContent = pct(share);
             document.getElementById('barEks').style.width = (100 - share) + '%';
             document.getElementById('barMva').style.width = share + '%';
-            document.getElementById('legEks').textContent = 'Uten mva ' + pct(100 - share);
-            document.getElementById('legMva').textContent = 'Mva ' + pct(share);
+            document.getElementById('barMva').hidden = share <= 0;
+            document.getElementById('action-buttons-section').style.display = 'block';
         }
         function hide() { document.getElementById('results').style.display = 'none'; }
         function calculate(fromButton) {
@@ -506,22 +485,22 @@
                     if (isNaN(a)) return;
                     if (a < 0) { bad = true; return; }
                     var r = parseFloat(row.querySelector('.line-rate').value) / 100;
-                    var e = basis === 'eks' ? a : a / (1 + r);
-                    var k = String(r * 100);
+                    var m = KalkCore.mva(a, r, basis !== 'eks');
+                    var k = String(Math.round(r * 100));
                     byRate[k] = byRate[k] || { eks: 0, mva: 0 };
-                    byRate[k].eks += e; byRate[k].mva += e * r; count++;
+                    byRate[k].eks += m.eks; byRate[k].mva += m.mva; count++;
                 });
                 if (bad) { showError('Beløp kan ikke være negative.'); hide(); return; }
                 if (!count) { if (fromButton) showError('Skriv inn beløp på minst én linje.'); hide(); return; }
                 rows = [];
                 Object.keys(byRate).sort(function (x, y) { return y - x; }).forEach(function (k) {
-                    rows.push({ label: 'Grunnlag ' + k + '\u00a0%', value: byRate[k].eks });
-                    rows.push({ label: 'Mva ' + k + '\u00a0%', value: byRate[k].mva, hl: true });
+                    rows.push({ label: 'Grunnlag ' + k + '\u00a0%', value: byRate[k].eks, dot: 'kr-c1' });
+                    rows.push({ label: 'Mva ' + k + '\u00a0%', value: byRate[k].mva, dot: 'kr-c3' });
                     eks += byRate[k].eks; mva += byRate[k].mva;
                 });
                 inkl = eks + mva;
-                rows.push({ label: 'Sum uten mva', value: eks });
-                rows.push({ label: 'Sum mva', value: mva, hl: true });
+                rows.push({ label: 'Sum uten mva', value: eks, sum: true });
+                rows.push({ label: 'Sum mva', value: mva, sum: true });
                 totalLabel = 'Totalt inkludert mva'; totalValue = inkl;
             } else {
                 var amount = num('amount');
@@ -530,9 +509,9 @@
                 if (isNaN(amount) || amount <= 0) { if (fromButton) showError('Skriv inn et beløp større enn 0.'); hide(); return; }
                 if (isNaN(rate) || rate < 0 || rate > 100) { if (fromButton || rateSel === 'custom') showError('Skriv inn en sats mellom 0 og 100 %.'); hide(); return; }
                 var r = rate / 100;
-                if (mode === 'add') { eks = amount; inkl = amount * (1 + r); } else { inkl = amount; eks = amount / (1 + r); }
-                mva = inkl - eks;
-                rows = [{ label: 'Beløp uten mva', value: eks }, { label: 'Mva (' + pct(rate) + ')', value: mva, hl: true }, { label: 'Beløp med mva', value: inkl }];
+                var m = KalkCore.mva(amount, r, mode !== 'add');
+                eks = m.eks; mva = m.mva; inkl = m.inkl;
+                rows = [{ label: 'Beløp uten mva', value: eks, dot: 'kr-c1' }, { label: 'Mva (' + pct(rate) + ')', value: mva, dot: 'kr-c3' }, { label: 'Beløp med mva', value: inkl, sum: true }];
                 totalLabel = mode === 'add' ? 'Pris inkludert mva' : 'Pris uten mva';
                 totalValue = mode === 'add' ? inkl : eks;
             }
@@ -591,7 +570,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "MVA-kalkulator 2026",
+  "name": "MVA-kalkulator 2027",
   "description": "Legg til eller trekk ut merverdiavgift (moms) med norske satser på 25 %, 15 % og 12 %.",
   "url": "https://kalkulatornorge.no/mva.html",
   "applicationCategory": "FinanceApplication",
