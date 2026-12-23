@@ -233,9 +233,17 @@
     var state = { checked: false, ok: true, reason: '' };
 
     var PAUSE_TEXT = {
-        nb: ['Kalkulatoren er satt på pause', 'En automatisk kontroll fant at regnestykket ikke stemmer. Derfor viser vi ingen tall, i stedet for å risikere å vise feil tall. Prøv igjen senere.'],
-        en: ['The calculator is paused', 'An automatic check found that the calculation does not add up. So we show no figures rather than risk showing wrong ones. Please try again later.'],
-        uk: ['Калькулятор тимчасово зупинено', 'Автоматична перевірка виявила, що розрахунок не сходиться. Тому ми не показуємо цифр, щоб не показати неправильні. Спробуйте пізніше.']
+        nb: ['Kalkulatoren er satt på pause', 'En automatisk kontroll fant at regnestykket ikke stemmer. Derfor viser vi ingen tall, i stedet for å risikere å vise feil tall. Prøv igjen senere.', 'I mellomtiden finner du offisiell informasjon hos {lenke}.'],
+        en: ['The calculator is paused', 'An automatic check found that the calculation does not add up. So we show no figures rather than risk showing wrong ones. Please try again later.', 'Meanwhile, you can find official information at {lenke}.'],
+        uk: ['Калькулятор тимчасово зупинено', 'Автоматична перевірка виявила, що розрахунок не сходиться. Тому ми не показуємо цифр, щоб не показати неправильні. Спробуйте пізніше.', 'Тим часом офіційну інформацію можна знайти тут: {lenke}.']
+    };
+    var SKATTEETATEN = ['https://www.skatteetaten.no/nn/skjema/berekn-skatten-din/', { nb: 'Skatteetatens skattekalkulator', en: 'the Norwegian Tax Administration (Skatteetaten)', uk: 'Податкова служба Норвегії (Skatteetaten)' }];
+    var NAV_SYKEPENGER = ['https://www.nav.no/sykepenger', { nb: 'NAV', en: 'NAV', uk: 'NAV' }];
+    var ARBEIDSTILSYNET = ['https://www.arbeidstilsynet.no/', { nb: 'Arbeidstilsynet', en: 'the Labour Inspection Authority (Arbeidstilsynet)', uk: 'Інспекція праці Норвегії (Arbeidstilsynet)' }];
+    var OFFICIAL = {
+        'skatt': SKATTEETATEN, 'tax-calculator': SKATTEETATEN, 'brutto-netto': SKATTEETATEN, 'gross-to-net-salary': SKATTEETATEN,
+        'sykepenger': NAV_SYKEPENGER, 'sick-pay': NAV_SYKEPENGER,
+        'feriepenger': ARBEIDSTILSYNET, 'holiday-pay': ARBEIDSTILSYNET, 'overtid': ARBEIDSTILSYNET, 'overtime-pay': ARBEIDSTILSYNET
     };
 
     function showPause() {
@@ -253,6 +261,16 @@
         var h = document.createElement('strong'); h.textContent = t[0];
         var p = document.createElement('p'); p.style.margin = '6px 0 0'; p.style.color = 'var(--color-text-secondary)'; p.textContent = t[1];
         box.appendChild(h); box.appendChild(p);
+        // Offisiell kilde for samme beregning, så besøkeren ikke står uten svar
+        var page = (location.pathname.split('/').pop() || '').replace('.html', '');
+        var src = OFFICIAL[page];
+        if (src) {
+            var q = document.createElement('p'); q.style.margin = '8px 0 0';
+            var parts = t[2].split('{lenke}');
+            var a = document.createElement('a'); a.href = src[0]; a.rel = 'noopener'; a.textContent = src[1][lang] || src[1].nb;
+            q.appendChild(document.createTextNode(parts[0])); q.appendChild(a); q.appendChild(document.createTextNode(parts[1] || ''));
+            box.appendChild(q);
+        }
         var anchor = document.querySelector('.calc-box .calc-btn') || results;
         if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }

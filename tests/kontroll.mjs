@@ -220,12 +220,14 @@ for (const path of pagesFor('brutto-netto.html')) {
   const r = await page.evaluate(() => ({
     pause: !!document.getElementById('kalk-pause') && document.getElementById('kalk-pause').offsetParent !== null,
     results: document.getElementById('results').offsetParent !== null,
-    ok: KalkCore.kontroll.ok
+    ok: KalkCore.kontroll.ok,
+    link: (document.querySelector('#kalk-pause a') || {}).href || ''
   }));
   const problems = [];
   if (!r.pause) problems.push('pausemeldingen vises ikke');
   if (r.results) problems.push('tallene vises selv om regnekjernen ikke stemmer');
   if (r.ok) problems.push('kontrollen oppdaget ikke den feilaktige satsen');
+  if (!r.link.startsWith('https://www.skatteetaten.no/')) problems.push('pausemeldingen mangler lenke til Skatteetaten');
   report(`${path} – pause ved feil i regnekjernen`, problems);
   await page.close();
 }
