@@ -113,6 +113,7 @@
         pdf: pdf,
         email: email,
         copy: copy,
+        text: function () { return summaryText(); },
         x: function () { open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText()) + '&url=' + encodeURIComponent(pageUrl())); },
         facebook: function () { open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl())); },
         linkedin: function () { open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(pageUrl())); }

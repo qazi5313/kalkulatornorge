@@ -108,7 +108,8 @@
 
     // Bruttolønn som gir ønsket nettolønn (uten egne fradrag), nøyaktig til nærmeste krone
     function bruttoFraNetto(netto, year) {
-        var low = netto, high = netto * 2;
+        // Minste bruttolønn med netto ≥ ønsket netto. Netto er aldri større enn brutto, så netto − 1 er alltid for lite.
+        var low = netto - 1, high = netto * 2;
         while (high - low > 1) {
             var mid = Math.floor((low + high) / 2);
             if (skatt(mid, 0, year).netto < netto) low = mid; else high = mid;
@@ -184,6 +185,177 @@
         };
     }
 
+    // ---------------------------------------------------------------------------------------
+    // KONTROLL: ingen tall vises hvis regnestykket ikke stemmer.
+    // 1) Før første beregning regnes hele fasiten (tests/cases.json) på nytt her i nettleseren.
+    //    Ett avvik på mer enn 1 kr, og kalkulatoren settes på pause.
+    // 2) Hvert eneste svar sjekkes før det returneres: bare ekte tall, ingen negative beløp,
+    //    og delene må summere til totalen. Ellers pause.
+    // Pause betyr: siden viser en melding i stedet for tall. Feil tall vises aldri.
+    // ---------------------------------------------------------------------------------------
+    // FASIT-START (laget av tools/fasit.mjs fra tests/cases.json – ikke rediger her)
+    var FASIT = [
+        {"f":"skatt","a":[600000,0,2026],"e":{"total":144183,"trygdeavgift":45600,"nettoMaaned":37985,"personfradrag":114540}},
+        {"f":"skatt","a":[450000,0,2026],"e":{"total":93783}},
+        {"f":"skatt","a":[1000000,0,2026],"e":{"total":305870}},
+        {"f":"skatt","a":[120000,0,2026],"e":{"total":5088,"trygdeavgift":5088}},
+        {"f":"skatt","a":[80000,0,2026],"e":{"total":0,"trygdeavgift":0}},
+        {"f":"skatt","a":[600000,0,2026],"e":{"total":144183,"nettoMaaned":37985}},
+        {"f":"skatt","a":[500000,0,2026],"e":{"total":110583,"trygdeavgift":38000,"nettoMaaned":32451}},
+        {"f":"skatt","a":[600000,0,2027],"e":{"total":140833,"trygdeavgift":45000,"trinnskatt":12388,"skattAlminnelig":83445,"minstefradrag":99550,"personfradrag":121155,"nettoMaaned":38264}},
+        {"f":"skatt","a":[450000,0,2027],"e":{"total":90583}},
+        {"f":"skatt","a":[1000000,0,2027],"e":{"total":298690,"trinnskatt":52245}},
+        {"f":"skatt","a":[1600000,0,2027],"e":{"total":577214,"trinnskatt":153769,"trygdeavgift":120000}},
+        {"f":"skatt","a":[600000,20000,2027],"e":{"total":136433}},
+        {"f":"skatt","a":[120000,0,2027],"e":{"total":5088,"trygdeavgift":5088}},
+        {"f":"skatt","a":[80000,0,2027],"e":{"total":0,"trygdeavgift":0}},
+        {"f":"skatt","a":[400000,0,2027],"e":{"total":73833}},
+        {"f":"skatt","a":[800000,0,2027],"e":{"total":212290}},
+        {"f":"skatt","a":[400000,0,2026],"e":{"total":76983}},
+        {"f":"skatt","a":[800000,0,2026],"e":{"total":218653}},
+        {"f":"skatt","a":[300000,0,2027],"e":{"total":41047}},
+        {"f":"skatt","a":[300000,0,2026],"e":{"total":43804}},
+        {"f":"skatt","a":[500000,0,2027],"e":{"total":107333}},
+        {"f":"skatt","a":[500000,0,2026],"e":{"total":110583}},
+        {"f":"skatt","a":[500000,0,2027],"e":{"total":107333,"trygdeavgift":37500,"nettoMaaned":32722}},
+        {"f":"skatt","a":[750000,0,2027],"e":{"total":191083,"nettoMaaned":46576}},
+        {"f":"feriepenger","a":[500000,0.102,false],"e":{"total":51000}},
+        {"f":"feriepenger","a":[500000,0.12,false],"e":{"total":60000}},
+        {"f":"feriepenger","a":[900000,0.102,true],"e":{"total":110644,"bonus":18844}},
+        {"f":"sykepenger","a":[50000,20,"employee"],"e":{"total":46154,"arbeidsgiver":36923,"nav":9231}},
+        {"f":"sykepenger","a":[80000,20,"employee"],"e":{"total":63023}},
+        {"f":"sykepenger","a":[50000,20,"selfEmployed"],"e":{"total":7385}},
+        {"f":"overtid","a":[50000,37.5,10,40],"e":{"total":4308}}
+    ];
+    // FASIT-SLUTT
+
+    var raw = { skatt: skatt, bruttoFraNetto: bruttoFraNetto, feriepenger: feriepenger, sykepenger: sykepenger, overtid: overtid };
+    var state = { checked: false, ok: true, reason: '' };
+
+    var PAUSE_TEXT = {
+        nb: ['Kalkulatoren er satt på pause', 'En automatisk kontroll fant at regnestykket ikke stemmer. Derfor viser vi ingen tall, i stedet for å risikere å vise feil tall. Prøv igjen senere.', 'I mellomtiden finner du offisiell informasjon hos {lenke}.'],
+        en: ['The calculator is paused', 'An automatic check found that the calculation does not add up. So we show no figures rather than risk showing wrong ones. Please try again later.', 'Meanwhile, you can find official information at {lenke}.'],
+        uk: ['Калькулятор тимчасово зупинено', 'Автоматична перевірка виявила, що розрахунок не сходиться. Тому ми не показуємо цифр, щоб не показати неправильні. Спробуйте пізніше.', 'Тим часом офіційну інформацію можна знайти тут: {lenke}.']
+    };
+    var SKATTEETATEN = ['https://www.skatteetaten.no/nn/skjema/berekn-skatten-din/', { nb: 'Skatteetatens skattekalkulator', en: 'the Norwegian Tax Administration (Skatteetaten)', uk: 'Податкова служба Норвегії (Skatteetaten)' }];
+    var NAV_SYKEPENGER = ['https://www.nav.no/sykepenger', { nb: 'NAV', en: 'NAV', uk: 'NAV' }];
+    var ARBEIDSTILSYNET = ['https://www.arbeidstilsynet.no/', { nb: 'Arbeidstilsynet', en: 'the Labour Inspection Authority (Arbeidstilsynet)', uk: 'Інспекція праці Норвегії (Arbeidstilsynet)' }];
+    var OFFICIAL = {
+        'skatt': SKATTEETATEN, 'tax-calculator': SKATTEETATEN, 'brutto-netto': SKATTEETATEN, 'gross-to-net-salary': SKATTEETATEN,
+        'sykepenger': NAV_SYKEPENGER, 'sick-pay': NAV_SYKEPENGER,
+        'feriepenger': ARBEIDSTILSYNET, 'holiday-pay': ARBEIDSTILSYNET, 'overtid': ARBEIDSTILSYNET, 'overtime-pay': ARBEIDSTILSYNET
+    };
+
+    function showPause() {
+        if (typeof document === 'undefined' || !document.body) return;
+        var results = document.getElementById('results');
+        if (results) results.style.display = 'none';
+        document.querySelectorAll('.kr, .skf, .kr-delbar').forEach(function (el) { el.style.display = 'none'; });
+        if (document.getElementById('kalk-pause')) return;
+        var lang = (document.documentElement.lang || 'nb').slice(0, 2);
+        var t = PAUSE_TEXT[lang] || PAUSE_TEXT.nb;
+        var box = document.createElement('div');
+        box.id = 'kalk-pause';
+        box.setAttribute('role', 'alert');
+        box.style.cssText = 'margin:24px 0 0;padding:18px 20px;border:1px solid var(--color-border);border-left:4px solid var(--color-primary);border-radius:12px;background:var(--color-surface);color:var(--color-text);line-height:1.5';
+        var h = document.createElement('strong'); h.textContent = t[0];
+        var p = document.createElement('p'); p.style.margin = '6px 0 0'; p.style.color = 'var(--color-text-secondary)'; p.textContent = t[1];
+        box.appendChild(h); box.appendChild(p);
+        // Offisiell kilde for samme beregning, så besøkeren ikke står uten svar
+        var page = (location.pathname.split('/').pop() || '').replace('.html', '');
+        var src = OFFICIAL[page];
+        if (src) {
+            var q = document.createElement('p'); q.style.margin = '8px 0 0';
+            var parts = t[2].split('{lenke}');
+            var a = document.createElement('a'); a.href = src[0]; a.rel = 'noopener'; a.textContent = src[1][lang] || src[1].nb;
+            q.appendChild(document.createTextNode(parts[0])); q.appendChild(a); q.appendChild(document.createTextNode(parts[1] || ''));
+            box.appendChild(q);
+        }
+        var anchor = document.querySelector('.calc-box .calc-btn') || results;
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }
+
+    function stop(reason) {
+        state.ok = false;
+        state.reason = reason;
+        if (typeof console !== 'undefined') console.error('KalkKontroll: ' + reason);
+        showPause();
+        throw new Error('KalkKontroll: ' + reason);
+    }
+
+    function isNum(v) { return typeof v === 'number' && isFinite(v); }
+    function near(a, b, tol) { return Math.abs(a - b) <= (tol === undefined ? 0.01 : tol); }
+    function allNums(r, keys) {
+        for (var i = 0; i < keys.length; i++) if (!isNum(r[keys[i]]) || r[keys[i]] < -0.005) return keys[i];
+        return null;
+    }
+
+    // Regler som alltid skal holde for hvert svar
+    var RULES = {
+        skatt: function (r) {
+            var bad = allNums(r, ['brutto', 'minstefradrag', 'personfradrag', 'alminnelig', 'skattAlminnelig', 'trinnskatt', 'trygdeavgift', 'total', 'nettoMaaned']);
+            if (bad) return 'skatt: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.total, r.skattAlminnelig + r.trinnskatt + r.trygdeavgift)) return 'skatt: delene summerer ikke til total skatt';
+            if (!near(r.netto, r.brutto - r.total)) return 'skatt: netto er ikke brutto minus skatt';
+            if (r.total > r.brutto + 0.01) return 'skatt: skatten er større enn inntekten';
+            if (r.alminnelig > r.brutto + 0.01) return 'skatt: alminnelig inntekt er større enn bruttoinntekten';
+            return null;
+        },
+        feriepenger: function (r) {
+            var bad = allNums(r, ['grunnlag', 'base', 'bonus', 'total']);
+            if (bad) return 'feriepenger: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.total, r.base + r.bonus)) return 'feriepenger: delene summerer ikke til totalen';
+            if (r.bonus > MAX_6G * 0.023 + 0.01) return 'feriepenger: tillegget over 60 er større enn 2,3 % av 6G';
+            return null;
+        },
+        sykepenger: function (r, a) {
+            var bad = allNums(r, ['aarslonn', 'grunnlag', 'dagsats', 'arbeidsgiver', 'nav', 'total']);
+            if (bad) return 'sykepenger: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.total, r.arbeidsgiver + r.nav)) return 'sykepenger: arbeidsgiver og NAV summerer ikke til totalen';
+            if (r.grunnlag > MAX_6G + 0.01) return 'sykepenger: grunnlaget er over 6G';
+            if (r.arbeidsgiverDager + r.navDager > a[1]) return 'sykepenger: flere betalte dager enn sykedager';
+            return null;
+        },
+        overtid: function (r) {
+            var bad = allNums(r, ['timelonn', 'tillegg', 'medTillegg', 'total']);
+            if (bad) return 'overtid: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.medTillegg, r.timelonn + r.tillegg)) return 'overtid: timelønn med tillegg stemmer ikke';
+            if (!near(r.total, r.medTillegg * r.timer)) return 'overtid: totalen er ikke timelønn med tillegg ganger timer';
+            return null;
+        },
+        bruttoFraNetto: function (b, a) {
+            if (!isNum(b)) return 'brutto fra netto: ikke et gyldig beløp';
+            if (raw.skatt(b, 0, a[1]).netto < a[0] - 1 || raw.skatt(b - 1, 0, a[1]).netto >= a[0]) return 'brutto fra netto: bruttolønna gir ikke ønsket nettolønn';
+            return null;
+        }
+    };
+
+    function selfTest() {
+        if (state.checked) return;
+        state.checked = true;
+        if (!FASIT || !FASIT.length) stop('fasiten mangler');
+        for (var i = 0; i < FASIT.length; i++) {
+            var c = FASIT[i], r = raw[c.f].apply(null, c.a);
+            for (var k in c.e) {
+                if (!isNum(r[k]) || Math.abs(Math.round(r[k]) - c.e[k]) > 1) {
+                    stop('fasit: ' + c.f + '(' + c.a.join(', ') + ').' + k + ' ga ' + Math.round(r[k]) + ', fasit ' + c.e[k]);
+                }
+            }
+        }
+    }
+
+    function guarded(name) {
+        return function () {
+            if (!state.ok) stop(state.reason);
+            selfTest();
+            var a = Array.prototype.slice.call(arguments);
+            var r = raw[name].apply(null, a);
+            var problem = RULES[name](r, a);
+            if (problem) stop(problem);
+            return r;
+        };
+    }
+
     global.KalkCore = {
         TAX_RATES_BY_YEAR: TAX_RATES_BY_YEAR,
         DEFAULT_TAX_YEAR: DEFAULT_TAX_YEAR,
@@ -192,10 +364,11 @@
         rates: rates,
         trinnskatt: trinnskatt,
         trygdeavgift: trygdeavgift,
-        skatt: skatt,
-        bruttoFraNetto: bruttoFraNetto,
-        feriepenger: feriepenger,
-        sykepenger: sykepenger,
-        overtid: overtid
+        skatt: guarded('skatt'),
+        bruttoFraNetto: guarded('bruttoFraNetto'),
+        feriepenger: guarded('feriepenger'),
+        sykepenger: guarded('sykepenger'),
+        overtid: guarded('overtid'),
+        kontroll: state
     };
 })(typeof window !== 'undefined' ? window : globalThis);
