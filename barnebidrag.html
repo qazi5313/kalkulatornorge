@@ -4,8 +4,8 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barnebidrag Kalkulator 2026 – Beregn barnebidrag</title>
-    <meta name="description" content="Gratis barnebidragskalkulator for 2026. Beregn estimert barnebidrag basert på inntekt, samvær og barnets alder. Se NAVs retningslinjer og satser.">
+    <title>Barnebidrag kalkulator – beregn barnebidrag etter NAVs satser</title>
+    <meta name="description" content="Beregn barnebidrag etter NAVs satser fra 1. juli 2026: underholdskostnad, fordeling etter inntekt, bidragsevne, 25 %-grensen og samværsfradrag.">
     <meta name="keywords" content="barnebidrag, barnebidrag kalkulator, NAV barnebidrag, beregne barnebidrag, underholdsbidrag, samværsfradrag">
     <link rel="canonical" href="https://kalkulatornorge.no/barnebidrag.html">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,11 +22,11 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-    <meta property="og:title" content="Barnebidrag Kalkulator 2026 | Kalkulatornorge.no">
+    <meta property="og:title" content="Barnebidrag kalkulator | Kalkulatornorge.no">
     <meta property="og:description" content="Beregn estimert barnebidrag basert på inntekt, samvær og barnets alder.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/barnebidrag.html">
@@ -35,27 +35,14 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Hvor mye er vanlig barnebidrag i Norge?", "acceptedAnswer": {"@type": "Answer", "text": "Barnebidrag varierer mye basert på inntekt, barnets alder og samværsordning. Fra 1. juli 2026 er underholdskostnaden etter fradrag for barnetrygd 7 669 kr (0-5 år) til 11 563 kr (15 år og eldre) per måned. Den fordeles mellom foreldrene etter inntekt, og samværsfradrag trekkes fra."}},
-        {"@type": "Question", "name": "Til hvilken alder betales barnebidrag?", "acceptedAnswer": {"@type": "Answer", "text": "Barnebidrag betales normalt til barnet fyller 18 år. Hvis barnet går på videregående skole, kan bidraget forlenges til fullført utdanning, vanligvis til 19-20 år."}},
-        {"@type": "Question", "name": "Er barnebidrag skattefritt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, barnebidrag er skattefritt for mottakeren og ikke fradragsberettiget for den som betaler. Dette gjelder uansett om bidraget er privat avtalt eller fastsatt av NAV."}}
+        {"@type": "Question", "name": "Hvordan beregner NAV barnebidrag?", "acceptedAnswer": {"@type": "Answer", "text": "NAV tar utgangspunkt i underholdskostnaden for barnet, minus barnetrygd. Den fordeles mellom foreldrene etter inntekt. Bidraget kan ikke være høyere enn 5/6 av underholdskostnaden, 25 % av inntekten til den som betaler eller det den som betaler har råd til etter NAVs satser (bidragsevne). Til slutt trekkes samværsfradraget fra."}},
+        {"@type": "Question", "name": "Til hvilken alder betales barnebidrag?", "acceptedAnswer": {"@type": "Answer", "text": "Plikten til å betale barnebidrag varer til og med måneden barnet fyller 18 år. Etter det kan barnet ha rett til bidrag så lenge det går på videregående skole."}}
       ]
     }
     </script>
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-table tr.deduction td { color: var(--color-success); }
-        .results-table tr.deduction td:last-child { color: var(--color-success); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; color: white; }
-        .total-label { font-size: 0.85rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; }
-        .total-sub { font-size: 0.8rem; opacity: 0.7; margin-top: 4px; }
-        @media (max-width: 480px) {
-            .results-total { grid-template-columns: 1fr; }
-            .total-value { font-size: 1.5rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -95,21 +82,6 @@
         .dropdown-item.active { background: var(--color-primary-light); color: var(--color-primary); font-weight: 600; }
         .dropdown-item-icon svg { width: 16px; height: 16px; }
         .section-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--color-text); margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
-        .feature-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-top: 24px; }
-        .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-        .savings-card { background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2); border-radius: 10px; padding: 16px; text-align: center; }
-        .savings-amount { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
-        .bigmac-section { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 12px; padding: 20px; margin-top: 16px; text-align: center; }
-        .bigmac-icon { font-size: 3rem; margin-bottom: 8px; }
-        .bigmac-text { font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 8px; }
-        .bigmac-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-warning-text); }
-        .bigmac-sub { font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 6px; }
-        .regional-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-        .regional-card { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px; }
-        @media (max-width: 600px) {
-            .savings-grid { grid-template-columns: 1fr; }
-            .regional-grid { grid-template-columns: 1fr; }
-        }
     </style>
 </head>
 <body class="calc-page">
@@ -162,80 +134,94 @@
         
         <div class="calc-header">
             <div class="calc-icon"><svg viewBox="0 0 16 18" fill="none"><path d="M1.5 15C2.32843 15 3 15.6716 3 16.5C3 17.3284 2.32843 18 1.5 18C0.671573 18 0 17.3284 0 16.5C0 15.6716 0.671573 15 1.5 15ZM12.5 15C13.3284 15 14 15.6716 14 16.5C14 17.3284 13.3284 18 12.5 18C11.6716 18 11 17.3284 11 16.5C11 15.6716 11.6716 15 12.5 15ZM16 6H14V14H0V7H12.5V4.5H16V6ZM8.5 6H0.5C0.5 2.68629 3.18629 0 6.5 0H8.5V6Z" fill="#C4533A"/></svg></div>
-            <h1>Barnebidrag Kalkulator</h1>
-            <p>Beregn estimert barnebidrag basert på NAVs retningslinjer</p>
+            <h1>Barnebidrag kalkulator</h1>
+            <p>Anslag på barnebidrag etter NAVs regler og satser fra 1. juli 2026</p>
         </div>
         
         <div class="calc-box">
             <div class="section-title">Om barnet</div>
-            
-            <div class="form-group">
-                <label class="form-label" for="childAge">Barnets aldersgruppe</label>
-                <select class="form-select" id="childAge">
-                    <option value="0-5">0-5 år</option>
-                    <option value="6-10" selected>6-10 år</option>
-                    <option value="11-14">11-14 år</option>
-                    <option value="15-18">15-18 år</option>
-                </select>
-                <span class="form-hint">Underholdskostnaden varierer med alder</span>
-            </div>
-            
-            <div class="section-title">Foreldrenes inntekt</div>
-            
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label" for="payerIncome">Bidragspliktiges bruttoinntekt</label>
-                    <input type="number" class="form-input" id="payerIncome" placeholder="f.eks. 600000" value="600000" min="0">
-                    <span class="form-hint">Den som skal betale bidrag</span>
+                    <label class="form-label" for="childAge">Barnets alder</label>
+                    <select class="form-select" id="childAge">
+                        <option value="0-5">0–5 år</option>
+                        <option value="6-10" selected>6–10 år</option>
+                        <option value="11-14">11–14 år</option>
+                        <option value="15-18">15–18 år</option>
+                    </select>
+                    <span class="form-hint">Underholdskostnaden øker med alderen</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="receiverIncome">Bidragsmottakers bruttoinntekt</label>
-                    <input type="number" class="form-input" id="receiverIncome" placeholder="f.eks. 400000" value="400000" min="0">
-                    <span class="form-hint">Den barnet bor fast hos</span>
+                    <label class="form-label" for="custody">Samvær med den som betaler</label>
+                    <select class="form-select" id="custody">
+                        <option value="0">Mindre enn 2 netter i måneden</option>
+                        <option value="1">Klasse 1: 2–3 netter i måneden</option>
+                        <option value="2" selected>Klasse 2: 4–8 netter i måneden</option>
+                        <option value="3">Klasse 3: 9–13 netter i måneden</option>
+                        <option value="4">Klasse 4: 14–15 netter i måneden</option>
+                    </select>
+                    <span class="form-hint">Snitt per måned over året</span>
                 </div>
             </div>
-            
-            <div class="section-title">Samværsordning</div>
-            
-            <div class="form-group">
-                <label class="form-label" for="custody">Samværsklasse (bidragspliktiges samvær)</label>
-                <select class="form-select" id="custody">
-                    <option value="0">Ingen fast samvær (0-1 dag/mnd)</option>
-                    <option value="1">Klasse 1 (2-3 dager/mnd)</option>
-                    <option value="2" selected>Klasse 2 (4-8 dager/mnd)</option>
-                    <option value="3">Klasse 3 (9-13 dager/mnd)</option>
-                    <option value="4">Klasse 4 (14-15 dager/mnd — nesten delt)</option>
-                </select>
-                <span class="form-hint">Hvor mye samvær har bidragspliktige med barnet?</span>
+            <div class="section-title">Den som betaler (bidragspliktig)</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="payerIncome">Inntekt per år (kr)</label>
+                    <input type="number" class="form-input" id="payerIncome" placeholder="f.eks. 600000" value="600000" min="0" step="10000">
+                    <span class="form-hint">Personinntekt, altså lønn, næringsinntekt og trygd før skatt</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="payerHousehold">Bor sammen med</label>
+                    <select class="form-select" id="payerHousehold">
+                        <option value="enslig">Bor alene</option>
+                        <option value="samboer">Ektefelle eller samboer</option>
+                    </select>
+                    <span class="form-hint">Påvirker hvor mye NAV setter av til egne utgifter</span>
+                </div>
             </div>
-            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="payerKids">Egne barn som bor fast hos den som betaler</label>
+                    <input type="number" class="form-input" id="payerKids" value="0" min="0" max="10" step="1">
+                    <span class="form-hint">Ikke barnet det betales bidrag for</span>
+                </div>
+                <div class="form-group"></div>
+            </div>
+            <div class="section-title">Den barnet bor hos (bidragsmottaker)</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="receiverIncome">Inntekt per år (kr)</label>
+                    <input type="number" class="form-input" id="receiverIncome" placeholder="f.eks. 400000" value="400000" min="0" step="10000">
+                    <span class="form-hint">Personinntekt før skatt</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="display:flex; gap:8px; align-items:center; margin-top:34px;">
+                        <input type="checkbox" id="extendedBenefit" style="width:18px; height:18px;">
+                        Får utvidet barnetrygd
+                    </label>
+                    <span class="form-hint">Den regnes med i inntekten (30 864 kr i året)</span>
+                </div>
+            </div>
             <button class="calc-btn" onclick="calculate()">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
                 Beregn barnebidrag
             </button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Beregning</th><th>Beløp</th></tr></thead>
-                    <tbody>
-                        <tr><td>Underholdskostnad (<span id="ageLabel">6-10 år</span>)</td><td id="resultCost">0 kr/mnd</td></tr>
-                        <tr class="deduction"><td>− Ordinær barnetrygd</td><td id="resultBarnetrygd">−2 012 kr</td></tr>
-                        <tr><td>= Netto underholdskostnad</td><td id="resultNetCost">0 kr/mnd</td></tr>
-                        <tr><td>Bidragspliktiges andel (<span id="shareLabel">60%</span>)</td><td id="resultShare">0 kr</td></tr>
-                        <tr class="deduction"><td>− Samværsfradrag (<span id="custodyLabel">klasse 2</span>)</td><td id="resultCustody">0 kr</td></tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-block">
-                        <div class="total-label">Estimert månedlig bidrag</div>
-                        <div class="total-value" id="resultMonthly">0 kr</div>
-                        <div class="total-sub">per måned</div>
-                    </div>
-                    <div class="total-block">
-                        <div class="total-label">Estimert årlig bidrag</div>
-                        <div class="total-value" id="resultYearly">0 kr</div>
-                        <div class="total-sub">per år</div>
-                    </div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Barnebidrag per måned</p>
+                    <p class="kr-big" id="resultMonthly">0 kr</p>
+                    <p class="kr-sub">Det er <b id="resultYearly">0 kr</b> i året.</p>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span>Underholdskostnad<small id="kBbAlder"></small></span><b id="resultCost">0 kr</b></li>
+                        <li><span class="dot kr-cn"></span><span>Barnetrygd trekkes fra</span><b id="resultBarnetrygd">0 kr</b></li>
+                        <li><span class="dot kr-c1"></span><span>Underholdskostnad etter barnetrygd</span><b id="resultNetCost">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Andel for den som betaler<small id="kBbAndel"></small></span><b id="resultShare">0 kr</b></li>
+                        <li id="rowLimit" hidden><span class="dot kr-c4"></span><span id="kBbGrense">Begrenset</span><b id="resultLimited">0 kr</b></li>
+                        <li><span class="dot kr-cn"></span><span>Samværsfradrag<small id="kBbSamvaer"></small></span><b id="resultCustody">0 kr</b></li>
+                        <li class="sum"><span></span><span>Barnebidrag</span><b id="kBbTotal">0 kr</b></li>
+                    </ul>
+                    <p class="kr-note" id="kBbNote"></p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -255,116 +241,40 @@
         </div>
 
         
-        <!-- NEW: Pie Chart Section -->
-        <div id="pie-chart-section" class="feature-section" style="display: none;">
-            <div class="feature-title">📊 Underholdskostnad fordeling</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Slik fordeles underholdskostnaden mellom foreldrene:
-            </p>
-            <div style="max-width: 350px; margin: 0 auto;">
-                <canvas id="bidragPieChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- NEW: Custody Comparison Chart -->
-        <div id="custody-comparison-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🏠 Samværsfradrag sammenligning</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Månedlig bidrag for ulike samværsklasser:
-            </p>
-            <div style="max-width: 600px; margin: 0 auto;">
-                <canvas id="custodyComparisonChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- NEW: 6 Base Features -->
-        
-        <div id="savings-section" class="feature-section" style="display: none;">
-            <div class="feature-title">💰 Hva betyr dette for deg?</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Sammenlign månedlig bidrag med ulik samværsordning:</p>
-            <div class="savings-grid">
-                <div class="savings-card">
-                    <div class="savings-label">Klasse 1 (2-3 dager)</div>
-                    <div class="savings-amount" id="savingsClass1">-</div>
-                    <div class="savings-sub">per måned</div>
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
                 </div>
-                <div class="savings-card">
-                    <div class="savings-label">Klasse 2 (4-8 dager)</div>
-                    <div class="savings-amount" id="savingsClass2">-</div>
-                    <div class="savings-sub">per måned</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">Klasse 3 (9-13 dager)</div>
-                    <div class="savings-amount" id="savingsClass3">-</div>
-                    <div class="savings-sub">per måned</div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
                 </div>
             </div>
-        </div>
-        
-        <div id="bigmac-section" class="bigmac-section" style="display: none;">
-            <div class="bigmac-icon">🍔</div>
-            <div class="bigmac-text">Årlig barnebidrag tilsvarer</div>
-            <div class="bigmac-value" id="bigmacCount">-</div>
-            <div class="bigmac-sub" id="bigmacSub">Big Mac-måltider</div>
-        </div>
-        
-        <div id="regional-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🗺️ Regionalt perspektiv</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Samme bidragsbeløp har ulik kjøpekraft i Norge:</p>
-            <div class="regional-grid">
-                <div class="regional-card">
-                    <div class="regional-city">Oslo</div>
-                    <div class="regional-amount" id="regionalOslo">-</div>
-                    <div class="regional-note">Høyeste levekostnader</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Bergen</div>
-                    <div class="regional-amount" id="regionalBergen">-</div>
-                    <div class="regional-note">25% lavere kostnader</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Trondheim</div>
-                    <div class="regional-amount" id="regionalTrondheim">-</div>
-                    <div class="regional-note">22% lavere kostnader</div>
-                </div>
-                <div class="regional-card">
-                    <div class="regional-city">Småbyer</div>
-                    <div class="regional-amount" id="regionalSmabyer">-</div>
-                    <div class="regional-note">30% lavere kostnader</div>
-                </div>
-            </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
 
-        <div id="action-buttons-section" class="share-bar" style="display: none;">
-            <h3 class="share-bar-title">Del og lagre</h3>
-            <div class="share-bar-actions">
-                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Last ned PDF</button>
-                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send på e-post</button>
-            </div>
-            <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-            <div class="share-bar-social">
-                <button type="button" class="share-btn" onclick="shareToX()">X</button>
-                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                <button type="button" class="share-btn" onclick="copyToClipboard()">Kopier</button>
-            </div>
-        </div>
-        
         <div class="callout warning">
             <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div class="callout-content">
                 <div class="callout-title">Vår kalkulator gir kun et estimat!</div>
-                <p class="callout-text">NAVs faktiske beregning tar hensyn til mange flere faktorer. For nøyaktig beregning, bruk <a href="https://www.nav.no/barnebidrag/kalkulator" target="_blank" rel="noopener">NAVs offisielle barnebidragskalkulator</a>.</p>
+                <p class="callout-text">NAVs faktiske beregning tar hensyn til mange flere faktorer. For nøyaktig beregning, bruk <a href="https://www.nav.no/barnebidrag/tjenester/" target="_blank" rel="noopener">NAVs offisielle barnebidragskalkulator</a>.</p>
             </div>
         </div>
         
         <div class="info-box">
-            <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
-            <p>1. NAV fastsetter <strong>underholdskostnaden</strong> basert på barnets alder</p>
-            <p>2. Ordinær <strong>barnetrygd</strong> (2 012 kr/mnd fra 1. februar 2026) trekkes fra</p>
-            <p>3. Kostnaden <strong>fordeles mellom foreldrene</strong> etter inntekt</p>
-            <p>4. Bidraget begrenses til <strong>5/6 av underholdskostnaden</strong> og <strong>25 % av bruttoinntekten</strong>, og deretter trekkes <strong>samværsfradraget</strong> fra</p>
-                <p>Kalkulatoren tar ikke med tilsynsutgifter (barnehage/SFO) eller NAVs kontroll av bidragsevne.</p>
+            <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Slik regner kalkulatoren</h3></div>
+            <p>1. <strong>Underholdskostnaden</strong> er NAVs sats for forbruk og bolig for barnets alder, minus ordinær barnetrygd.</p>
+            <p>2. Den <strong>fordeles mellom foreldrene</strong> etter hvor stor del av den samlede inntekten hver av dem har.</p>
+            <p>3. Bidraget kan ikke bli høyere enn <strong>5/6 av underholdskostnaden</strong>, <strong>25 % av inntekten</strong> til den som betaler, eller det den som betaler har råd til etter NAVs satser for skatt, eget underhold, bolig og egne barn (<strong>bidragsevne</strong>).</p>
+            <p>4. Til slutt trekkes <strong>samværsfradraget</strong> fra.</p>
+            <p>Ikke med: utgifter til barnehage og SFO, barnets egen inntekt, delt bosted, kapitalinntekt og barnetillegg i trygd. Da kan NAV komme til et annet beløp.</p>
         </div>
         
         <div class="seo-content">
@@ -381,7 +291,7 @@
                     <tr><td><strong>15-18 år</strong></td><td><span class="rate-badge">13 575 kr</span></td><td>162 900 kr</td></tr>
                 </tbody>
             </table>
-            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Forbruksutgifter + boutgifter (3 811 kr) etter NAVs satser fra 1. juli 2026, før barnetrygd og tilsynsutgifter. Satsene justeres 1. juli hvert år.</p>
+            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Forbruksutgifter pluss boutgifter (3 811 kr) etter NAVs satser fra 1. juli 2026. Ordinær barnetrygd (2 012 kr) trekkes fra før kostnaden fordeles. Utgifter til barnehage og SFO kommer i tillegg. Satsene endres 1. juli hvert år.</p>
             
             <h2>🏠 Samværsfradrag</h2>
             <table class="info-table">
@@ -398,7 +308,7 @@
                 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <div class="callout-content">
                     <div class="callout-title">Maksgrenser for bidrag</div>
-                    <p class="callout-text">Den bidragspliktige skal ikke betale mer enn <strong>83,3%</strong> (5/6) av underholdskostnaden, eller <strong>25%</strong> av egen bruttoinntekt. Dette sikrer midler til eget livsopphold.</p>
+                    <p class="callout-text">Bidraget kan ikke være høyere enn <strong>5/6</strong> av underholdskostnaden eller <strong>25 %</strong> av inntekten til den som betaler. I tillegg skal den som betaler ha igjen nok til skatt, eget underhold, bolig og egne barn etter NAVs satser (bidragsevne).</p>
                 </div>
             </div>
             
@@ -407,19 +317,19 @@
                 <button class="collapsible-header" aria-expanded="true"><span class="collapsible-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Privat avtale vs. NAV-fastsettelse</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <div class="collapsible-content">
                     <p><strong>Privat avtale:</strong> Dere avtaler selv, gratis, høy fleksibilitet, enkelt å endre, innkreving selv eller via Skatteetaten.</p>
-                    <p><strong>NAV-fastsettelse:</strong> NAV beregner, gebyr 1 345 kr per forelder, følger regelverk, søknad til NAV for endring, innkreving via Skatteetaten.</p>
+                    <p><strong>NAV-fastsettelse:</strong> NAV beregner etter faste regler og tar et gebyr fra begge foreldrene. Endring må søkes hos NAV, og Skatteetaten kan kreve inn bidraget.</p>
                 </div>
             </div>
             
             <h2>❓ Ofte stilte spørsmål</h2>
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Til hvilken alder betales barnebidrag?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-                <div class="collapsible-content"><p>Barnebidrag betales normalt til barnet fyller <strong>18 år</strong>. Hvis barnet går på videregående skole, kan bidraget forlenges til fullført utdanning, vanligvis til 19-20 år. Da betales bidraget direkte til ungdommen.</p></div>
+                <div class="collapsible-content"><p>Plikten til å betale barnebidrag varer til og med måneden barnet fyller <strong>18 år</strong>. Etter det kan barnet selv ha rett til bidrag så lenge det går på videregående skole.</p></div>
             </div>
             
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Må jeg betale barnebidrag ved delt bosted (50/50)?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-                <div class="collapsible-content"><p>Ved delt bosted kan det fortsatt bli barnebidrag hvis det er stor inntektsforskjell mellom foreldrene. Den med høyest inntekt betaler da bidrag til den andre for å utjevne barnets levestandard.</p></div>
+                <div class="collapsible-content"><p>Ved avtalt delt bosted regner NAV med at foreldrene har like store utgifter til barnet. Det kan likevel bli bidrag når inntektene er ulike. Denne kalkulatoren regner ikke delt bosted, så bruk NAVs kalkulator for det.</p></div>
             </div>
             
             <div class="collapsible" onclick="toggleCollapsible(this)">
@@ -439,10 +349,12 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Sist oppdatert desember 2026</span>
                 </div>
                 <ul>
-                <li><a href="https://www.nav.no/barnebidrag/kalkulator" target="_blank" rel="noopener">NAV: Barnebidragskalkulator</a> – NAVs egen beregning og regler</li>
+                <li><a href="https://lovdata.no/dokument/SF/forskrift/2003-01-15-123" target="_blank" rel="noopener">Lovdata: Forskrift om fastsetjing og endring av fostringstilskot</a> – reglene for beregningen (§§ 2–9)</li>
+                <li><a href="https://lovdata.no/nav/rundskriv/v1-55-02" target="_blank" rel="noopener">NAV: Sjabloner og andre satser for barnebidrag (V1-55-02)</a> – satsene fra 1. juli 2026</li>
+                <li><a href="https://www.nav.no/barnebidrag" target="_blank" rel="noopener">NAV: Barnebidrag</a> – 25 %-grensen, gebyr og bidragskalkulatoren</li>
                 </ul>
                 <p class="sources-box-footer">Kalkulatornorge.no er ikke tilknyttet Skatteetaten, NAV eller andre offentlige etater, og resultatene er estimater. Fant du en feil? <a href="kontakt.html">Gi beskjed</a> · <a href="om-oss.html">Slik lages kalkulatorene</a></p>
             </section>
@@ -455,7 +367,7 @@
                 <a href="feriepenger.html" class="related-card"><div class="related-card-icon"><svg viewBox="0 0 19 19" fill="none"><path d="M17.9289 14.0716C19.0376 11.6942 19.1564 8.97359 18.2593 6.50849C17.3619 4.04339 15.5223 2.03542 13.1446 0.926754C10.7671 -0.181914 8.04655 -0.300484 5.58145 0.596641C3.11635 1.49377 1.10862 3.33366 -4.65976e-05 5.7111L8.22404 9.54616L4.94851 16.5705L0.0622568 16.5705L0.0622566 18.5488L17.8666 18.5488L17.8666 16.5705L7.13107 16.5705L10.0168 10.3822L17.9289 14.0716Z" fill="#C4533A"/></svg></div><div class="related-card-text"><h4>Feriepenger</h4><p>Beregn feriepenger</p></div></a>
             </div>
             
-            <div class="disclaimer"><p><strong>Viktig:</strong> Denne kalkulatoren gir kun et forenklet estimat. NAVs beregning tar hensyn til flere faktorer. For nøyaktig beregning, bruk <a href="https://www.nav.no/barnebidrag/kalkulator" target="_blank" rel="noopener">NAVs offisielle kalkulator</a>.</p></div>
+            <div class="disclaimer"><p><strong>Viktig:</strong> Denne kalkulatoren gir kun et forenklet estimat. NAVs beregning tar hensyn til flere faktorer. For nøyaktig beregning, bruk <a href="https://www.nav.no/barnebidrag/tjenester/" target="_blank" rel="noopener">NAVs offisielle kalkulator</a>.</p></div>
         </div>
         <!-- AD UNIT 2 GOES HERE -->
             <div class="ad-container">
@@ -487,142 +399,49 @@
         </div>
     </footer>
     
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="js/share.js?v=20261223c" defer></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
-        // NAVs sjablonger fra 1. juli 2026 (forskrift om fastsetjing og endring av fostringstilskot, vedlegg)
-        const FORBRUKSUTGIFTER = { '0-5': 5870, '6-10': 7523, '11-14': 8789, '15-18': 9764 };
-        const BOUTGIFTER = 3811;
-
-        // Underholdskostnad før barnetrygd = forbruksutgifter + boutgifter (uten tilsynsutgifter)
-        const maintenanceCost = {
-            '0-5': FORBRUKSUTGIFTER['0-5'] + BOUTGIFTER,
-            '6-10': FORBRUKSUTGIFTER['6-10'] + BOUTGIFTER,
-            '11-14': FORBRUKSUTGIFTER['11-14'] + BOUTGIFTER,
-            '15-18': FORBRUKSUTGIFTER['15-18'] + BOUTGIFTER
-        };
-        
-        // Ordinær barnetrygd fra 1. februar 2026 (NAV)
-        const barnetrygd = 2012;
-        
-        // Samværsfradrag per klasse og barnets alder, fra 1. juli 2026 (NAV-sjablong)
-        const SAMVAERSFRADRAG = {
-            '0-5':   { '0': 0, '1': 386, '2': 1277, '3': 3249, '4': 4078 },
-            '6-10':  { '0': 0, '1': 510, '2': 1690, '3': 3825, '4': 4801 },
-            '11-14': { '0': 0, '1': 627, '2': 2078, '3': 4366, '4': 5481 },
-            '15-18': { '0': 0, '1': 696, '2': 2306, '3': 4684, '4': 5880 }
-        };
-        let custodyDeduction = SAMVAERSFRADRAG['6-10'];
-        
-        const custodyLabels = {
-            '0': 'ingen samvær',
-            '1': 'klasse 1',
-            '2': 'klasse 2',
-            '3': 'klasse 3',
-            '4': 'klasse 4'
-        };
-        
-        const BIGMAC_PRICE = 125;
-        const REGIONAL_FACTORS = {
-            oslo: 1.00,
-            bergen: 0.75,
-            trondheim: 0.78,
-            smabyer: 0.70
-        };
-
-        function formatNumber(num) {
-            return Math.round(num).toLocaleString('nb-NO');
+        // Sjablongene og regnestykket ligger i js/kalk-core.js (KalkCore.barnebidrag), med kontroll mot fasiten.
+        function kr(num) {
+            return Math.round(num).toLocaleString('nb-NO') + '\u00a0kr';
         }
-
         function calculate() {
-            const childAge = document.getElementById('childAge').value;
             const payerIncome = parseFloat(document.getElementById('payerIncome').value) || 0;
             const receiverIncome = parseFloat(document.getElementById('receiverIncome').value) || 0;
-            const custody = document.getElementById('custody').value;
-            
             if (payerIncome <= 0) {
-                alert('Vennligst oppgi bidragspliktiges inntekt');
+                alert('Skriv inn inntekten til den som skal betale');
                 return;
             }
-            
-            // Get maintenance cost for age group
-            const cost = maintenanceCost[childAge];
-            custodyDeduction = SAMVAERSFRADRAG[childAge];
-            
-            // Calculate net cost after barnetrygd
-            const netCost = cost - barnetrygd;
-            
-            // Calculate income shares
-            const totalIncome = payerIncome + receiverIncome;
-            const payerShare = totalIncome > 0 ? payerIncome / totalIncome : 0.5;
-            const payerSharePercent = Math.round(payerShare * 100);
-            
-            // Calculate payer's share of cost
-            const payerCostShare = netCost * payerShare;
-            
-            // Apply custody deduction
-            const deduction = custodyDeduction[custody];
-            
-            // Maksgrenser (gjelder før samværsfradrag):
-            // maks 5/6 av underholdskostnaden (etter barnetrygd), og maks 25 % av bidragspliktiges bruttoinntekt
-            const maxFromCost = netCost * (5/6);
-            const maxFromIncome = (payerIncome / 12) * 0.25;
-            const effectiveMax = Math.min(maxFromCost, maxFromIncome);
-            const bidragBeforeCustody = Math.min(payerCostShare, effectiveMax);
-            
-            // Samværsfradrag trekkes fra til slutt, og bidraget kan ikke bli negativt
-            const monthlyContribution = Math.max(0, bidragBeforeCustody - deduction);
-            
-            // Update labels
-            document.getElementById('ageLabel').textContent = childAge + ' år';
-            document.getElementById('shareLabel').textContent = payerSharePercent + '%';
-            document.getElementById('custodyLabel').textContent = custodyLabels[custody];
-            
-            // Update results
-            document.getElementById('resultCost').textContent = formatNumber(cost) + ' kr/mnd';
-            document.getElementById('resultBarnetrygd').textContent = '−' + formatNumber(barnetrygd) + ' kr';
-            document.getElementById('resultNetCost').textContent = formatNumber(netCost) + ' kr/mnd';
-            document.getElementById('resultShare').textContent = formatNumber(payerCostShare) + ' kr';
-            document.getElementById('resultCustody').textContent = '−' + formatNumber(deduction) + ' kr';
-            
-            document.getElementById('resultMonthly').textContent = formatNumber(monthlyContribution) + ' kr';
-            document.getElementById('resultYearly').textContent = formatNumber(monthlyContribution * 12) + ' kr';
-            
-            // Show results
+            const alder = document.getElementById('childAge').value;
+            const samvaer = Number(document.getElementById('custody').value);
+            const r = KalkCore.barnebidrag({
+                alder: alder, bpInntekt: payerIncome, bmInntekt: receiverIncome, samvaer: samvaer,
+                bpSamboer: document.getElementById('payerHousehold').value === 'samboer',
+                egneBarn: Math.max(0, Math.floor(parseFloat(document.getElementById('payerKids').value) || 0)),
+                utvidet: document.getElementById('extendedBenefit').checked
+            });
+            document.getElementById('resultMonthly').textContent = kr(r.bidrag);
+            document.getElementById('kBbTotal').textContent = kr(r.bidrag);
+            document.getElementById('resultYearly').textContent = kr(r.aar);
+            document.getElementById('resultCost').textContent = kr(r.foer);
+            document.getElementById('kBbAlder').textContent = 'Barn ' + alder.replace('-', '–') + ' år, uten barnehage og SFO';
+            document.getElementById('resultBarnetrygd').textContent = '−' + kr(r.barnetrygd);
+            document.getElementById('resultNetCost').textContent = kr(r.u);
+            document.getElementById('kBbAndel').textContent = Math.round(r.andel * 100) + ' % av foreldrenes samlede inntekt';
+            document.getElementById('resultShare').textContent = kr(r.andelsbelop);
+            const grenser = { evne: 'Begrenset av bidragsevnen', '25': 'Begrenset til 25 % av inntekten', '56': 'Begrenset til 5/6 av underholdskostnaden' };
+            document.getElementById('rowLimit').hidden = r.grense === 'andel';
+            document.getElementById('kBbGrense').textContent = grenser[r.grense] || '';
+            document.getElementById('resultLimited').textContent = kr(r.foerSamvaer);
+            document.getElementById('resultCustody').textContent = (r.samvaer > 0 ? '−' : '') + kr(r.samvaer);
+            document.getElementById('kBbSamvaer').textContent = samvaer === 0 ? 'Ikke samvær etter klassene' : 'Samværsklasse ' + samvaer;
+            document.getElementById('kBbNote').textContent = r.grense === 'evne' && r.foerSamvaer <= 0
+                ? 'Etter NAVs satser har den som betaler ikke bidragsevne. Da blir det ikke fastsatt bidrag, men den barnet bor hos kan søke bidragsforskudd fra NAV.'
+                : 'Et anslag etter NAVs satser fra ' + KalkCore.BARNEBIDRAG.gjelderFra + '. NAV kan komme til et annet beløp, blant annet ved barnetilsyn, delt bosted eller inntekt som ikke er lønn.';
             document.getElementById('results').style.display = 'block';
-            
-            // Show all feature sections
-            document.getElementById('pie-chart-section').style.display = 'block';
-            document.getElementById('custody-comparison-section').style.display = 'block';
             document.getElementById('action-buttons-section').style.display = 'block';
-            document.getElementById('savings-section').style.display = 'block';
-            document.getElementById('bigmac-section').style.display = 'block';
-            document.getElementById('regional-section').style.display = 'block';
-            
-            // Create charts
-            createBidragPieChart(cost, payerCostShare, netCost - payerCostShare);
-            createCustodyComparisonChart(netCost, payerShare, childAge, effectiveMax);
-            
-            // Populate savings scenarios
-            const class1Bidrag = Math.max(0, bidragBeforeCustody - custodyDeduction['1']);
-            const class2Bidrag = Math.max(0, bidragBeforeCustody - custodyDeduction['2']);
-            const class3Bidrag = Math.max(0, bidragBeforeCustody - custodyDeduction['3']);
-            
-            document.getElementById('savingsClass1').textContent = formatNumber(class1Bidrag) + ' kr';
-            document.getElementById('savingsClass2').textContent = formatNumber(class2Bidrag) + ' kr';
-            document.getElementById('savingsClass3').textContent = formatNumber(class3Bidrag) + ' kr';
-            
-            // BigMac Index
-            const yearlyBidrag = monthlyContribution * 12;
-            const bigmacCount = Math.floor(yearlyBidrag / BIGMAC_PRICE);
-            const bigmacMonthly = Math.floor(bigmacCount / 12);
-            document.getElementById('bigmacCount').textContent = bigmacCount.toLocaleString('nb-NO');
-            document.getElementById('bigmacSub').textContent = 'Ca. ' + bigmacMonthly.toLocaleString('nb-NO') + ' måltider per måned';
-            
-            // Regional purchasing power
-            document.getElementById('regionalOslo').textContent = formatNumber(monthlyContribution) + ' kr';
-            document.getElementById('regionalBergen').textContent = formatNumber(monthlyContribution / REGIONAL_FACTORS.bergen) + ' kr';
-            document.getElementById('regionalTrondheim').textContent = formatNumber(monthlyContribution / REGIONAL_FACTORS.trondheim) + ' kr';
-            document.getElementById('regionalSmabyer').textContent = formatNumber(monthlyContribution / REGIONAL_FACTORS.smabyer) + ' kr';
-            
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
@@ -647,188 +466,6 @@
         }
         
         
-        // Pie Chart - Vibrant colors
-        function createBidragPieChart(cost, payerShare, receiverShare) {
-            const ctx = document.getElementById('bidragPieChart');
-            if (!ctx) return;
-            
-            if (window.bidragPieChart && typeof window.bidragPieChart.destroy === 'function') {
-                window.bidragPieChart.destroy();
-            }
-            
-            window.bidragPieChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Bidragspliktige (betaler)', 'Bidragsmottaker (mottar)', 'Barnetrygd'],
-                    datasets: [{
-                        data: [payerShare, receiverShare, barnetrygd],
-                        backgroundColor: KalkTheme.segmentColor,
-                        borderWidth: 2,
-                        borderColor: KalkTheme.surfaceColor
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: { family: "'Inter', sans-serif", size: 13 },
-                                padding: 15,
-                                generateLabels: function(chart) {
-                                    const data = chart.data;
-                                    return data.labels.map((label, i) => {
-                                        const value = data.datasets[0].data[i];
-                                        return {
-                                            text: label + ': ' + formatNumber(value) + ' kr',
-                                            fillStyle: KalkTheme.chartColor(i),
-                                            hidden: false,
-                                            index: i
-                                        };
-                                    });
-                                }
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return context.label + ': ' + formatNumber(context.parsed) + ' kr';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        // Custody Comparison Chart
-        function createCustodyComparisonChart(netCost, payerShare, childAge, effectiveMax) {
-            const ctx = document.getElementById('custodyComparisonChart');
-            if (!ctx) return;
-            
-            if (window.custodyComparisonChart && typeof window.custodyComparisonChart.destroy === 'function') {
-                window.custodyComparisonChart.destroy();
-            }
-            
-            const payerCostShare = netCost * payerShare;
-            const bidragBeforeCustody = Math.min(payerCostShare, effectiveMax);
-            const fradragForAge = SAMVAERSFRADRAG[childAge];
-            
-            const classes = ['Klasse 0', 'Klasse 1', 'Klasse 2', 'Klasse 3', 'Klasse 4'];
-            const bidragAmounts = ['0', '1', '2', '3', '4'].map(c => {
-                return Math.max(0, bidragBeforeCustody - fradragForAge[c]);
-            });
-            
-            window.custodyComparisonChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: classes,
-                    datasets: [{
-                        label: 'Månedlig bidrag',
-                        data: bidragAmounts,
-                        backgroundColor: () => KalkTheme.chartColor(1),
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return formatNumber(context.parsed.x) + ' kr/mnd';
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value) {
-                                    return formatNumber(value) + ' kr';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        // PDF Download
-        function downloadPDF() {
-            const childAge = document.getElementById('childAge').value;
-            const monthly = document.getElementById('resultMonthly').textContent;
-            const yearly = document.getElementById('resultYearly').textContent;
-
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(16);
-            doc.text('Barnebidrag 2026 - Resultat', 20, 20);
-            
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(10);
-            doc.text('Generert: ' + new Date().toLocaleDateString('nb-NO'), 20, 30);
-            
-            doc.setFontSize(11);
-            let y = 45;
-            
-            doc.text('INNDATA:', 20, y); y += 8;
-            doc.text('Barnets alder: ' + childAge, 25, y); y += 12;
-            
-            doc.text('RESULTAT:', 20, y); y += 8;
-            doc.text('Manedlig bidrag: ' + monthly, 25, y); y += 8;
-            doc.text('Arlig bidrag: ' + yearly, 25, y);
-            
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9);
-            doc.text('Beregnet med Kalkulatornorge.no', 20, doc.internal.pageSize.height - 10);
-            
-            doc.save('barnebidrag-2026.pdf');
-        }
-
-        // Social Sharing
-        function shareToX() {
-            const text = 'Jeg har beregnet barnebidrag med Kalkulatornorge.no!';
-            const url = 'https://kalkulatornorge.no/barnebidrag.html';
-            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
-        }
-
-        function shareToFacebook() {
-            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://kalkulatornorge.no/barnebidrag.html'), '_blank');
-        }
-
-        function shareToLinkedIn() {
-            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent('https://kalkulatornorge.no/barnebidrag.html'), '_blank');
-        }
-
-        function copyToClipboard() {
-            const text = 'Beregn barnebidrag med Kalkulatornorge.no! https://kalkulatornorge.no/barnebidrag.html';
-            navigator.clipboard.writeText(text).then(function() {
-                alert('Teksten er kopiert til utklippstavlen!');
-            });
-        }
-
-        // Email Results
-        function emailResults() {
-            const childAge = document.getElementById('childAge').value;
-            const monthly = document.getElementById('resultMonthly').textContent;
-            const yearly = document.getElementById('resultYearly').textContent;
-            
-            const emailContent = 'BARNEBIDRAG 2026 - RESULTAT\n\nBeregnet: ' + new Date().toLocaleDateString('nb-NO') + '\n\nINNDATA:\n- Barnets alder: ' + childAge + '\n\nRESULTAT:\n- Manedlig bidrag: ' + monthly + '\n- Arlig bidrag: ' + yearly + '\n\nBeregnet med Kalkulatornorge.no\nhttps://kalkulatornorge.no/barnebidrag.html';
-            
-            const modal = document.createElement('div');
-            modal.style = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px;';
-            modal.innerHTML = '<div style="background: var(--color-surface); border-radius: 12px; padding: 24px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;"><h3 style="margin: 0 0 16px 0; font-family: \'Source Serif 4\', serif;">Send resultat til deg selv</h3><p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Kopier teksten og lim inn i din e-postklient:</p><textarea readonly style="width: 100%; height: 300px; padding: 12px; border: 1px solid var(--color-border); border-radius: 6px; font-family: monospace; font-size: 0.9rem; resize: none;">' + emailContent + '</textarea><div style="display: flex; gap: 12px; margin-top: 16px; justify-content: flex-end;"><button onclick="navigator.clipboard.writeText(\'' + emailContent.replace(/'/g, "\\'").replace(/\n/g, '\\n') + '\'); alert(\'Kopiert!\'); this.closest(\'[style*=fixed]\').remove();" style="padding: 12px 20px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">📋 Kopier</button><button onclick="this.closest(\'[style*=fixed]\').remove();" style="padding: 12px 20px; background: var(--color-background-alt); color: var(--color-text); border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Lukk</button></div></div>';
-            document.body.appendChild(modal);
-            modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
-        }
         // Enter key to calculate
         document.querySelectorAll('.form-input').forEach(input => {
             input.addEventListener('keypress', function(e) { if (e.key === 'Enter') calculate(); });
@@ -839,8 +476,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Barnebidrag Kalkulator 2026",
-  "description": "Beregn estimert barnebidrag basert på inntekt, samvær og barnets alder. NAVs retningslinjer for 2026.",
+  "name": "Barnebidrag kalkulator",
+  "description": "Beregn barnebidrag etter NAVs regler og satser fra 1. juli 2026.",
   "url": "https://kalkulatornorge.no/barnebidrag.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",

@@ -269,6 +269,103 @@
                  skattBeregnet: !(o.skattProsent > 0) };
     }
 
+
+    // Strømregning for én måned. Elavgift: avgiftsvedtaket for elektrisk kraft § 2 (2026: 7,13 øre; 2027: 7,32 øre,
+    // Innst. 3 S (2026–2027)). Strømstønad: 90 % over terskelen, for de første 5 000 kWh per måned (forskrift om strømstønad § 5;
+    // 2027: FOR-2026-12-15-2909, 79 øre). Norgespris: 40 øre (2026) og 45 øre (2027) uten mva, opp til 5 000 kWh per måned.
+    // Enova-påslaget er 1 øre per kWh for husholdninger.
+    var STROM = {
+        2026: { elavgift: 7.13, enova: 1, terskel: 77, grad: 0.9, norgespris: 40, tak: 5000 },
+        2027: { elavgift: 7.32, enova: 1, terskel: 79, grad: 0.9, norgespris: 45, tak: 5000 }
+    };
+    function strom(o) {
+        var s = STROM[o.year];
+        var underTak = Math.min(o.kwh, s.tak), overTak = Math.max(0, o.kwh - s.tak);
+        var kraft = o.norgespris ? (underTak * s.norgespris + overTak * o.spot) / 100 : o.kwh * o.spot / 100;
+        var nettVar = o.kwh * o.nettVar / 100;
+        // Husholdninger i innsatssonen (Finnmark og Nord-Troms) har fritak for elavgift (Skatteetaten: avgift på elektrisk kraft)
+        var elavgift = o.elavgiftFritak ? 0 : o.kwh * s.elavgift / 100;
+        var enova = o.kwh * s.enova / 100;
+        var sum = kraft + nettVar + o.nettFast + elavgift + enova;
+        var mvaSats = o.mva ? 0.25 : 0;
+        var mva = sum * mvaSats;
+        var stotte = !o.norgespris && o.spot > s.terskel ? underTak * (o.spot - s.terskel) / 100 * s.grad * (1 + mvaSats) : 0;
+        var total = sum + mva - stotte;
+        return { year: o.year, kwh: o.kwh, kraft: kraft, nettVar: nettVar, nettFast: o.nettFast, elavgift: elavgift, enova: enova,
+                 sum: sum, mva: mva, stotte: stotte, total: total, perKwh: o.kwh > 0 ? total / o.kwh * 100 : 0, sats: s,
+                 overTak: overTak };
+    }
+
+
+    // Bilkostnad per år. Trafikkforsikringsavgift per døgn (avgiftsvedtaket om trafikkforsikringer § 2):
+    // forsikringer med hovedforfall 1.3.2026–28.2.2027: elbil 9,16, personbil 6,52, diesel uten partikkelfilter 8,10;
+    // fra 1.3.2027: 9,41 / 6,70 / 8,32 (Innst. 3 S (2026–2027); Regjeringen: Avgiftssatser 2027). Regnet med 365 dager.
+    // Alle andre tall (forbruk, priser, forsikring, verditap) er brukerens egne anslag.
+    var TRAFIKKFORSIKRING = {
+        '2026': { elbil: 9.16, personbil: 6.52, dieselUtenFilter: 8.10 },
+        '2027': { elbil: 9.41, personbil: 6.70, dieselUtenFilter: 8.32 }
+    };
+    function bilkostnad(o) {
+        var klasse = o.biltype === 'elbil' ? 'elbil' : o.biltype === 'diesel-uten-filter' ? 'dieselUtenFilter' : 'personbil';
+        var perDogn = TRAFIKKFORSIKRING[o.periode] && TRAFIKKFORSIKRING[o.periode][klasse];
+        var avgift = perDogn * 365;
+        var energi = o.km / 10 * o.forbruk * o.pris;
+        var verditap = o.kjopspris * o.verditapProsent / 100;
+        var total = verditap + energi + o.forsikring + avgift + o.service + o.andre;
+        return { klasse: klasse, perDogn: perDogn, avgift: avgift, energi: energi, verditap: verditap, forsikring: o.forsikring,
+                 service: o.service, andre: o.andre, total: total, perMaaned: total / 12, perKm: o.km > 0 ? total / o.km : 0 };
+    }
+
+
+    // Barnebidrag etter forskrift om fastsetjing og endring av fostringstilskot (FOR-2003-01-15-123) §§ 2–9.
+    // Sjablonger fra 1. juli 2026: Nav-rundskriv V1-55-02 (sist endret 12.06.2026), kap. 1, 3 og 4.
+    // Skatt i bidragsevnen (§ 6): 22 %, trygdeavgift 7,6 %, trinnskatt 2026, minstefradrag etter satsene for pensjon,
+    // personfradrag 114 540 (V1-55-02 kap. 3). Ikke med: tilsynsutgifter, barnets egen inntekt, delt bosted, barnetillegg.
+    var BARNEBIDRAG = {
+        gjelderFra: '1. juli 2026',
+        forbruk: { '0-5': 5870, '6-10': 7523, '11-14': 8789, '15-18': 9764 },
+        bo: 3811,
+        barnetrygd: 2012,
+        utvidetBarnetrygd: 30864,
+        samvaer: {
+            '0-5': [0, 386, 1277, 3249, 4078], '6-10': [0, 510, 1690, 3825, 4801],
+            '11-14': [0, 627, 2078, 4366, 5481], '15-18': [0, 696, 2306, 4684, 5880]
+        },
+        skatt: 0.22, trygdeavgift: 0.076,
+        trinn: [[226100, 0.017], [318300, 0.04], [725050, 0.137], [980100, 0.168], [1467200, 0.178]],
+        minstefradragSats: 0.40, minstefradragMaks: 75400, personfradrag: 114540,
+        egetUnderhold: { enslig: 12330, samboer: 10442 },
+        boutgifter: { enslig: 12408, samboer: 7833 },
+        egetBarn: 4652
+    };
+    function barnebidrag(o) {
+        var B = BARNEBIDRAG;
+        var foer = B.forbruk[o.alder] + B.bo;
+        var u = foer - B.barnetrygd;
+        var bm = o.bmInntekt + (o.utvidet ? B.utvidetBarnetrygd : 0);
+        var andel = o.bpInntekt + bm > 0 ? o.bpInntekt / (o.bpInntekt + bm) : 0;
+        var andelsbelop = u * andel;
+        var maks56 = u * 5 / 6;
+        var minst = Math.min(o.bpInntekt * B.minstefradragSats, B.minstefradragMaks);
+        var skatt = Math.max(0, o.bpInntekt - minst - B.personfradrag) * B.skatt;
+        var trinn = 0;
+        for (var i = 0; i < B.trinn.length; i++) {
+            var fra = B.trinn[i][0], til = i + 1 < B.trinn.length ? B.trinn[i + 1][0] : Infinity;
+            if (o.bpInntekt > fra) trinn += (Math.min(o.bpInntekt, til) - fra) * B.trinn[i][1];
+        }
+        var trygd = o.bpInntekt * B.trygdeavgift;
+        var hush = o.bpSamboer ? 'samboer' : 'enslig';
+        var utgifter = B.egetUnderhold[hush] + B.boutgifter[hush] + (o.egneBarn || 0) * B.egetBarn;
+        var evne = Math.max(0, (o.bpInntekt - skatt - trinn - trygd) / 12 - utgifter);
+        var maks25 = o.bpInntekt * 0.25 / 12;
+        var foerSamvaer = Math.min(andelsbelop, maks56, evne, maks25);
+        var grense = foerSamvaer === andelsbelop ? 'andel' : foerSamvaer === evne ? 'evne' : foerSamvaer === maks25 ? '25' : '56';
+        var samvaer = B.samvaer[o.alder][o.samvaer];
+        var bidrag = Math.max(0, foerSamvaer - samvaer);
+        return { foer: foer, barnetrygd: B.barnetrygd, u: u, andel: andel, andelsbelop: andelsbelop, maks56: maks56, maks25: maks25,
+                 evne: evne, skatt: skatt + trinn + trygd, foerSamvaer: foerSamvaer, grense: grense, samvaer: samvaer, bidrag: bidrag, aar: bidrag * 12 };
+    }
+
     // ---------------------------------------------------------------------------------------
     // KONTROLL: ingen tall vises hvis regnestykket ikke stemmer.
     // 1) Før første beregning regnes hele fasiten (tests/cases.json) på nytt her i nettleseren.
@@ -325,12 +422,31 @@
         {"f":"arbeidsgiveravgift","a":[500000,"1a",3],"e":{"aga":159000,"agaPerAnsatt":53000,"total":1659000}},
         {"f":"arbeidsgiveravgift","a":[30000000,"1a",1],"e":{"aga":3380000}},
         {"f":"arbeidsgiveravgift","a":[700000,"3",2],"e":{"aga":89600,"agaPerAnsatt":44800}},
-        {"f":"arbeidsgiveravgift","a":[450000,"5",1],"e":{"aga":0,"total":450000}}
+        {"f":"arbeidsgiveravgift","a":[450000,"5",1],"e":{"aga":0,"total":450000}},
+        {"f":"strom","a":[{"kwh":1000,"spot":150,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2026}],"e":{"elavgift":71,"mva":545,"stotte":821,"total":1905}},
+        {"f":"strom","a":[{"kwh":1000,"spot":70,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2026}],"e":{"total":1727}},
+        {"f":"strom","a":[{"kwh":1000,"spot":150,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2027}],"e":{"elavgift":73,"stotte":799,"total":1930}},
+        {"f":"strom","a":[{"kwh":1000,"spot":70,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2027}],"e":{"total":1729}},
+        {"f":"strom","a":[{"kwh":1500,"spot":150,"nettVar":30,"nettFast":300,"mva":false,"elavgiftFritak":false,"norgespris":true,"year":2027}],"e":{"total":1550,"mva":0}},
+        {"f":"strom","a":[{"kwh":1000,"spot":70,"nettVar":30,"nettFast":300,"mva":false,"elavgiftFritak":true,"norgespris":false,"year":2027}],"e":{"elavgift":0,"total":1310}},
+        {"f":"strom","a":[{"kwh":6000,"spot":150,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2027}],"e":{"stotte":3994,"total":10505}},
+        {"f":"bilkostnad","a":[{"biltype":"elbil","periode":"2026","kjopspris":500000,"verditapProsent":12,"km":15000,"forbruk":2,"pris":2,"forsikring":10000,"service":4000,"andre":5000}],"e":{"verditap":60000,"energi":6000,"avgift":3343,"total":88343}},
+        {"f":"bilkostnad","a":[{"biltype":"elbil","periode":"2027","kjopspris":500000,"verditapProsent":12,"km":15000,"forbruk":2,"pris":2,"forsikring":10000,"service":4000,"andre":5000}],"e":{"avgift":3435,"total":88435}},
+        {"f":"bilkostnad","a":[{"biltype":"bensin","periode":"2026","kjopspris":400000,"verditapProsent":12,"km":15000,"forbruk":0.7,"pris":20,"forsikring":10000,"service":6000,"andre":5000}],"e":{"energi":21000,"avgift":2380,"total":92380}},
+        {"f":"bilkostnad","a":[{"biltype":"diesel-uten-filter","periode":"2027","kjopspris":300000,"verditapProsent":10,"km":20000,"forbruk":0.6,"pris":21,"forsikring":9000,"service":7000,"andre":4000}],"e":{"avgift":3037,"total":78237}},
+        {"f":"bilkostnad","a":[{"biltype":"hybrid","periode":"2026","kjopspris":350000,"verditapProsent":8,"km":12000,"forbruk":0.5,"pris":20,"forsikring":8000,"service":5000,"andre":3000}],"e":{"avgift":2380,"total":58380}},
+        {"f":"barnebidrag","a":[{"alder":"6-10","bpInntekt":600000,"bmInntekt":400000,"samvaer":2,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":9322,"andelsbelop":5593,"samvaer":1690,"bidrag":3903}},
+        {"f":"barnebidrag","a":[{"alder":"0-5","bpInntekt":300000,"bmInntekt":0,"samvaer":0,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":7669,"bidrag":0}},
+        {"f":"barnebidrag","a":[{"alder":"11-14","bpInntekt":700000,"bmInntekt":300000,"samvaer":1,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":10588,"bidrag":6785}},
+        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":500000,"bmInntekt":500000,"samvaer":4,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":11563,"bidrag":0}},
+        {"f":"barnebidrag","a":[{"alder":"0-5","bpInntekt":500000,"bmInntekt":200000,"samvaer":1,"bpSamboer":true,"egneBarn":1,"utvidet":true}],"e":{"u":7669,"andelsbelop":5247,"bidrag":4861}},
+        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":400000,"bmInntekt":100000,"samvaer":0,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":11563,"andelsbelop":9250,"foerSamvaer":1808,"bidrag":1808}},
+        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":420000,"bmInntekt":0,"samvaer":3,"bpSamboer":true,"egneBarn":0,"utvidet":false}],"e":{"foerSamvaer":8750,"samvaer":4684,"bidrag":4066}}
     ];
     // FASIT-SLUTT
 
     var raw = { skatt: skatt, bruttoFraNetto: bruttoFraNetto, feriepenger: feriepenger, sykepenger: sykepenger, overtid: overtid,
-        arbeidsgiveravgift: arbeidsgiveravgift, reisefradrag: reisefradrag, mva: mva, frilanser: frilanser };
+        arbeidsgiveravgift: arbeidsgiveravgift, reisefradrag: reisefradrag, mva: mva, frilanser: frilanser, strom: strom, bilkostnad: bilkostnad, barnebidrag: barnebidrag };
     var state = { checked: false, ok: true, reason: '' };
 
     var PAUSE_TEXT = {
@@ -456,6 +572,31 @@
             if (r.timer > 0 && !near(r.timeprisEks * r.timer, r.omsetning, 0.05)) return 'frilanser: timepris × timer ≠ omsetning';
             return null;
         },
+        strom: function (r) {
+            if (!r.sats) return 'strøm: ukjent år';
+            var bad = allNums(r, ['kraft', 'nettVar', 'nettFast', 'elavgift', 'enova', 'sum', 'mva', 'stotte']);
+            if (bad) return 'strøm: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.sum, r.kraft + r.nettVar + r.nettFast + r.elavgift + r.enova)) return 'strøm: delene summerer ikke';
+            if (!near(r.total, r.sum + r.mva - r.stotte)) return 'strøm: total ≠ sum + mva − støtte';
+            if (r.stotte > r.kraft * 1.25 + 0.01) return 'strøm: støtten er større enn kraftprisen';
+            return null;
+        },
+        barnebidrag: function (r) {
+            var bad = allNums(r, ['foer', 'u', 'andelsbelop', 'maks56', 'maks25', 'evne', 'foerSamvaer', 'samvaer', 'bidrag']);
+            if (bad) return 'barnebidrag: ' + bad + ' er ikke et gyldig beløp';
+            if (!(r.andel >= 0 && r.andel <= 1)) return 'barnebidrag: andelen er utenfor 0–100 %';
+            if (r.foerSamvaer > r.maks56 + 0.01 || r.foerSamvaer > r.maks25 + 0.01 || r.foerSamvaer > r.evne + 0.01) return 'barnebidrag: bidraget er over en av grensene';
+            if (!near(r.bidrag, Math.max(0, r.foerSamvaer - r.samvaer))) return 'barnebidrag: samværsfradraget er ikke trukket riktig';
+            return null;
+        },
+        bilkostnad: function (r) {
+            if (!(r.perDogn > 0)) return 'bilkostnad: ukjent periode for trafikkforsikringsavgiften';
+            var bad = allNums(r, ['avgift', 'energi', 'verditap', 'forsikring', 'service', 'andre', 'total']);
+            if (bad) return 'bilkostnad: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.total, r.verditap + r.energi + r.forsikring + r.avgift + r.service + r.andre)) return 'bilkostnad: delene summerer ikke';
+            if (!near(r.avgift, r.perDogn * 365)) return 'bilkostnad: trafikkforsikringsavgiften stemmer ikke';
+            return null;
+        },
         bruttoFraNetto: function (b, a) {
             if (!isNum(b)) return 'brutto fra netto: ikke et gyldig beløp';
             if (raw.skatt(b, 0, a[1]).netto < a[0] - 1 || raw.skatt(b - 1, 0, a[1]).netto >= a[0]) return 'brutto fra netto: bruttolønna gir ikke ønsket nettolønn';
@@ -506,6 +647,12 @@
         reisefradrag: guarded('reisefradrag'),
         mva: guarded('mva'),
         frilanser: guarded('frilanser'),
+        strom: guarded('strom'),
+        bilkostnad: guarded('bilkostnad'),
+        barnebidrag: guarded('barnebidrag'),
+        BARNEBIDRAG: BARNEBIDRAG,
+        TRAFIKKFORSIKRING: TRAFIKKFORSIKRING,
+        STROM: STROM,
         AGA_SATSER: AGA_SATSER,
         REISE: REISE,
         kontroll: state

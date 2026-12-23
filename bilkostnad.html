@@ -4,9 +4,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bilkostnad Kalkulator 2026 – Hva koster bilen egentlig?</title>
-    <meta name="description" content="Beregn totalkostnad bil - ikke bare kjøpeprisen. Sammenlign elbil vs bensin med 2026 avgifter. Basert på NAF-data. Verditap, forsikring, drivstoff, service.">
-    <meta name="keywords" content="bilkostnad, totalkostnad bil, elbil vs bensin, bilkalkulator 2026, verditap bil, virkelige bilkostnader, skjulte bilutgifter">
+    <title>Bilkostnad kalkulator 2027 – Hva koster bilen egentlig?</title>
+    <meta name="description" content="Beregn hva bilen koster deg per år: verditap, drivstoff eller strøm, forsikring, trafikkforsikringsavgift og service. Med avgiftssatsene for 2026 og 2027.">
+    <meta name="keywords" content="bilkostnad, totalkostnad bil, elbil vs bensin, bilkalkulator 2027, verditap bil, virkelige bilkostnader, skjulte bilutgifter">
     <link rel="canonical" href="https://kalkulatornorge.no/bilkostnad.html">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,17 +22,16 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
     
-    <!-- Chart.js for visualizations -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
     
     <!-- jsPDF for PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     
-    <meta property="og:title" content="Bilkostnad Kalkulator 2026 | Kalkulatornorge.no">
-    <meta property="og:description" content="Se de VIRKELIGE bilkostnadene - ikke bare kjøpeprisen. Sammenlign elbil vs bensin.">
+    <meta property="og:title" content="Bilkostnad kalkulator 2027 | Kalkulatornorge.no">
+    <meta property="og:description" content="Se hva bilen koster deg per år, ikke bare kjøpsprisen.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/bilkostnad.html">
     
@@ -41,37 +40,16 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Hva koster det å ha bil i Norge per år?", "acceptedAnswer": {"@type": "Answer", "text": "En gjennomsnittlig mellomklassebil koster typisk 80 000-120 000 kr per år ifølge NAF. Verditap utgjør den største kostnaden (35-50%), etterfulgt av drivstoff, forsikring og vedlikehold."}},
-        {"@type": "Question", "name": "Er elbil billigere enn bensinbil i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Ifølge NAF 2025-data koster en elbil (685k) ca. 141 198 kr årlig, mens dieselbil (515k) koster 130 306 kr. Elbil har lavere drivstoff og service, men høyere forsikring. Med 2026 momsendringer blir elbiler 50k+ dyrere ved kjøp."}},
-        {"@type": "Question", "name": "Hva er kjøregodtgjørelse-satsen i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Skattefri kjøregodtgjørelse er 3,50 kr per kilometer i 2026. Denne satsen gjelder når du bruker privat bil i jobbsammenheng og skal dekke alle kostnader inkludert drivstoff, slitasje og verditap."}}
+        {"@type": "Question", "name": "Hva er trafikkforsikringsavgiften i 2027?", "acceptedAnswer": {"@type": "Answer", "text": "For forsikringer som tegnes eller har hovedforfall fra 1. mars 2027, er avgiften 9,41 kr per døgn for elbil, 6,70 kr for bensin-, hybrid- og dieselbil med partikkelfilter og 8,32 kr for dieselbil uten fabrikkmontert partikkelfilter. Fra 1. mars 2026 til 28. februar 2027 gjelder 9,16, 6,52 og 8,10 kr."}},
+        {"@type": "Question", "name": "Hva koster det å kjøre én kilometer?", "acceptedAnswer": {"@type": "Answer", "text": "Det kommer an på bilen, kjørelengden og hva du betaler for drivstoff, forsikring og service. Kalkulatoren regner ut kostnaden per kilometer med dine egne tall, også verditap og forsikring."}}
       ]
     }
     </script>
     
     <style>
-        .mode-toggle { display: flex; justify-content: center; margin-bottom: 24px; }
-        .mode-toggle-btn { padding: 10px 20px; background: var(--color-background); border: 1px solid var(--color-border); color: var(--color-text-secondary); font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
-        .mode-toggle-btn:first-child { border-radius: 8px 0 0 8px; }
-        .mode-toggle-btn:last-child { border-radius: 0 8px 8px 0; border-left: none; }
-        .mode-toggle-btn.active { background: var(--color-primary); color: white !important; border-color: var(--color-primary); }
-        .mode-toggle-btn:not(.active):hover { background: rgba(196, 83, 58, 0.05); }
-        .advanced-inputs { display: none; }
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
         .section-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--color-text); margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 2px solid var(--color-border); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
-        .feature-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-top: 24px; display: none; }
         .callout { border-radius: 12px; padding: 20px 24px; margin: 24px 0; display: flex; gap: 16px; }
         .callout-text { margin: 0; font-size: 0.9rem; line-height: 1.6; }
         .callout.warning .callout-icon { color: var(--color-warning-text); }
@@ -83,22 +61,6 @@
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
         .info-box a { color: var(--color-primary); text-decoration: none; }
         .info-box a:hover { text-decoration: underline; }
-        .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-        .savings-card { background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2); border-radius: 10px; padding: 16px; text-align: center; }
-        .savings-amount { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary); }
-        @media (max-width: 600px) {
-            .savings-grid { grid-template-columns: 1fr; }
-        }
-        .bigmac-section { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 12px; padding: 24px; text-align: center; margin-top: 24px; display: none; }
-        .bigmac-icon { font-size: 3rem; margin-bottom: 8px; }
-        .bigmac-text { font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 8px; }
-        .bigmac-value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--color-warning-text); }
-        .bigmac-sub { font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 4px; }
-        .regional-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-        .regional-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; }
-        @media (max-width: 600px) {
-            .regional-grid { grid-template-columns: 1fr; }
-        }
         .collapsible { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
         .collapsible-header { width: 100%; padding: 20px 24px; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; font-family: inherit; text-align: left; }
         .collapsible-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
@@ -188,112 +150,87 @@
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M17 5H20V7H19V15.5H16V13H4V15.5H1V7H0V5H3L5 0H15L17 5ZM5 8C4.44772 8 4 8.44772 4 9C4 9.55228 4.44772 10 5 10C5.55228 10 6 9.55228 6 9C6 8.44772 5.55228 8 5 8ZM15 8C14.4477 8 14 8.44772 14 9C14 9.55228 14.4477 10 15 10C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8ZM5 5H15L14 2H6L5 5Z" fill="#C4533A"/>
                 </svg>
             </div>
-            <h1>Bilkostnad Kalkulator 2026</h1>
-            <p>Se de VIRKELIGE bilkostnadene - ikke bare kjøpeprisen</p>
-        </div>
-        
-        <!-- MODE TOGGLE -->
-        <div class="mode-toggle">
-            <button class="mode-toggle-btn active" id="btnSimple" onclick="setMode('simple')">
-                <span>📊</span> Enkel
-            </button>
-            <button class="mode-toggle-btn" id="btnAdvanced" onclick="setMode('advanced')">
-                <span>⚙️</span> Avansert
-            </button>
+            <h1>Bilkostnad kalkulator 2027</h1>
+            <p>Se hva bilen koster deg per år, ikke bare kjøpsprisen</p>
         </div>
         
         <div class="calc-box">
-            <!-- SIMPLE MODE INPUTS -->
-            <div class="section-title">Velg biltype</div>
-            <div class="form-group">
-                <label class="form-label" for="biltype">Type bil</label>
-                <select class="form-select" id="biltype" onchange="updateBiltype()">
-                    <option value="elbil">⚡ Elbil</option>
-                    <option value="bensin">⛽ Bensin</option>
-                    <option value="diesel">🛢️ Diesel</option>
-                    <option value="hybrid">🔋 Hybrid</option>
-                </select>
-            </div>
-            
-            <div class="section-title">Grunnleggende info</div>
+            <div class="section-title">Bilen</div>
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label" for="kjopspris">Kjøpspris (kr)</label>
-                    <input type="number" class="form-input" id="kjopspris" placeholder="f.eks. 400000" min="0" step="10000">
-                    <span class="form-hint">Nåværende verdi eller kjøpspris</span>
+                    <label class="form-label" for="biltype">Type bil</label>
+                    <select class="form-select" id="biltype" onchange="updateBiltype()">
+                        <option value="elbil">Elbil</option>
+                        <option value="bensin">Bensin</option>
+                        <option value="diesel">Diesel med partikkelfilter</option>
+                        <option value="diesel-uten-filter">Diesel uten fabrikkmontert partikkelfilter</option>
+                        <option value="hybrid">Hybrid (bensin eller diesel)</option>
+                    </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="kmAar">Årlig kjørelengde (km)</label>
-                    <input type="number" class="form-input" id="kmAar" placeholder="f.eks. 15000" value="15000" min="0" step="1000">
-                    <span class="form-hint">Gjennomsnitt: 12 000-18 000 km</span>
+                    <label class="form-label" for="periode">Hovedforfall på bilforsikringen</label>
+                    <select class="form-select" id="periode" onchange="updatePeriode()">
+                        <option value="2026">Mellom 1.3.2026 og 28.2.2027</option>
+                        <option value="2027">1.3.2027 eller senere</option>
+                    </select>
+                    <span class="form-hint" id="periodeHint"></span>
                 </div>
             </div>
-            
-            <div class="form-group" id="homeChargingGroup" style="display: none;">
-                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                    <input type="checkbox" id="homeCharging" style="width: 18px; height: 18px; cursor: pointer;">
-                    <span class="form-label" style="margin: 0;">Jeg har mulighet til hjemmelading</span>
-                </label>
-                <span class="form-hint">Hjemmelading koster ca. 2 kr/kWh vs 6 kr/kWh på hurtiglader</span>
-            </div>
-            
-            <!-- ADVANCED MODE INPUTS -->
-            <div class="advanced-inputs" id="advancedInputs">
-                <div class="section-title">Drivstoff/Strøm (detaljert)</div>
-                <div class="form-row" id="fossilInputs">
-                    <div class="form-group">
-                        <label class="form-label" for="forbruk">Forbruk (l/10km)</label>
-                        <input type="number" class="form-input" id="forbruk" placeholder="f.eks. 0.7" value="0.7" min="0" step="0.1">
-                        <span class="form-hint">Typisk: 0,5-0,9 l/10km</span>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="drivstoffpris">Drivstoffpris (kr/l)</label>
-                        <input type="number" class="form-input" id="drivstoffpris" placeholder="19.5" value="19.5" min="0" step="0.5">
-                        <span class="form-hint">Bensin ~19,5 kr, Diesel ~21 kr (jan 2026)</span>
-                    </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="kjopspris">Hva bilen er verdt nå (kr)</label>
+                    <input type="number" class="form-input" id="kjopspris" placeholder="f.eks. 400000" min="0" step="10000">
+                    <span class="form-hint">Kjøpsprisen, eller hva du kunne solgt den for i dag</span>
                 </div>
-                
-                <div class="form-row" id="elbilInputs" style="display: none;">
-                    <div class="form-group">
-                        <label class="form-label" for="stroemforbruk">Forbruk (kWh/10km)</label>
-                        <input type="number" class="form-input" id="stroemforbruk" placeholder="2.0" value="2.0" min="0" step="0.1">
-                        <span class="form-hint">Typisk: 1,5-2,5 kWh/10km</span>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="stroempris">Strømpris (kr/kWh)</label>
-                        <input type="number" class="form-input" id="stroempris" placeholder="2.0" value="2.0" min="0" step="0.1">
-                        <span class="form-hint" id="stroemHint">Hjem: ~2 kr/kWh, Hurtiglader: ~6 kr/kWh</span>
-                    </div>
-                </div>
-                
-                <div class="section-title">Faste kostnader (detaljert)</div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label" for="forsikring">Forsikring (kr/år)</label>
-                        <input type="number" class="form-input" id="forsikring" placeholder="10000" value="10000" min="0" step="1000">
-                        <span class="form-hint">Kasko: 8 000-15 000 kr</span>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="service">Service/vedlikehold (kr/år)</label>
-                        <input type="number" class="form-input" id="service" placeholder="6000" value="6000" min="0" step="1000">
-                        <span class="form-hint" id="serviceHint">Elbil: ~4 000 kr, Fossil: ~7 000 kr</span>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label" for="verditap">Verditap (% per år)</label>
-                        <input type="number" class="form-input" id="verditap" placeholder="12" value="12" min="0" max="50" step="1">
-                        <span class="form-hint">Ny bil: 15-20%, Brukt: 8-12%</span>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="andreKost">Andre kostnader (kr/år)</label>
-                        <input type="number" class="form-input" id="andreKost" placeholder="5000" value="5000" min="0" step="1000">
-                        <span class="form-hint">Dekk, vask, bom, parkering</span>
-                    </div>
+                <div class="form-group">
+                    <label class="form-label" for="verditap">Verditap per år (%)</label>
+                    <input type="number" class="form-input" id="verditap" value="12" min="0" max="100" step="1">
+                    <span class="form-hint">Ditt anslag. Sjekk gjerne prisen på like biler som er ett år eldre.</span>
                 </div>
             </div>
-            
+            <div class="section-title">Kjøring</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="kmAar">Kjørelengde per år (km)</label>
+                    <input type="number" class="form-input" id="kmAar" value="15000" min="0" step="1000">
+                    <span class="form-hint">Se kilometertelleren eller EU-kontrollen</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="forbruk" id="forbrukLabel">Forbruk (liter per 10 km)</label>
+                    <input type="number" class="form-input" id="forbruk" value="0.7" min="0" step="0.1">
+                    <span class="form-hint" id="forbrukHint">Se kjørecomputeren i bilen</span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="pris" id="prisLabel">Drivstoffpris (kr per liter)</label>
+                    <input type="number" class="form-input" id="pris" value="20" min="0" step="0.5">
+                    <span class="form-hint" id="prisHint">Prisen der du pleier å fylle</span>
+                </div>
+                <div class="form-group"></div>
+            </div>
+            <div class="section-title">Faste kostnader per år</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="forsikring">Bilforsikring (kr per år)</label>
+                    <input type="number" class="form-input" id="forsikring" value="10000" min="0" step="500">
+                    <span class="form-hint">Uten trafikkforsikringsavgiften, som regnes ut for deg. Se forsikringsbeviset.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="service">Service og reparasjoner (kr per år)</label>
+                    <input type="number" class="form-input" id="service" value="6000" min="0" step="500">
+                    <span class="form-hint">Se kvitteringene fra verkstedet</span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="andreKost">Andre kostnader (kr per år)</label>
+                    <input type="number" class="form-input" id="andreKost" value="5000" min="0" step="500">
+                    <span class="form-hint">Dekk, vask, bompenger og parkering</span>
+                </div>
+                <div class="form-group"></div>
+            </div>
+            <p class="form-hint" style="margin: 4px 0 16px;">Tallene i feltene er bare eksempler. Bytt dem ut med dine egne, så blir svaret riktig for din bil.</p>
             <button class="calc-btn" onclick="calculate()">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <rect x="4" y="2" width="16" height="20" rx="2"/>
@@ -305,51 +242,24 @@
             </button>
             
             <!-- RESULTS SECTION -->
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>Kostnadspost</th>
-                            <th>Årlig kostnad</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="highlight">
-                            <td>Verditap (avskrivning)</td>
-                            <td id="resultVerditap">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td id="drivstoffLabel">Drivstoff</td>
-                            <td id="resultDrivstoff">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Forsikring</td>
-                            <td id="resultForsikring">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Trafikkforsikringsavgift</td>
-                            <td id="resultAvgift">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Service og vedlikehold</td>
-                            <td id="resultService">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Andre kostnader</td>
-                            <td id="resultAndre">0 kr</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Totalt per år</div>
-                        <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub" id="resultPerKm">0 kr/km</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k" id="kBilK">Bilen koster deg per år</p>
+                    <p class="kr-big" id="resultTotal">0 kr</p>
+                    <p class="kr-sub">Det er <b id="resultMaaned">0 kr</b> i måneden og <b id="resultPerKm">0 kr</b> per kilometer.</p>
+                    <div class="kr-bar" role="img" aria-label="Verditap, drivstoff, forsikring og avgift, service og annet">
+                        <i class="kr-c1" id="kbBilVerdi"></i><i class="kr-c2" id="kbBilEnergi"></i><i class="kr-c3" id="kbBilFors"></i><i class="kr-c4" id="kbBilAnnet"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Per måned</div>
-                        <div class="monthly-value" id="resultMaaned">0 kr</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span>Verditap<small id="kBilVerdiSub"></small></span><b id="resultVerditap">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span id="drivstoffLabel">Drivstoff<small id="kBilEnergiSub"></small></span><b id="resultDrivstoff">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Bilforsikring</span><b id="resultForsikring">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Trafikk&shy;forsikrings&shy;avgift<small id="kBilAvgiftSub"></small></span><b id="resultAvgift">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span>Service og reparasjoner</span><b id="resultService">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span>Andre kostnader</span><b id="resultAndre">0 kr</b></li>
+                        <li class="sum"><span></span><span>Totalt per år</span><b id="kBilTotal">0 kr</b></li>
+                    </ul>
+                    <p class="kr-note">Trafikkforsikringsavgiften er en statlig avgift med fast sats. Alle de andre tallene er dine egne anslag.</p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -368,357 +278,77 @@
             </div>
         </div>
         
-        <!-- 2026 TAX CHANGES CALLOUT -->
-        <div id="tax-changes-section" class="feature-section" style="display: none;">
-            <div class="callout warning">
-                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                    <line x1="12" y1="9" x2="12" y2="13"/>
-                    <line x1="12" y1="17" x2="12.01" y2="17"/>
-                </svg>
-                <div class="callout-content">
-                    <div class="callout-title">⚠️ 2026 Avgiftsendringer - Viktig!</div>
-                    <ul style="margin: 8px 0; padding-left: 20px; line-height: 1.7;">
-                        <li><strong>Elbil moms:</strong> Senket fra 500k til 300k - populære familiebiler blir 50 000+ kr dyrere</li>
-                        <li><strong>Bensin/diesel:</strong> 20-30k prisøkning pga nye vektavgiftsregler (260 kr/kg over 1200 kg)</li>
-                        <li><strong>Trafikkforsikringsavgift:</strong> Elbil 3 343 kr, fossilbil 2 380 kr (fra 1. mars 2026)</li>
-                    </ul>
-                    <small style="color: var(--color-text-secondary); display: block; margin-top: 8px;">
-                        Kilde: <a href="https://ofv.no/aktuelt/2025/ofvs-avgiftskalkulator-for-2026" target="_blank" style="color: var(--color-warning-text);">OFV Avgiftskalkulator 2026</a>
-                    </small>
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
                 </div>
             </div>
-        </div>
-        
-        <!-- PIE CHART SECTION -->
-        <div id="pie-chart-section" class="feature-section" style="display: none;">
-            <div class="feature-title">📊 Kostnadsfordeling</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Slik fordeler de årlige bilkostnadene seg:
-            </p>
-            <div style="max-width: 350px; margin: 0 auto;">
-                <canvas id="bilPieChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- ELBIL VS BENSIN COMPARISON - HERO FEATURE -->
-        <div id="comparison-section" class="feature-section" style="display: none;">
-            <div class="feature-title">⚡ Elbil vs Bensin/Diesel</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Sammenligning basert på NAF-data (oktober 2025):
-            </p>
-            <div style="max-width: 600px; margin: 0 auto;">
-                <canvas id="comparisonChart"></canvas>
-            </div>
-            <div style="margin-top: 16px; padding: 16px; background: rgba(59, 130, 246, 0.05); border-radius: 8px; border-left: 4px solid #3B82F6;">
-                <strong>Konklusjon:</strong> <span id="comparisonConclusion">-</span>
-                <br><small style="color: var(--color-text-secondary); display: block; margin-top: 8px;">
-                    Kilde: <a href="https://www.naf.no/bilhold/kostnader/hva-koster-det-a-eie-bil" target="_blank" style="color: #1565C0;">NAF bilkostnadsrapport 2025</a>
-                </small>
-            </div>
-        </div>
-        
-        <!-- ACTION BUTTONS - Matching arbeidsgiveravgift exactly -->
-        
-        <!-- SAVINGS VISUALIZER -->
-        <div id="savings-section" class="feature-section" style="display: none;">
-            <div class="feature-title">💰 Hva betyr dette for deg?</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Slik kan du redusere bilkostnadene:
-            </p>
-            <div class="savings-grid">
-                <div class="savings-card">
-                    <div class="savings-label">Kjøp brukt (3 år)</div>
-                    <div class="savings-amount" id="savingsBrukt">-</div>
-                    <div class="savings-sub">Mindre verditap</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">Reduser 5000 km/år</div>
-                    <div class="savings-amount" id="savingsKm">-</div>
-                    <div class="savings-sub">Lavere drivstoffkostnad</div>
-                </div>
-                <div class="savings-card">
-                    <div class="savings-label">Hjemmelading (elbil)</div>
-                    <div class="savings-amount" id="savingsLading">-</div>
-                    <div class="savings-sub">vs hurtiglading</div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- BIGMAC INDEX -->
-        <div id="bigmac-section" class="bigmac-section" style="display: none;">
-            <div class="bigmac-icon">🍔</div>
-            <div class="bigmac-text">Årlig bilkostnad tilsvarer</div>
-            <div class="bigmac-value" id="bigmacCount">-</div>
-            <div class="bigmac-sub">Big Mac-måltider (125 kr/stk i Oslo)</div>
-        </div>
-        
-        <!-- REGIONAL COMPARISON -->
-        <div id="regional-section" class="feature-section" style="display: none;">
-            <div class="feature-title">🗺️ Regionalt perspektiv</div>
-            <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-                Samme bilbudsjett gir ulik kjøpekraft rundt i Norge:
-            </p>
-            <div class="regional-grid">
-                <div class="regional-card" style="background: rgba(196, 83, 58, 0.04); border: 1px solid rgba(196, 83, 58, 0.2);">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Oslo</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">Dyreste byen (100%)</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="osloValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Kjøpekraft</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="regional-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Bergen</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">25% rimeligere</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="bergenValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Tilsvarende verdi</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="regional-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Trondheim</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">22% rimeligere</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="trondheimValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Tilsvarende verdi</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="regional-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; margin-bottom: 4px;">Småbyer</div>
-                            <div style="font-size: 0.85rem; color: var(--color-text-secondary);">30% rimeligere</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--color-primary);" id="smabyerValue">-</div>
-                            <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Tilsvarende verdi</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
 
-        <div id="action-buttons-section" class="share-bar" style="display: none;">
-            <h3 class="share-bar-title">Del og lagre</h3>
-            <div class="share-bar-actions">
-                <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Last ned PDF</button>
-                <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send på e-post</button>
-            </div>
-            <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-            <div class="share-bar-social">
-                <button type="button" class="share-btn" onclick="shareToX()">X</button>
-                <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-                <button type="button" class="share-btn" onclick="copyToClipboard()">Kopier</button>
-            </div>
-        </div>
-        
-        <!-- Email Modal -->
-        <div id="emailModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);">
-            <div style="background: var(--color-surface); margin: 10% auto; padding: 32px; border-radius: 12px; max-width: 600px; position: relative;">
-                <span onclick="closeEmailModal()" style="position: absolute; right: 20px; top: 20px; font-size: 28px; font-weight: bold; color: var(--color-text-muted); cursor: pointer;">&times;</span>
-                <h3 style="font-family: var(--font-display); margin-bottom: 16px;">📧 E-post innhold</h3>
-                <p style="color: var(--color-text-secondary); margin-bottom: 16px;">Kopier teksten under og lim inn i din e-post:</p>
-                <textarea id="emailContent" readonly style="width: 100%; min-height: 250px; padding: 16px; border: 1px solid var(--color-border); border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.9rem; margin-bottom: 16px;"></textarea>
-                <button onclick="copyEmailContent()" style="width: 100%; padding: 12px; background: var(--color-primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Kopier til utklippstavle</button>
-            </div>
-        </div>
-        
-        <div class="info-box">
-            <div class="info-box-header">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="12" y1="16" x2="12" y2="12"/>
-                    <line x1="12" y1="8" x2="12.01" y2="8"/>
-                </svg>
-                <h3>Om beregningen</h3>
-            </div>
-            <p>Beregningen er basert på <strong>NAF-data fra oktober 2025</strong> og tar hensyn til 2026-avgifter. <strong>Verditap</strong> er ofte den største kostnaden og blir lett undervurdert av bilkjøpere.</p>
-            <p>Kalkulatoren viser <strong>de VIRKELIGE kostnadene</strong> ved bilhold - ikke bare kjøpeprisen. Dette inkluderer verditap, forsikring, drivstoff/strøm, service, avgifter og andre løpende utgifter.</p>
-            <p><strong>Kilder:</strong> <a href="https://www.naf.no/bilhold/kostnader" target="_blank" rel="noopener">NAF Bilkostnader</a> | <a href="https://ofv.no" target="_blank" rel="noopener">OFV Avgifter 2026</a></p>
-        </div>
-        
-        <div class="disclaimer" style="background: rgba(196, 83, 58, 0.06); border-left: 4px solid var(--color-primary); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 32px 0;">
-            <p style="margin: 0; color: var(--color-text); font-size: 0.9rem;"><strong>Viktig:</strong> Denne kalkulatoren gir et estimat basert på typiske verdier og NAF-data. Faktiske kostnader vil variere basert på din spesifikke bil, kjøremønster, forsikringsbonus og lokale forhold. For nøyaktige tall, kontakt din forsikringsleverandør og bilforhandler.</p>
-        </div>
-        
         <!-- SEO CONTENT SECTIONS -->
         <div class="seo-content">
             <h2>🚗 Hva koster det å eie bil i Norge?</h2>
-            <p>Å eie bil i Norge koster mer enn mange tror. Verditap, forsikring, drivstoff og vedlikehold summerer seg raskt. Vår kalkulator hjelper deg å beregne de reelle årlige kostnadene — enten du har elbil, bensin eller diesel.</p>
-            
-            <div class="callout info">
-                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="12" y1="16" x2="12" y2="12"/>
-                    <line x1="12" y1="8" x2="12.01" y2="8"/>
-                </svg>
-                <div class="callout-content">
-                    <div class="callout-title">Verditap er den største kostnaden!</div>
-                    <p class="callout-text">En ny bil mister typisk 20% av verdien første året, deretter 10-14% årlig. En bil til 400 000 kr kan tape <strong>80 000 kr</strong> i verdi bare det første året.</p>
-                </div>
-            </div>
-            
-            <h2>📊 Typiske bilkostnader per år</h2>
+            <p>Det er lett å bare tenke på drivstoff eller strøm. Men en bil koster også penger når den står stille: den taper seg i verdi, den må forsikres, og staten tar en avgift per døgn så lenge den er forsikret. Kalkulatoren legger sammen alt dette for din bil, med dine egne tall.</p>
+
+            <h2>📊 Trafikkforsikringsavgift 2026 og 2027</h2>
+            <p>Trafikkforsikringsavgiften kom i stedet for årsavgiften i 2018. Du betaler den per døgn sammen med bilforsikringen. Satsen som gjelder, avhenger av når forsikringen ble tegnet eller sist hadde hovedforfall.</p>
             <table class="info-table">
                 <thead>
-                    <tr>
-                        <th>Kostnadspost</th>
-                        <th>Mellomklassebil</th>
-                        <th>Andel</th>
-                    </tr>
+                    <tr><th>Bil</th><th>Hovedforfall 1.3.2026–28.2.2027</th><th>Hovedforfall fra 1.3.2027</th></tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong>Verditap</strong></td>
-                        <td>40 000 - 60 000 kr</td>
-                        <td><span class="rate-badge">35-50%</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Drivstoff/strøm</strong></td>
-                        <td>15 000 - 25 000 kr</td>
-                        <td>15-20%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Forsikring</strong></td>
-                        <td>8 000 - 15 000 kr</td>
-                        <td>8-12%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Service/vedlikehold</strong></td>
-                        <td>5 000 - 10 000 kr</td>
-                        <td>5-8%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Trafikkforsikringsavgift</strong></td>
-                        <td>2 380 kr*</td>
-                        <td>2%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Dekk, vask, etc.</strong></td>
-                        <td>3 000 - 5 000 kr</td>
-                        <td>3-5%</td>
-                    </tr>
-                    <tr style="background: var(--color-background);">
-                        <td><strong>Totalt årlig</strong></td>
-                        <td><strong>80 000 - 120 000 kr</strong></td>
-                        <td><strong>100%</strong></td>
-                    </tr>
+                    <tr><td><strong>Elbil</strong></td><td>9,16 kr per døgn (3 343 kr i året)</td><td><span class="rate-badge">9,41 kr per døgn</span> (3 435 kr i året)</td></tr>
+                    <tr><td><strong>Bensin, hybrid og diesel med partikkelfilter</strong></td><td>6,52 kr per døgn (2 380 kr i året)</td><td><span class="rate-badge">6,70 kr per døgn</span> (2 446 kr i året)</td></tr>
+                    <tr><td><strong>Diesel uten fabrikkmontert partikkelfilter</strong></td><td>8,10 kr per døgn (2 957 kr i året)</td><td><span class="rate-badge">8,32 kr per døgn</span> (3 037 kr i året)</td></tr>
                 </tbody>
             </table>
-            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">*Elbil: 3 343 kr i trafikkforsikringsavgift</p>
-            
+            <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Årsbeløpene er satsen per døgn ganget med 365. Gjelder personbiler under 7 500 kg.</p>
+
             <div class="collapsible open" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="true">
-                    <h3 class="collapsible-title">🧩 Kostnadskomponenter forklart</h3>
+                    <h3 class="collapsible-title">🧩 Kostnadene forklart</h3>
                     <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"/>
                     </svg>
                 </button>
                 <div class="collapsible-content">
-                    <p><strong>Verditap (avskrivning):</strong> Den største kostnaden. Beregnes som differansen mellom kjøpspris og salgspris over eiertiden. Bruktbiler har lavere prosentvis verditap enn nye biler. En ny bil mister typisk 20% av verdien første året, deretter 10-14% årlig.</p>
-                    
-                    <p><strong>Drivstoff/strøm:</strong> Avhenger av kjørelengde, forbruk og pris. Elbiler har typisk 1,5-2,5 kWh/10km. Bensinbiler bruker 0,5-0,9 liter/10km. Med hjemmelading koster elbil ca. 2 kr/kWh, mens hurtiglading koster 5-7 kr/kWh.</p>
-                    
-                    <p><strong>Forsikring:</strong> Varierer med bilens verdi, førerens alder/erfaring og bonus. Ansvarsforsikring er lovpålagt. Kaskoforsikring dekker skade på egen bil og koster typisk 8 000-15 000 kr årlig.</p>
-                    
-                    <p><strong>Trafikkforsikringsavgift:</strong> Erstattet årsavgiften i 2018. Betales sammen med bilforsikringen. 2 380 kr for bensin- og dieselbil med partikkelfilter, 3 343 kr for elbil (fra 1. mars 2026).</p>
-                    
-                    <p><strong>Service og vedlikehold:</strong> Elbiler har lavere servicekostnader (ca. 4 000 kr/år) sammenlignet med fossil (6 000-8 000 kr/år) fordi de har færre bevegelige deler og ikke trenger oljeskift.</p>
+                    <p><strong>Verditap:</strong> Forskjellen på hva bilen er verdt nå og hva den er verdt om et år. Nye biler taper seg vanligvis mest i starten. Du får et godt anslag ved å se hva like biler som er ett år eldre, selges for.</p>
+                    <p><strong>Drivstoff eller strøm:</strong> Kjørelengde ganger forbruk ganger pris. For elbil bør prisen være et snitt av det du betaler hjemme og på hurtiglader.</p>
+                    <p><strong>Bilforsikring:</strong> Det du betaler forsikringsselskapet for selve forsikringen. Ansvarsforsikring er påbudt for alle registrerte biler.</p>
+                    <p><strong>Trafikkforsikringsavgift:</strong> En statlig avgift som forsikringsselskapet krever inn. Kalkulatoren bruker satsen fra tabellen over.</p>
+                    <p><strong>Service, dekk og annet:</strong> Det du faktisk har betalt det siste året er det beste anslaget.</p>
                 </div>
             </div>
-            
+
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false">
-                    <h3 class="collapsible-title">⚡ Elbil vs fossilbil - Detaljert sammenligning</h3>
-                    <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="6 9 12 15 18 9"/>
-                    </svg>
-                </button>
-                <div class="collapsible-content">
-                    <table class="info-table">
-                        <thead>
-                            <tr>
-                                <th>Faktor</th>
-                                <th>Elbil</th>
-                                <th>Bensin/diesel</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Drivstoffkostnad</strong></td>
-                                <td>Lavere (hjemmelading 2-3 kr/10km)</td>
-                                <td>Høyere (bensin 13-15 kr/10km)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Service</strong></td>
-                                <td>Lavere (~4 000 kr/år)</td>
-                                <td>Høyere (~7 000 kr/år)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Verditap</strong></td>
-                                <td>Varierer (ofte høyere %)</td>
-                                <td>Varierer</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Forsikring</strong></td>
-                                <td>Ofte høyere</td>
-                                <td>Lavere</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Bompenger</strong></td>
-                                <td>Rabatt (50-100%)</td>
-                                <td>Full pris</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Parkering</strong></td>
-                                <td>Ofte gratis/rabatt</td>
-                                <td>Full pris</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Avgifter (2026)</strong></td>
-                                <td>3 343 kr + moms over 300k</td>
-                                <td>2 380 kr + vektavgift</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p style="margin-top: 16px;"><strong>NAF-data (oktober 2025):</strong> En elbil til 685 000 kr koster ca. 141 198 kr årlig over 8 år. En dieselbil til 515 000 kr koster 130 306 kr årlig. Elbilen er altså dyrere totalt sett, men forskjellen er liten når man tar hensyn til kjøpsprisen.</p>
-                </div>
-            </div>
-            
-            <div class="collapsible" onclick="toggleCollapsible(this)">
-                <button class="collapsible-header" aria-expanded="false">
-                    <h3 class="collapsible-title">💡 Tips for å spare på bilhold</h3>
+                    <h3 class="collapsible-title">💡 Slik kan du kutte bilkostnadene</h3>
                     <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"/>
                     </svg>
                 </button>
                 <div class="collapsible-content">
                     <ul>
-                        <li><strong>Kjøp brukt (2-3 år gammel):</strong> Du unngår det verste verditapet de første årene, og bilen har fortsatt garanti. Kan spare 50 000-100 000 kr sammenlignet med ny bil.</li>
-                        <li><strong>Velg forsikring med høy egenandel:</strong> Kan redusere premien med 20-30%. Sørg bare for at du har råd til egenandelen ved skade.</li>
-                        <li><strong>Reduser kjørelengden:</strong> Hver 1 000 km mindre årlig sparer ca. 1 000-2 000 kr i drivstoff og reduserer verditapet.</li>
-                        <li><strong>Hjemmelading for elbil:</strong> Sparer 4-5 kr/10km sammenlignet med hurtiglading. For 15 000 km/år betyr dette 6 000-7 500 kr spart.</li>
-                        <li><strong>Gjør enkel vedlikehold selv:</strong> Bytte av dekk, lyspærer, og vindusviskerblader kan spare flere tusen kroner årlig.</li>
-                        <li><strong>Sammenlign forsikring årlig:</strong> Prisene varierer mye mellom selskaper. Bruk sammenligningsverktøy som Finansportalen.no.</li>
-                        <li><strong>Vurder bilkollektiv/deling:</strong> For dem som kjører under 8 000 km/år kan bilkollektiv eller bildeling være billigere enn å eie.</li>
+                        <li><strong>Sammenlign forsikring:</strong> Prisene varierer mellom selskapene. <a href="https://www.finansportalen.no/forsikring/" target="_blank" rel="noopener">Finansportalen</a> fra Forbrukerrådet viser pris fra flere selskaper.</li>
+                        <li><strong>Vurder egenandelen:</strong> Høyere egenandel gir som regel lavere pris, men da betaler du mer selv ved en skade.</li>
+                        <li><strong>Lad hjemme når du kan:</strong> Hurtiglading koster vanligvis mer per kWh enn hjemmelading.</li>
+                        <li><strong>Kjør mindre:</strong> Drivstoff, dekk og service følger kjørelengden.</li>
                     </ul>
                 </div>
             </div>
-            
+
             <h2>❓ Ofte stilte spørsmål</h2>
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false">
@@ -728,11 +358,9 @@
                     </svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>For en gjennomsnittlig mellomklassebil ligger totalkostnaden på ca. <strong>7-8 kr per km</strong>. Dette inkluderer alle kostnader — også verditap, forsikring og service, ikke bare drivstoff.</p>
-                    <p>Kun drivstoffkostnad (marginalkostnad) er ca. 1,3-1,5 kr/km for bensin og 0,2-0,6 kr/km for elbil avhengig av lademetode.</p>
+                    <p>Det kommer an på bilen, hvor mye du kjører og hva du betaler for drivstoff, forsikring og service. Kalkulatoren viser kostnaden per kilometer når alt er tatt med, også verditap og forsikring. Kjører du lite, blir prisen per kilometer høy, fordi de faste kostnadene fordeles på færre kilometer.</p>
                 </div>
             </div>
-            
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false">
                     <h3 class="collapsible-title">Er det billigere å lease eller eie bil?</h3>
@@ -741,33 +369,31 @@
                     </svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>Det kommer an på situasjonen. <strong>Leasing</strong> har forutsigbare kostnader og inkluderer ofte service, men du eier ikke bilen og har kilometerbe grensninger. <strong>Ved kjøp</strong> tar du verditapet selv, men kan selge bilen når du vil og kjøre ubegrenset.</p>
-                    <p>Generelt: Leasing lønner seg for dem som vil ha ny bil hver 3-4 år. Kjøp lønner seg for dem som vil beholde bilen i 8+ år.</p>
+                    <p>Det kommer an på situasjonen. Med <strong>leasing</strong> vet du på forhånd hva du skal betale, men du eier ikke bilen og har en grense for hvor langt du kan kjøre. Når du <strong>eier</strong>, tar du verditapet selv, men du kan selge bilen og bestemme selv hvor lenge du vil ha den. Legg inn leiebeløpet som «andre kostnader» og sett verdien til null, så kan du sammenligne.</p>
                 </div>
             </div>
-            
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false">
-                    <h3 class="collapsible-title">Hva er kjøregodtgjørelse-satsen i 2026?</h3>
+                    <h3 class="collapsible-title">Hva er satsen for kilometergodtgjørelse?</h3>
                     <svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"/>
                     </svg>
                 </button>
                 <div class="collapsible-content">
-                    <p>Skattefri kjøregodtgjørelse er <strong>3,50 kr/km i 2026</strong> (uendret fra 2025). Dette gjelder når du bruker privat bil i jobb. Satsen skal dekke slitasje, drivstoff, forsikring og verditap.</p>
-                    <p>Merk: Arbeidsgivere kan velge å betale mer, men beløp over 3,50 kr/km blir skattepliktig for arbeidstaker.</p>
+                    <p>Skatteetaten fastsetter hvert år hvor mye arbeidsgiveren kan betale skattefritt per kilometer når du bruker egen bil i jobben. Se den gjeldende satsen hos <a href="https://www.skatteetaten.no/satser/kilometergodtgjorelse/" target="_blank" rel="noopener">Skatteetaten</a>.</p>
                 </div>
             </div>
-            
+
             <!-- Kilder og sist oppdatert -->
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Sist oppdatert desember 2026</span>
                 </div>
                 <ul>
-                <li><a href="https://ofv.no/aktuelt/2025/ofvs-avgiftskalkulator-for-2026" target="_blank" rel="noopener">OFV: Avgiftskalkulator for 2026</a> – bilavgifter</li>
-                <li><a href="https://www.naf.no/bilhold/kostnader/hva-koster-det-a-eie-bil" target="_blank" rel="noopener">NAF: Hva koster det å eie bil?</a> – typiske kostnader for bilhold</li>
+                <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/avgifter/saravgifter/om/trafikkforsikringer/" target="_blank" rel="noopener">Skatteetaten: Trafikkforsikringsavgift</a> – satsene for 2026</li>
+                <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/avgiftssatser-2027/id3173439/" target="_blank" rel="noopener">Regjeringen: Avgiftssatser 2027</a> – satsene fra 1. mars 2027</li>
+                <li><a href="https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-003s.pdf" target="_blank" rel="noopener">Stortinget: Innst. 3 S (2026–2027)</a> – vedtatte avgifter for 2027</li>
                 </ul>
                 <p class="sources-box-footer">Kalkulatornorge.no er ikke tilknyttet Skatteetaten, NAV eller andre offentlige etater, og resultatene er estimater. Fant du en feil? <a href="kontakt.html">Gi beskjed</a> · <a href="om-oss.html">Slik lages kalkulatorene</a></p>
             </section>
@@ -819,7 +445,7 @@
                     </div>
                 </a>
             </div>
-            <div class="disclaimer"><p><strong>Viktig:</strong> Denne kalkulatoren gir et estimat. Faktiske kostnader avhenger av din strømleverandør, nettselskap og timepriser. Strømstøtten beregnes time-for-time og kan variere betydelig.</p></div>
+            <div class="disclaimer"><p><strong>Viktig:</strong> Kalkulatoren gir et anslag. Svaret blir ikke bedre enn tallene du legger inn for verditap, drivstoff, forsikring og service.</p></div>
         </div>
         <!-- AD UNIT 2 GOES HERE -->
             <div class="ad-container">
@@ -853,408 +479,81 @@
     </footer>
     
     <!-- JAVASCRIPT -->
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="js/share.js?v=20261223c" defer></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
-        // ============================================
-        // CONSTANTS - NAF/OFV 2026 DATA
-        // ============================================
-        const NAF_DATA_2025 = {
-            elbil: { purchasePrice: 685000, annualCost: 141198, fuel: 0.18, depreciation: 0.45 },
-            diesel: { purchasePrice: 515000, annualCost: 130306, fuel: 0.22, depreciation: 0.42 }
-        };
-        
-        const TAX_2026 = {
-            // Trafikkforsikringsavgift fra 1. mars 2026 (9,16 / 6,52 kr per døgn)
-            elbil: { trafficFee: 3343, momsThreshold: 300000 },
-            fossil: { trafficFee: 2380 }
-        };
-        
-        const CHARGING = { home: 2.0, public: 6.0, consumption: 0.2 };
-        const FUEL = { bensin: 19.5, diesel: 21.0, consumptionBensin: 0.07, consumptionDiesel: 0.06 };
-        
-        const BIGMAC_PRICE = 125;  // NOK per meal in Oslo
-        const REGIONAL_FACTORS = {
-            oslo: 1.00,
-            bergen: 0.75,
-            trondheim: 0.78,
-            smabyer: 0.70
-        };
-        
-        // Chart instances
-        let pieChart = null;
-        let comparisonChart = null;
-        
-        // ============================================
-        // MODE TOGGLE
-        // ============================================
-        function setMode(mode) {
-            const simple = document.getElementById('btnSimple');
-            const advanced = document.getElementById('btnAdvanced');
-            const advancedInputs = document.getElementById('advancedInputs');
-            
-            if (mode === 'simple') {
-                simple.classList.add('active');
-                advanced.classList.remove('active');
-                advancedInputs.style.display = 'none';
-            } else {
-                simple.classList.remove('active');
-                advanced.classList.add('active');
-                advancedInputs.style.display = 'block';
-            }
+        // Satsen for trafikkforsikringsavgiften og regnestykket ligger i js/kalk-core.js (KalkCore.bilkostnad), med kontroll mot fasiten.
+        function kr(num) {
+            return Math.round(num).toLocaleString('nb-NO') + '\u00a0kr';
         }
-        
-        // ============================================
-        // BILTYPE UPDATE
-        // ============================================
+        function desimal(num) {
+            return num.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function erElbil() {
+            return document.getElementById('biltype').value === 'elbil';
+        }
+        function klasse() {
+            const t = document.getElementById('biltype').value;
+            return t === 'elbil' ? 'elbil' : t === 'diesel-uten-filter' ? 'dieselUtenFilter' : 'personbil';
+        }
+        function updatePeriode() {
+            const p = document.getElementById('periode').value;
+            const perDogn = KalkCore.TRAFIKKFORSIKRING[p][klasse()];
+            document.getElementById('periodeHint').textContent = 'Står på forsikringsbeviset. Avgiften blir ' + desimal(perDogn) + ' kr per døgn for denne bilen.';
+        }
         function updateBiltype() {
-            const biltype = document.getElementById('biltype').value;
-            const homeChargingGroup = document.getElementById('homeChargingGroup');
-            const fossilInputs = document.getElementById('fossilInputs');
-            const elbilInputs = document.getElementById('elbilInputs');
-            const serviceHint = document.getElementById('serviceHint');
-            
-            // Show/hide home charging option
-            if (biltype === 'elbil') {
-                homeChargingGroup.style.display = 'block';
-                if (fossilInputs) fossilInputs.style.display = 'none';
-                if (elbilInputs) elbilInputs.style.display = 'grid';
-                if (serviceHint) serviceHint.textContent = 'Elbil: ~4 000 kr, Fossil: ~7 000 kr';
-                document.getElementById('service').value = '4000';
-            } else {
-                homeChargingGroup.style.display = 'none';
-                if (fossilInputs) fossilInputs.style.display = 'grid';
-                if (elbilInputs) elbilInputs.style.display = 'none';
-                if (serviceHint) serviceHint.textContent = 'Elbil: ~4 000 kr, Fossil: ~7 000 kr';
-                document.getElementById('service').value = '6000';
-                
-                // Update fuel price hint
-                if (biltype === 'diesel') {
-                    document.getElementById('drivstoffpris').value = '21.0';
-                } else {
-                    document.getElementById('drivstoffpris').value = '19.5';
-                }
-            }
-            
-            // Update home charging electricity price hint
-            updateHomeChargingPrice();
+            const el = erElbil();
+            document.getElementById('forbrukLabel').textContent = el ? 'Forbruk (kWh per 10 km)' : 'Forbruk (liter per 10 km)';
+            document.getElementById('prisLabel').textContent = el ? 'Strømpris (kr per kWh)' : 'Drivstoffpris (kr per liter)';
+            document.getElementById('prisHint').textContent = el ? 'Snittet av hjemmelading og hurtiglading, med alt inkludert' : 'Prisen der du pleier å fylle';
+            const forbruk = document.getElementById('forbruk'), pris = document.getElementById('pris');
+            if (el && Number(forbruk.value) < 1) { forbruk.value = '2'; pris.value = '2'; }
+            if (!el && Number(forbruk.value) >= 1) { forbruk.value = '0.7'; pris.value = '20'; }
+            updatePeriode();
         }
-        
-        function updateHomeChargingPrice() {
-            const isHome = document.getElementById('homeCharging').checked;
-            const stroempris = document.getElementById('stroempris');
-            const stroemHint = document.getElementById('stroemHint');
-            
-            if (stroempris) {
-                if (isHome) {
-                    stroempris.value = '2.0';
-                    if (stroemHint) stroemHint.textContent = 'Hjemmelading: ~2 kr/kWh';
-                } else {
-                    stroempris.value = '6.0';
-                    if (stroemHint) stroemHint.textContent = 'Hurtiglading: ~6 kr/kWh';
-                }
-            }
-        }
-        
-        // Add event listener
-        if (document.getElementById('homeCharging')) {
-            document.getElementById('homeCharging').addEventListener('change', updateHomeChargingPrice);
-        }
-        
-        // ============================================
-        // NUMBER FORMATTING
-        // ============================================
-        function formatNumber(num) {
-            return Math.round(num).toLocaleString('no-NO') + ' kr';
-        }
-        
-        function formatNumberPlain(num) {
-            return Math.round(num).toLocaleString('no-NO');
-        }
-        
-        // ============================================
-        // MAIN CALCULATION
-        // ============================================
         function calculate() {
-            const biltype = document.getElementById('biltype').value;
             const kjopspris = parseFloat(document.getElementById('kjopspris').value) || 0;
-            const kmAar = parseFloat(document.getElementById('kmAar').value) || 15000;
-            
+            const km = parseFloat(document.getElementById('kmAar').value) || 0;
             if (kjopspris <= 0) {
-                alert('Vennligst oppgi en gyldig kjøpespris');
+                alert('Skriv inn hva bilen er verdt');
                 return;
             }
-            
-            // Get values (check if advanced mode is active)
-            const advancedMode = document.getElementById('advancedInputs').style.display === 'block';
-            
-            let drivstoffKostnad, avgift, verditapKr, forsikring, service, andre;
-            
-            if (advancedMode) {
-                // Advanced mode - use detailed inputs
-                forsikring = parseFloat(document.getElementById('forsikring').value) || 10000;
-                service = parseFloat(document.getElementById('service').value) || 6000;
-                const verditapProsent = parseFloat(document.getElementById('verditap').value) || 12;
-                verditapKr = kjopspris * (verditapProsent / 100);
-                andre = parseFloat(document.getElementById('andreKost').value) || 5000;
-                
-                if (biltype === 'elbil') {
-                    const forbruk = parseFloat(document.getElementById('stroemforbruk').value) || 2.0;
-                    const pris = parseFloat(document.getElementById('stroempris').value) || 2.0;
-                    drivstoffKostnad = (kmAar / 10) * forbruk * pris;
-                } else {
-                    const forbruk = parseFloat(document.getElementById('forbruk').value) || 0.7;
-                    const pris = parseFloat(document.getElementById('drivstoffpris').value) || 19.5;
-                    drivstoffKostnad = (kmAar / 10) * forbruk * pris;
-                }
-            } else {
-                // Simple mode - use estimated values
-                forsikring = 10000;
-                verditapKr = kjopspris * 0.12; // 12% default
-                andre = 5000;
-                
-                if (biltype === 'elbil') {
-                    const homeCharging = document.getElementById('homeCharging').checked;
-                    const elpris = homeCharging ? CHARGING.home : CHARGING.public;
-                    drivstoffKostnad = (kmAar / 10) * 2.0 * elpris;
-                    service = 4000;
-                } else if (biltype === 'diesel') {
-                    drivstoffKostnad = (kmAar / 10) * 0.6 * FUEL.diesel;
-                    service = 7000;
-                } else {
-                    drivstoffKostnad = (kmAar / 10) * 0.7 * FUEL.bensin;
-                    service = 6000;
-                }
-            }
-            
-            // Traffic fee
-            avgift = biltype === 'elbil' ? TAX_2026.elbil.trafficFee : TAX_2026.fossil.trafficFee;
-            
-            // Total
-            const totalAar = verditapKr + drivstoffKostnad + forsikring + avgift + service + andre;
-            const totalMaaned = totalAar / 12;
-            const perKm = totalAar / kmAar;
-            
-            // Update results
-            document.getElementById('resultVerditap').textContent = formatNumber(verditapKr);
-            document.getElementById('resultDrivstoff').textContent = formatNumber(drivstoffKostnad);
-            document.getElementById('resultForsikring').textContent = formatNumber(forsikring);
-            document.getElementById('resultAvgift').textContent = formatNumber(avgift);
-            document.getElementById('resultService').textContent = formatNumber(service);
-            document.getElementById('resultAndre').textContent = formatNumber(andre);
-            document.getElementById('resultTotal').textContent = formatNumber(totalAar);
-            document.getElementById('resultMaaned').textContent = formatNumber(totalMaaned);
-            document.getElementById('resultPerKm').textContent = perKm.toFixed(2) + ' kr/km';
-            
-            // Update label
-            document.getElementById('drivstoffLabel').textContent = biltype === 'elbil' ? 'Strøm (lading)' : 'Drivstoff';
-            
-            // Show results
+            const periode = document.getElementById('periode').value;
+            const r = KalkCore.bilkostnad({
+                biltype: document.getElementById('biltype').value, periode: periode, kjopspris: kjopspris, km: km,
+                forbruk: parseFloat(document.getElementById('forbruk').value) || 0,
+                pris: parseFloat(document.getElementById('pris').value) || 0,
+                verditapProsent: parseFloat(document.getElementById('verditap').value) || 0,
+                forsikring: parseFloat(document.getElementById('forsikring').value) || 0,
+                service: parseFloat(document.getElementById('service').value) || 0,
+                andre: parseFloat(document.getElementById('andreKost').value) || 0
+            });
+            const el = erElbil();
+            document.getElementById('resultTotal').textContent = kr(r.total);
+            document.getElementById('kBilTotal').textContent = kr(r.total);
+            document.getElementById('resultMaaned').textContent = kr(r.perMaaned);
+            document.getElementById('resultPerKm').textContent = desimal(r.perKm) + '\u00a0kr';
+            document.getElementById('resultVerditap').textContent = kr(r.verditap);
+            document.getElementById('kBilVerdiSub').textContent = (parseFloat(document.getElementById('verditap').value) || 0).toLocaleString('nb-NO') + ' % av verdien';
+            document.getElementById('drivstoffLabel').firstChild.textContent = el ? 'Strøm til lading' : 'Drivstoff';
+            document.getElementById('kBilEnergiSub').textContent = km.toLocaleString('nb-NO') + ' km';
+            document.getElementById('resultDrivstoff').textContent = kr(r.energi);
+            document.getElementById('resultForsikring').textContent = kr(r.forsikring);
+            document.getElementById('resultAvgift').textContent = kr(r.avgift);
+            document.getElementById('kBilAvgiftSub').textContent = desimal(r.perDogn) + ' kr per døgn × 365';
+            document.getElementById('resultService').textContent = kr(r.service);
+            document.getElementById('resultAndre').textContent = kr(r.andre);
+            [['kbBilVerdi', r.verditap], ['kbBilEnergi', r.energi], ['kbBilFors', r.forsikring + r.avgift], ['kbBilAnnet', r.service + r.andre]].forEach(([id, v]) => {
+                const b = document.getElementById(id);
+                b.hidden = v <= 0;
+                b.style.width = (v / r.total * 100) + '%';
+            });
             document.getElementById('results').style.display = 'block';
-            
-            // Show all enhanced features
-            document.getElementById('tax-changes-section').style.display = 'block';
-            document.getElementById('pie-chart-section').style.display = 'block';
-            document.getElementById('comparison-section').style.display = 'block';
             document.getElementById('action-buttons-section').style.display = 'block';
-            document.getElementById('savings-section').style.display = 'block';
-            document.getElementById('bigmac-section').style.display = 'block';
-            document.getElementById('regional-section').style.display = 'block';
-            
-            // Generate charts
-            generatePieChart(verditapKr, drivstoffKostnad, forsikring, avgift, service, andre);
-            generateComparisonChart(biltype, totalAar);
-            
-            // Populate savings scenarios
-            populateSavings(biltype, kjopspris, kmAar, totalAar, drivstoffKostnad);
-            
-            // Populate BigMac index
-            populateBigMac(totalAar);
-            
-            // Populate regional comparison
-            populateRegional(totalAar);
-            
-            // Scroll to results
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        
-        // ============================================
-        // PIE CHART
-        // ============================================
-        function generatePieChart(verditap, drivstoff, forsikring, avgift, service, andre) {
-            const ctx = document.getElementById('bilPieChart').getContext('2d');
-            
-            if (pieChart && typeof pieChart.destroy === 'function') {
-                pieChart.destroy();
-            }
-            
-            pieChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Verditap', 'Drivstoff/Strøm', 'Forsikring', 'Avgifter', 'Service', 'Andre'],
-                    datasets: [{
-                        data: [verditap, drivstoff, forsikring, avgift, service, andre],
-                        backgroundColor: KalkTheme.segmentColor,
-                        borderColor: KalkTheme.surfaceColor,
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: { family: "'Inter', sans-serif", size: 12 },
-                                padding: 15,
-                                usePointStyle: true
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = Math.round(context.parsed).toLocaleString('no-NO');
-                                    const total = context.dataset.data.reduce((a,b) => a+b, 0);
-                                    const percent = ((context.parsed / total) * 100).toFixed(1);
-                                    return label + ': ' + value + ' kr (' + percent + '%)';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        // ============================================
-        // COMPARISON CHART (ELBIL VS BENSIN)
-        // ============================================
-        function generateComparisonChart(userBiltype, userTotal) {
-            const ctx = document.getElementById('comparisonChart').getContext('2d');
-            
-            if (comparisonChart && typeof comparisonChart.destroy === 'function') {
-                comparisonChart.destroy();
-            }
-            
-            // NAF data
-            const elbilTotal = NAF_DATA_2025.elbil.annualCost;
-            const dieselTotal = NAF_DATA_2025.diesel.annualCost;
-            
-            comparisonChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Elbil (NAF)', 'Diesel (NAF)', 'Din bil'],
-                    datasets: [{
-                        label: 'Årlig totalkostnad',
-                        data: [elbilTotal, dieselTotal, userTotal],
-                        backgroundColor: ctx => KalkTheme.chartColor([1, 2, 0][ctx.dataIndex]),
-                        borderColor: ctx => KalkTheme.chartColor([1, 2, 0][ctx.dataIndex]),
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return formatNumber(context.parsed.y);
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value) {
-                                    return (value/1000).toFixed(0) + 'k';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-            
-            // Update conclusion
-            let conclusion = '';
-            if (userBiltype === 'elbil') {
-                const diff = userTotal - elbilTotal;
-                if (Math.abs(diff) < 10000) {
-                    conclusion = 'Din elbil ligger nær NAF-snittet for elbiler.';
-                } else if (diff > 0) {
-                    conclusion = `Din elbil koster ${formatNumber(diff)} mer enn NAF-snittet, trolig pga høyere kjøpspris eller forsikring.`;
-                } else {
-                    conclusion = `Din elbil koster ${formatNumber(Math.abs(diff))} mindre enn NAF-snittet! God økonomi.`;
-                }
-            } else {
-                const diff = userTotal - dieselTotal;
-                conclusion = `Sammenlignet med NAF-data for dieselbil: ${diff > 0 ? '+' : ''}${formatNumber(diff)} forskjell.`;
-            }
-            
-            document.getElementById('comparisonConclusion').textContent = conclusion;
-        }
-        
-        // ============================================
-        // POPULATE SAVINGS SCENARIOS
-        // ============================================
-        function populateSavings(biltype, kjopspris, kmAar, totalAar, drivstoffKostnad) {
-            // Scenario 1: Buy used (3 years old) - saves on depreciation
-            const nyBilVerditap = kjopspris * 0.20; // 20% first year for new car
-            const bruktBilVerditap = kjopspris * 0.80 * 0.12; // 12% on 3-year value
-            const verditapSaving = nyBilVerditap - bruktBilVerditap;
-            document.getElementById('savingsBrukt').textContent = formatNumber(verditapSaving);
-            
-            // Scenario 2: Reduce 5000 km/year - saves on fuel
-            const kmReduction = 5000;
-            let fuelSaving;
-            if (biltype === 'elbil') {
-                const homeCharging = document.getElementById('homeCharging')?.checked || false;
-                const elpris = homeCharging ? CHARGING.home : CHARGING.public;
-                fuelSaving = (kmReduction / 10) * 2.0 * elpris;
-            } else {
-                const fuelPrice = biltype === 'diesel' ? FUEL.diesel : FUEL.bensin;
-                fuelSaving = (kmReduction / 10) * 0.7 * fuelPrice;
-            }
-            document.getElementById('savingsKm').textContent = formatNumber(fuelSaving);
-            
-            // Scenario 3: Home charging vs fast charging (only for elbil)
-            if (biltype === 'elbil') {
-                const homePrice = CHARGING.home;
-                const publicPrice = CHARGING.public;
-                const chargingSaving = (kmAar / 10) * 2.0 * (publicPrice - homePrice);
-                document.getElementById('savingsLading').textContent = formatNumber(chargingSaving);
-            } else {
-                // For fossil cars, show maintenance saving
-                const maintenanceSaving = 3000; // Elbil saves ~3000 kr/year on service
-                document.getElementById('savingsLading').textContent = formatNumber(maintenanceSaving);
-                document.querySelector('#savings-section .savings-grid .savings-card:last-child .savings-label').textContent = 'Bytt til elbil';
-                document.querySelector('#savings-section .savings-grid .savings-card:last-child .savings-sub').textContent = 'Lavere service';
-            }
-        }
-        
-        // ============================================
-        // POPULATE BIGMAC INDEX
-        // ============================================
-        function populateBigMac(totalAar) {
-            const bigmacCount = Math.floor(totalAar / BIGMAC_PRICE);
-            document.getElementById('bigmacCount').textContent = formatNumberPlain(bigmacCount);
-        }
-        
-        // ============================================
-        // POPULATE REGIONAL COMPARISON
-        // ============================================
-        function populateRegional(totalAar) {
-            // Oslo is baseline (100%)
-            document.getElementById('osloValue').textContent = formatNumber(totalAar);
-            
-            // Other cities have better purchasing power (lower costs)
-            document.getElementById('bergenValue').textContent = formatNumber(totalAar / REGIONAL_FACTORS.bergen);
-            document.getElementById('trondheimValue').textContent = formatNumber(totalAar / REGIONAL_FACTORS.trondheim);
-            document.getElementById('smabyerValue').textContent = formatNumber(totalAar / REGIONAL_FACTORS.smabyer);
-        }
-        
+
         // ============================================
         // COLLAPSIBLE TOGGLE
         // ============================================
@@ -1265,118 +564,6 @@
             var isOpen = element.classList.toggle('open');
             var header = element.querySelector('.collapsible-header');
             if (header) header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        }
-        
-        // ============================================
-        // PDF DOWNLOAD
-        // ============================================
-        function downloadPDF() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            const biltype = document.getElementById('biltype').options[document.getElementById('biltype').selectedIndex].text;
-            const total = document.getElementById('resultTotal').textContent;
-            const maaned = document.getElementById('resultMaaned').textContent;
-            const perKm = document.getElementById('resultPerKm').textContent;
-            
-            doc.setFontSize(20);
-            doc.setTextColor(196, 83, 58);
-            doc.text('Bilkostnad Beregning 2026', 20, 20);
-            
-            doc.setFontSize(10);
-            doc.setTextColor(100);
-            const today = new Date().toLocaleDateString('no-NO');
-            doc.text('Dato: ' + today, 20, 30);
-            
-            doc.setFontSize(12);
-            doc.setTextColor(0);
-            doc.text('Biltype: ' + biltype, 20, 50);
-            doc.text('Total årlig kostnad: ' + total, 20, 60);
-            doc.text('Per måned: ' + maaned, 20, 70);
-            doc.text('Kostnad per km: ' + perKm, 20, 80);
-            
-            doc.setFontSize(10);
-            doc.text('Se detaljert oversikt på kalkulatoren for fullstendig kostnadsfordeling.', 20, 100);
-            
-            doc.setFontSize(8);
-            doc.setTextColor(150);
-            doc.text('Generert av Kalkulatornorge.no - Basert på NAF-data', 20, 280);
-            doc.text('Dette er et estimat. Faktiske kostnader kan variere.', 20, 285);
-            
-            doc.save('bilkostnad-2026.pdf');
-        }
-        
-        // ============================================
-        // SOCIAL SHARING
-        // ============================================
-        function shareToX() {
-            const text = 'Sjekk de VIRKELIGE bilkostnadene - ikke bare kjøpeprisen! Bruk denne gratis kalkulatoren:';
-            const url = 'https://kalkulatornorge.no/bilkostnad.html';
-            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
-        }
-        
-        function shareToFacebook() {
-            const url = 'https://kalkulatornorge.no/bilkostnad.html';
-            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
-        }
-        
-        function shareToLinkedIn() {
-            const url = 'https://kalkulatornorge.no/bilkostnad.html';
-            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-        }
-        
-        function copyToClipboard() {
-            const url = 'https://kalkulatornorge.no/bilkostnad.html';
-            navigator.clipboard.writeText(url).then(() => {
-                alert('✅ Lenke kopiert til utklippstavlen!');
-            }).catch(() => {
-                alert('❌ Kunne ikke kopiere lenke');
-            });
-        }
-        
-        // ============================================
-        // EMAIL RESULTS
-        // ============================================
-        function emailResults() {
-            const biltype = document.getElementById('biltype').options[document.getElementById('biltype').selectedIndex].text;
-            const total = document.getElementById('resultTotal').textContent;
-            const maaned = document.getElementById('resultMaaned').textContent;
-            const perKm = document.getElementById('resultPerKm').textContent;
-            
-            const emailText = `Mine bilkostnader 2026:
-
-Biltype: ${biltype}
-Total årlig kostnad: ${total}
-Per måned: ${maaned}
-Kostnad per km: ${perKm}
-
-Beregnet med Kalkulatornorge.no
-https://kalkulatornorge.no/bilkostnad.html
-
----
-Dette er et estimat basert på NAF-data. Faktiske kostnader kan variere.`;
-            
-            document.getElementById('emailContent').value = emailText;
-            document.getElementById('emailModal').style.display = 'block';
-        }
-        
-        function closeEmailModal() {
-            document.getElementById('emailModal').style.display = 'none';
-        }
-        
-        function copyEmailContent() {
-            const emailText = document.getElementById('emailContent');
-            emailText.select();
-            document.execCommand('copy');
-            alert('✅ Innhold kopiert! Lim inn i din e-post.');
-        }
-        
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('emailModal');
-            if (event.target == modal) {
-                modal.style.display = 'none';
-            }
         }
         
         // ============================================

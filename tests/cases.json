@@ -656,8 +656,9 @@
     },
     {
       "page": "stromkostnad.html",
-      "name": "Strøm 1 000 kWh, spot 150 øre (med strømstøtte)",
+      "name": "Strøm 1 000 kWh, spot 150 øre (med strømstøtte) (2026)",
       "set": {
+        "year": "2026",
         "consumption": 1000,
         "spotPrice": 150,
         "gridVariable": 30,
@@ -675,8 +676,9 @@
     },
     {
       "page": "stromkostnad.html",
-      "name": "Strøm 1 000 kWh, spot 70 øre (under terskel)",
+      "name": "Strøm 1 000 kWh, spot 70 øre (under terskel) (2026)",
       "set": {
+        "year": "2026",
         "consumption": 1000,
         "spotPrice": 70,
         "gridVariable": 30,
@@ -690,30 +692,202 @@
       "kilde": "Som over; ingen strømstøtte under 77 øre."
     },
     {
-      "page": "bilkostnad.html",
-      "name": "Trafikkforsikringsavgift elbil",
+      "page": "stromkostnad.html",
+      "name": "Strøm 1 000 kWh, spot 150 øre (2027)",
       "set": {
-        "biltype": "elbil",
-        "kjopspris": 500000,
-        "kmAar": 15000
+        "year": "2027",
+        "consumption": 1000,
+        "spotPrice": 150,
+        "gridVariable": 30,
+        "gridFixed": 300,
+        "region": "south",
+        "useNorgespris": false
       },
       "expect": {
-        "resultAvgift": 3343
+        "resultTax": 73,
+        "resultSupport": -799,
+        "resultTotal": 1930
       },
-      "kilde": "Fra 1. mars 2026: 9,16 kr per døgn = 3 343 kr per år (Skatteetaten / NAF)."
+      "kilde": "Elavgift 7,32 øre/kWh (Innst. 3 S (2026–2027) vedtak XXI § 2), Enova 1 øre, mva 25 %, strømstønad 90 % over 79 øre (Regjeringen: Endringar frå 1. januar 2027). 1 500 + 300 + 300 + 73,20 + 10 = 2 183,20; mva 545,80; støtte 1 000 × 0,71 × 0,9 × 1,25 = 798,75; total 1 930,25."
+    },
+    {
+      "page": "stromkostnad.html",
+      "name": "Strøm 1 000 kWh, spot 70 øre (2027)",
+      "set": {
+        "year": "2027",
+        "consumption": 1000,
+        "spotPrice": 70,
+        "gridVariable": 30,
+        "gridFixed": 300,
+        "region": "south",
+        "useNorgespris": false
+      },
+      "expect": {
+        "resultTotal": 1729
+      },
+      "kilde": "700 + 300 + 300 + 73,20 + 10 = 1 383,20 × 1,25 = 1 729. Ingen støtte under 79 øre."
+    },
+    {
+      "page": "stromkostnad.html",
+      "name": "Strøm med Norgespris i Nordland/Troms (2027)",
+      "set": {
+        "year": "2027",
+        "consumption": 1500,
+        "spotPrice": 150,
+        "gridVariable": 30,
+        "gridFixed": 300,
+        "region": "north",
+        "useNorgespris": true
+      },
+      "expect": {
+        "resultTotal": 1550,
+        "resultMva": 0
+      },
+      "kilde": "Norgespris 45 øre uten mva (Regjeringen, 2027). Uten mva i Nord-Norge. 675 + 450 + 300 + 109,80 + 15 = 1 549,80."
+    },
+    {
+      "page": "stromkostnad.html",
+      "name": "Strøm i innsatssonen, uten elavgift (2027)",
+      "set": {
+        "year": "2027",
+        "consumption": 1000,
+        "spotPrice": 70,
+        "gridVariable": 30,
+        "gridFixed": 300,
+        "region": "innsats",
+        "useNorgespris": false
+      },
+      "expect": {
+        "resultTax": 0,
+        "resultTotal": 1310
+      },
+      "kilde": "Skatteetaten: husholdninger i innsatssonen har fritak for elavgift; uten mva. 700 + 300 + 300 + 0 + 10 = 1 310."
+    },
+    {
+      "page": "stromkostnad.html",
+      "name": "Strøm 6 000 kWh, støtte bare for 5 000 kWh (2027)",
+      "set": {
+        "year": "2027",
+        "consumption": 6000,
+        "spotPrice": 150,
+        "gridVariable": 30,
+        "gridFixed": 300,
+        "region": "south",
+        "useNorgespris": false
+      },
+      "expect": {
+        "resultSupport": -3994,
+        "resultTotal": 10505
+      },
+      "kilde": "Regjeringen, strømtiltak: strømstønad for opptil 5 000 kWh per måned. 9 000 + 1 800 + 300 + 439,20 + 60 = 11 599,20; mva 2 899,80; støtte 5 000 × 0,71 × 0,9 × 1,25 = 3 993,75; total 10 505,25."
     },
     {
       "page": "bilkostnad.html",
-      "name": "Trafikkforsikringsavgift bensinbil",
+      "name": "Elbil, forsikring fornyes 1.3.2026–28.2.2027",
       "set": {
-        "biltype": "bensin",
-        "kjopspris": 400000,
-        "kmAar": 15000
+        "biltype": "elbil",
+        "periode": "2026",
+        "kjopspris": 500000,
+        "verditap": 12,
+        "kmAar": 15000,
+        "forbruk": 2,
+        "pris": 2,
+        "forsikring": 10000,
+        "service": 4000,
+        "andreKost": 5000
       },
       "expect": {
-        "resultAvgift": 2380
+        "resultVerditap": 60000,
+        "resultDrivstoff": 6000,
+        "resultAvgift": 3343,
+        "resultTotal": 88343
       },
-      "kilde": "Fra 1. mars 2026: 6,52 kr per døgn = 2 380 kr per år (Skatteetaten / NAF)."
+      "kilde": "Trafikkforsikringsavgift per døgn (Skatteetaten 2026; Prop. 1 LS (2026–2027) og Innst. 3 S (2026–2027) fra 1.3.2027) × 365. Resten er brukerens egne tall. 9,16 × 365 = 3 343,40. 60 000 + 6 000 + 10 000 + 3 343,40 + 4 000 + 5 000 = 88 343,40."
+    },
+    {
+      "page": "bilkostnad.html",
+      "name": "Elbil, forsikring fornyes fra 1.3.2027",
+      "set": {
+        "biltype": "elbil",
+        "periode": "2027",
+        "kjopspris": 500000,
+        "verditap": 12,
+        "kmAar": 15000,
+        "forbruk": 2,
+        "pris": 2,
+        "forsikring": 10000,
+        "service": 4000,
+        "andreKost": 5000
+      },
+      "expect": {
+        "resultAvgift": 3435,
+        "resultTotal": 88435
+      },
+      "kilde": "Trafikkforsikringsavgift per døgn (Skatteetaten 2026; Prop. 1 LS (2026–2027) og Innst. 3 S (2026–2027) fra 1.3.2027) × 365. Resten er brukerens egne tall. 9,41 × 365 = 3 434,65. Total 88 434,65."
+    },
+    {
+      "page": "bilkostnad.html",
+      "name": "Bensinbil, 2026-sats",
+      "set": {
+        "biltype": "bensin",
+        "periode": "2026",
+        "kjopspris": 400000,
+        "verditap": 12,
+        "kmAar": 15000,
+        "forbruk": 0.7,
+        "pris": 20,
+        "forsikring": 10000,
+        "service": 6000,
+        "andreKost": 5000
+      },
+      "expect": {
+        "resultDrivstoff": 21000,
+        "resultAvgift": 2380,
+        "resultTotal": 92380
+      },
+      "kilde": "Trafikkforsikringsavgift per døgn (Skatteetaten 2026; Prop. 1 LS (2026–2027) og Innst. 3 S (2026–2027) fra 1.3.2027) × 365. Resten er brukerens egne tall. 6,52 × 365 = 2 379,80. 48 000 + 21 000 + 10 000 + 2 379,80 + 6 000 + 5 000 = 92 379,80."
+    },
+    {
+      "page": "bilkostnad.html",
+      "name": "Diesel uten partikkelfilter, 2027-sats",
+      "set": {
+        "biltype": "diesel-uten-filter",
+        "periode": "2027",
+        "kjopspris": 300000,
+        "verditap": 10,
+        "kmAar": 20000,
+        "forbruk": 0.6,
+        "pris": 21,
+        "forsikring": 9000,
+        "service": 7000,
+        "andreKost": 4000
+      },
+      "expect": {
+        "resultAvgift": 3037,
+        "resultTotal": 78237
+      },
+      "kilde": "Trafikkforsikringsavgift per døgn (Skatteetaten 2026; Prop. 1 LS (2026–2027) og Innst. 3 S (2026–2027) fra 1.3.2027) × 365. Resten er brukerens egne tall. 8,32 × 365 = 3 036,80. 30 000 + 25 200 + 9 000 + 3 036,80 + 7 000 + 4 000 = 78 236,80."
+    },
+    {
+      "page": "bilkostnad.html",
+      "name": "Hybrid regnes som personbil, 2026-sats",
+      "set": {
+        "biltype": "hybrid",
+        "periode": "2026",
+        "kjopspris": 350000,
+        "verditap": 8,
+        "kmAar": 12000,
+        "forbruk": 0.5,
+        "pris": 20,
+        "forsikring": 8000,
+        "service": 5000,
+        "andreKost": 3000
+      },
+      "expect": {
+        "resultAvgift": 2380,
+        "resultTotal": 58380
+      },
+      "kilde": "Trafikkforsikringsavgift per døgn (Skatteetaten 2026; Prop. 1 LS (2026–2027) og Innst. 3 S (2026–2027) fra 1.3.2027) × 365. Resten er brukerens egne tall. 6,52 × 365 = 2 379,80. 28 000 + 12 000 + 8 000 + 2 379,80 + 5 000 + 3 000 = 58 379,80."
     },
     {
       "page": "barnebidrag.html",
@@ -734,7 +908,7 @@
     },
     {
       "page": "barnebidrag.html",
-      "name": "Barnebidrag 0-5 år, 25 %-regelen",
+      "name": "Barnebidrag 0-5 år, 300 000 kr alene: ingen bidragsevne",
       "set": {
         "childAge": "0-5",
         "payerIncome": 300000,
@@ -743,9 +917,9 @@
       },
       "expect": {
         "resultNetCost": 7669,
-        "resultMonthly": 6250
+        "resultMonthly": 0
       },
-      "kilde": "Bidraget kan ikke overstige 25 % av bidragspliktiges bruttoinntekt (300 000 / 12 × 25 % = 6 250)."
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. 300 000: skatt 22 % × 110 060 = 24 213,20; trinnskatt 73 900 × 1,7 % = 1 256,30; trygdeavgift 22 800; netto 251 730,50 / 12 = 20 977,54 − 24 738 < 0, altså evne 0 og bidrag 0. (Tidligere fasit 6 250 kr tok ikke med bidragsevnen.)"
     },
     {
       "page": "barnebidrag.html",
@@ -776,6 +950,59 @@
         "resultMonthly": 0
       },
       "kilde": "50 % av 11 563 = 5 782; samværsfradrag klasse 4, 15+ år: 5 880 → 0."
+    },
+    {
+      "page": "barnebidrag.html",
+      "name": "Barnebidrag 0-5 år, samboer med eget barn, utvidet barnetrygd, klasse 1",
+      "set": {
+        "childAge": "0-5",
+        "payerIncome": 500000,
+        "payerHousehold": "samboer",
+        "payerKids": 1,
+        "receiverIncome": 200000,
+        "extendedBenefit": true,
+        "custody": "1"
+      },
+      "expect": {
+        "resultNetCost": 7669,
+        "resultShare": 5247,
+        "resultMonthly": 4861
+      },
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Mottakers inntekt 200 000 + 30 864 = 230 864; andel 500 000 / 730 864; 7 669 × andel = 5 246,53. Evne: netto 384 951,40 / 12 = 32 079,28 − 10 442 − 7 833 − 4 652 = 9 152,28. 5 246,53 − 386 = 4 860,53."
+    },
+    {
+      "page": "barnebidrag.html",
+      "name": "Barnebidrag 15-18 år, 400 000 kr alene: begrenset av bidragsevnen",
+      "set": {
+        "childAge": "15-18",
+        "payerIncome": 400000,
+        "receiverIncome": 100000,
+        "custody": "0"
+      },
+      "expect": {
+        "resultNetCost": 11563,
+        "resultShare": 9250,
+        "resultLimited": 1808,
+        "resultMonthly": 1808
+      },
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Andel 80 % × 11 563 = 9 250,40. Evne: skatt 22 % × 210 060 = 46 213,20; trinnskatt 1 567,40 + 81 700 × 4 % = 4 835,40; trygdeavgift 30 400; netto 318 551,40 / 12 = 26 545,95 − 24 738 = 1 807,95."
+    },
+    {
+      "page": "barnebidrag.html",
+      "name": "Barnebidrag 15-18 år, 420 000 kr samboer: begrenset til 25 %",
+      "set": {
+        "childAge": "15-18",
+        "payerIncome": 420000,
+        "payerHousehold": "samboer",
+        "receiverIncome": 0,
+        "custody": "3"
+      },
+      "expect": {
+        "resultLimited": 8750,
+        "resultCustody": -4684,
+        "resultMonthly": 4066
+      },
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Andel 100 % = 11 563; 5/6 = 9 635,83; 25 % av 420 000 / 12 = 8 750; evne: netto 331 831,40 / 12 = 27 652,62 − 18 275 = 9 377,62. Laveste er 8 750; minus samværsfradrag klasse 3 (4 684) = 4 066."
     },
     {
       "page": "tilhengervekt.html",

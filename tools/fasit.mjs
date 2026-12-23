@@ -38,6 +38,15 @@ const MAP = {
   'timelonn-frilanser.html': { f: 'frilanser', args: (s) => [{ netto: nettoFraFasit(Number(s.targetSalary)), skattProsent: s.taxRate === '' ? 0 : Number(s.taxRate),
       pensjonProsent: Number(s.pensionRate), kostnader: Number(s.expenses), bufferProsent: Number(s.buffer), uker: Number(s.weeksPerYear), timerPerUke: Number(s.hoursPerWeek), year: 2027 }],
     fields: { resultNet: 'netto', resultTax: 'skatt', resultTotal: 'omsetning', resultHourlyExMva: 'timeprisEks' } },
+  'stromkostnad.html': { f: 'strom', args: (s) => [{ kwh: Number(s.consumption), spot: Number(s.spotPrice), nettVar: Number(s.gridVariable), nettFast: Number(s.gridFixed),
+      mva: s.region !== 'north' && s.region !== 'innsats', elavgiftFritak: s.region === 'innsats', norgespris: Boolean(s.useNorgespris), year: Number(s.year || 2027) }],
+    fields: { resultTax: 'elavgift', resultMva: 'mva', resultSupport: 'stotte', resultTotal: 'total' } },
+  'bilkostnad.html': { f: 'bilkostnad', args: (s) => [{ biltype: s.biltype, periode: String(s.periode), kjopspris: Number(s.kjopspris), verditapProsent: Number(s.verditap),
+      km: Number(s.kmAar), forbruk: Number(s.forbruk), pris: Number(s.pris), forsikring: Number(s.forsikring), service: Number(s.service), andre: Number(s.andreKost) }],
+    fields: { resultVerditap: 'verditap', resultDrivstoff: 'energi', resultAvgift: 'avgift', resultTotal: 'total' } },
+  'barnebidrag.html': { f: 'barnebidrag', args: (s) => [{ alder: s.childAge, bpInntekt: Number(s.payerIncome), bmInntekt: Number(s.receiverIncome), samvaer: Number(s.custody),
+      bpSamboer: s.payerHousehold === 'samboer', egneBarn: Number(s.payerKids || 0), utvidet: Boolean(s.extendedBenefit) }],
+    fields: { resultNetCost: 'u', resultShare: 'andelsbelop', resultLimited: 'foerSamvaer', resultCustody: 'samvaer', resultMonthly: 'bidrag' } },
   'overtid.html': { f: 'overtid', args: (s) => [Number(s.salary), Number(s.hoursPerWeek || 37.5), Number(s.overtimeHours), Number(s.overtimeType || 40)],
     fields: { resultTotal: 'total' } }
 };
