@@ -1,6 +1,8 @@
-name: Kalkulatortest
+name: Kalkulatortest og publisering
 
-# Kjører ved hver push og pull request. Rødt kryss på GitHub = minst én kalkulator viser feil tall.
+# Kjører ved hver push og pull request. Rødt kryss = minst én test feilet.
+# Nettsiden publiseres BARE fra main, og BARE når alle testene er grønne.
+# (Krever én innstilling på GitHub: Settings → Pages → Source: «GitHub Actions».)
 on:
   push:
   pull_request:
@@ -17,3 +19,25 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
+
+  publiser:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

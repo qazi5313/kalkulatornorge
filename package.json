@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tools/i18n/build.mjs --check && node tests/run.mjs"
+    "test": "node tools/fasit.mjs --check && node tools/i18n/build.mjs --check && node tests/run.mjs && node tests/kontroll.mjs"
   },
   "devDependencies": {
     "acorn": "^8.19.2",
