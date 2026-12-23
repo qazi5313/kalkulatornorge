@@ -24,9 +24,10 @@
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="/js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer=""></script>
-    <script src="/js/share.js?v=20261112" defer=""></script>
+    <script src="/js/share.js?v=20261223" defer=""></script>
     <meta property="og:title" content="Калькулятор понаднормових 2026 | Kalkulatornorge.no">
     <meta property="og:description" content="Розрахуйте оплату понаднормових із доплатою 40% або 100%.">
     <meta property="og:type" content="website">
@@ -67,18 +68,6 @@
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -204,26 +193,18 @@
             </div>
             <button class="calc-btn" onclick="calculate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Розрахувати оплату понаднормових</button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Опис</th><th>Сума</th></tr></thead>
-                    <tbody>
-                        <tr><td>Погодинна ставка (база)</td><td id="resultTimelonn">0 kr</td></tr>
-                        <tr class="highlight"><td>Доплата за понаднормову годину</td><td id="resultTillegg">0 kr</td></tr>
-                        <tr><td>Погодинна ставка з доплатою</td><td id="resultTimeMedTillegg">0 kr</td></tr>
-                        <tr><td>Кількість понаднормових годин</td><td id="resultTimer">0 годин</td></tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Оплата понаднормових разом</div>
-                        <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub">До податків</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Оплата понаднормової роботи, до сплати податку</p>
+                    <p class="kr-big" id="resultTotal">0 kr</p>
+                    <p class="kr-sub" id="kOtSub" data-t-en="1 понаднормова година з надбавкою {pst}." data-t-flere="Понаднормових годин: {timer}, надбавка {pst}."></p>
+                    <div class="kr-bar" role="img" aria-label="Звичайна оплата за години та надбавка за понаднормову роботу">
+                        <i class="kr-c1" id="kbOtBase"></i><i class="kr-c2" id="kbOtTillegg"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Доплата</div>
-                        <div class="monthly-value" id="resultProsent">40%</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span>Звичайна погодинна оплата за ці години<small id="kOtBaseSub" data-t-tekst="{timer} × {kr}"></small></span><b id="kOtBase">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Надбавка за понаднормову роботу<small id="kOtTilleggSub" data-t-tekst="{timer} × {kr}"></small></span><b id="kOtTillegg">0 kr</b></li>
+                    </ul>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -235,22 +216,37 @@
                 </script>
                 </div>
 
-                <div class="share-bar">
-                    <h3 class="share-bar-title">Поширити й зберегти</h3>
-                    <div class="share-bar-actions">
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.pdf()">Завантажити PDF</button>
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.email()">Надіслати електронною поштою</button>
-                    </div>
-                    <p class="share-bar-hint">Поділіться калькулятором з іншими:</p>
-                    <div class="share-bar-social">
-                        <button type="button" class="share-btn" onclick="KalkShare.x()">X</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.facebook()">Facebook</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.linkedin()">LinkedIn</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.copy()">Копіювати</button>
-                    </div>
-                </div>
             </div>
         </div>
+
+        <section id="kOtTime" class="kr kr-card" style="display: none;">
+            <h2>Як розраховано понаднормову роботу</h2>
+            <ul class="kr-rows plain">
+                <li><span>Погодинна оплата<small id="kOtTimeSub" data-t-tekst="Місячна зарплата × 12, поділена на 52 тижні та {timer} год на тиждень"></small></span><b id="resultTimelonn">0 kr</b></li>
+                <li><span id="kOtProsentLabel" data-t-tekst="Надбавка за понаднормову роботу, {pst}">Надбавка за понаднормову роботу</span><b id="resultTillegg">0 kr</b></li>
+                <li class="sum"><span>Погодинна ставка з доплатою</span><b id="resultTimeMedTillegg">0 kr</b></li>
+            </ul>
+            <p class="kr-note">За законом про робоче середовище надбавка має становити щонайменше 40 %. Колективна угода або трудовий договір можуть давати більше.</p>
+        </section>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Посилання скопійовано" data-t-ikke-kopiert="Не вдалося скопіювати посилання" style="display: none;">
+            <h2>Зберегти або поділитися</h2>
+            <p class="kr-lead">Ваш результат або посилання на калькулятор.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"></path></svg>Завантажити PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Надіслати поштою</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>Поширити</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Поділитися в X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Поділитися у Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Поділитися в LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Копіювати посилання"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></button>
+                </div>
+            </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg><h3>Про розрахунок</h3></div>
@@ -386,9 +382,23 @@
     </footer>
     
     <script src="/js/kalk-core.js?v=20261222"></script>
+    <script src="/js/del.js?v=20261223" defer=""></script>
     <script>
+        // Desimaltegn etter sidens språk (engelsk: punktum)
+        const NUM_LOCALE = (document.documentElement.lang || '').startsWith('en') ? 'en-GB' : 'nb-NO';
         function formatNumber(num) {
-            return Math.round(num).toLocaleString('no-NO') + ' kr';
+            return Math.round(num).toLocaleString('no-NO') + '\u00a0kr';
+        }
+        function formatKrExact(num) {
+            return num.toLocaleString(NUM_LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0kr';
+        }
+        function formatHours(h) {
+            return h.toLocaleString(NUM_LOCALE, { maximumFractionDigits: 2 });
+        }
+        // Tekstmaler står i data-t-*-attributtene i HTML-en ({navn} byttes ut)
+        function setTemplate(id, key, values) {
+            const el = document.getElementById(id);
+            el.textContent = (el.getAttribute('data-t-' + key) || '').replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
         }
 
         function calculate() {
@@ -401,15 +411,28 @@
             if (overtimeHours <= 0) { alert('Введіть, будь ласка, кількість понаднормових годин'); return; }
             
             const o = KalkCore.overtid(monthlySalary, hoursPerWeek, overtimeHours, overtimePercent);
-            const hourlyRate = o.timelonn, overtimeBonus = o.tillegg, hourlyWithBonus = o.medTillegg, totalPay = o.total;
-            document.getElementById('resultTimelonn').textContent = formatNumber(hourlyRate) + '/t';
-            document.getElementById('resultTillegg').textContent = '+' + formatNumber(overtimeBonus) + '/t';
-            document.getElementById('resultTimeMedTillegg').textContent = formatNumber(hourlyWithBonus) + '/t';
-            document.getElementById('resultTimer').textContent = overtimeHours + ' год';
-            document.getElementById('resultTotal').textContent = formatNumber(totalPay);
-            document.getElementById('resultProsent').textContent = overtimePercent + '%';
+            const pst = overtimePercent + '\u00a0%';
+            const timer = formatHours(overtimeHours);
+            const base = o.timelonn * overtimeHours, bonus = o.tillegg * overtimeHours;
+            
+            document.getElementById('resultTotal').textContent = formatNumber(o.total);
+            setTemplate('kOtSub', overtimeHours === 1 ? 'en' : 'flere', { timer: timer, pst: pst });
+            document.getElementById('kbOtBase').style.width = (base / o.total * 100) + '%';
+            document.getElementById('kbOtTillegg').style.width = (bonus / o.total * 100) + '%';
+            document.getElementById('kOtBase').textContent = formatNumber(base);
+            document.getElementById('kOtTillegg').textContent = formatNumber(bonus);
+            setTemplate('kOtBaseSub', 'tekst', { timer: timer, kr: formatKrExact(o.timelonn) });
+            setTemplate('kOtTilleggSub', 'tekst', { timer: timer, kr: formatKrExact(o.tillegg) });
+            
+            setTemplate('kOtTimeSub', 'tekst', { timer: formatHours(hoursPerWeek) });
+            setTemplate('kOtProsentLabel', 'tekst', { pst: pst });
+            document.getElementById('resultTimelonn').textContent = formatNumber(o.timelonn);
+            document.getElementById('resultTillegg').textContent = formatNumber(o.tillegg);
+            document.getElementById('resultTimeMedTillegg').textContent = formatNumber(o.medTillegg);
             
             document.getElementById('results').style.display = 'block';
+            document.getElementById('kOtTime').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 

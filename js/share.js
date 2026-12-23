@@ -35,6 +35,18 @@
             if (label.classList.contains('result-card-title')) value = label.parentElement.querySelector('.result-card-subtitle');
             if (value) rows.push([clean(label.textContent), clean(value.textContent)]);
         });
+        // Resultatkortene (css/resultat.css): svaret øverst og radene med beløp
+        document.querySelectorAll('.kr .kr-k').forEach(function (k) {
+            var v = k.nextElementSibling;
+            if (v && k.offsetParent !== null) rows.push([clean(k.textContent), clean(v.textContent)]);
+        });
+        document.querySelectorAll('.kr .kr-rows li').forEach(function (li) {
+            var b = li.querySelector(':scope > b'), label = li.querySelector(':scope > span:last-of-type');
+            if (!b || !label || li.offsetParent === null) return;
+            var l = label.cloneNode(true);
+            l.querySelectorAll('small').forEach(function (s) { s.remove(); });
+            rows.push([clean(l.textContent), clean(b.textContent)]);
+        });
         return rows;
     }
 
@@ -72,7 +84,8 @@
             y += 6;
             doc.setFontSize(9);
             doc.text('Beregningen er veiledende. Se ' + pageUrl() + ' for detaljer.', 20, y);
-            doc.save(pageTitle().toLowerCase().replace(/[^a-z0-9æøå]+/g, '-') + '.pdf');
+            var name = pageTitle().toLowerCase().replace(/[^a-z0-9æøå]+/g, '-').replace(/^-+|-+$/g, '');
+            doc.save((name.length > 5 ? name : 'kalkulatornorge') + '.pdf');
         });
     }
 

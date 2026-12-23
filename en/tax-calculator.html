@@ -30,12 +30,10 @@
     <link rel="stylesheet" href="/css/design-system.css?v=20261117">
     <link rel="stylesheet" href="/css/components.css?v=20261222">
     <link rel="stylesheet" href="/css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <link rel="stylesheet" href="/css/skatt-forklaring.css?v=20261222">
     <script src="/js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer=""></script>
-    
-    <!-- Chart.js Library -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer=""></script>
     
     <!-- jsPDF Library for PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer=""></script>
@@ -50,18 +48,6 @@
     <style>
         .form-input { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; }
         .form-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.tax-row td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.tax-row td:last-child { color: var(--color-primary); }
-        .results-table tr.subtotal td { font-weight: 600; background: var(--color-background); border-top: 2px solid var(--color-border); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -323,64 +309,24 @@
                 Calculate tax
             </button>
             
-            <!-- Results Section -->
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>Description</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Gross income</td>
-                            <td id="resultBrutto">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td id="labelMinstefradrag">Standard deduction (46%, max 99 550 kr)</td>
-                            <td id="resultMinstefradrag">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Personal allowance</td>
-                            <td id="resultPersonfradrag">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Own deductions</td>
-                            <td id="resultEgneFradrag">0 kr</td>
-                        </tr>
-                        <tr>
-                            <td>Ordinary income</td>
-                            <td id="resultAlminnelig">0 kr</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td>Bracket tax</td>
-                            <td id="resultTrinnskatt">0 kr</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td>Tax on ordinary income (22%)</td>
-                            <td id="resultKommuneskatt">0 kr</td>
-                        </tr>
-                        <tr class="tax-row">
-                            <td id="labelTrygdeavgift">National insurance contribution (7.5%)</td>
-                            <td id="resultTrygdeavgift">0 kr</td>
-                        </tr>
-                        <tr class="subtotal">
-                            <td>Total tax</td>
-                            <td id="resultTotalSkatt">0 kr</td>
-                        </tr>
-                    </tbody>
-                </table>
-                
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Net annual salary</div>
-                        <div class="total-value" id="resultNettoAar">0 kr</div>
+            <!-- Resultat -->
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k">Net annual salary</p>
+                    <p class="kr-big" id="resultNettoAar">0 kr</p>
+                    <p class="kr-sub"><b id="resultNettoMaaned">0 kr</b> per month</p>
+                    <div class="kr-bar" role="img" aria-label="How your gross salary splits into what you keep and tax">
+                        <i class="kr-c1" id="kbNetto"></i><i class="kr-c3" id="kbAlm"></i><i class="kr-c2" id="kbTrinn"></i><i class="kr-c4" id="kbTryg"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Per month</div>
-                        <div class="monthly-value" id="resultNettoMaaned">0 kr</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span></span><span>Gross income</span><b id="resultBrutto">0 kr</b></li>
+                        <li><span class="dot kr-c1"></span><span>You keep</span><b id="kNetto">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Tax on ordinary income (22 %)</span><b id="resultKommuneskatt">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Bracket tax</span><b id="resultTrinnskatt">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span id="labelTrygdeavgift">National insurance (7.5 %)</span><b id="resultTrygdeavgift">0 kr</b></li>
+                        <li class="sum"><span></span><span>Total tax<small><span id="resultSkatteprosent">0 %</span> of gross income</small></span><b id="resultTotalSkatt">0 kr</b></li>
+                    </ul>
+                    <p class="kr-note" id="kIngenSkatt" hidden="" data-t-samme="You pay no tax in {aar}. Your income is below the threshold for social security contributions ({grense}), and after the standard deduction it is lower than the personal allowance. The same applied in {gammelt}." data-t-forrige="You pay no tax in {aar}. Your income is below the threshold for social security contributions ({grense}), and after the standard deduction it is lower than the personal allowance. With the {gammelt} rates, the tax was {kr}."></p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -393,34 +339,45 @@
                 </div>
             </div>
         </div>
-<!-- Add this right after your main tax result display -->
-<div id="tax-breakdown-section" class="tax-breakdown-container" style="display: none;">
-    <h3 style="font-family: 'Source Serif 4', serif; color: var(--color-primary); margin-top: 2rem; margin-bottom: 1rem;">
-        📊 Your tax in detail
-    </h3>
-    <div id="taxChartBox" style="max-width: 400px; margin: 0 auto; padding: 1.5rem; background: var(--color-surface); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-        <canvas id="taxBreakdownChart"></canvas>
-    </div>
-    <div id="breakdown-details" style="margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--color-text);">
-        <!-- Breakdown text will appear here -->
-    </div>
+        <section id="kFradrag" class="kr kr-card" style="display: none;">
+            <h2>How the tax is calculated</h2>
+            <p class="kr-lead">Bracket tax and social security contributions are calculated on your full gross income. The 22 % tax is calculated on ordinary income, minus the personal allowance.</p>
+            <ul class="kr-rows plain">
+                <li><span>Gross income</span><b id="kBrutto">0 kr</b></li>
+                <li class="sub"><span id="labelMinstefradrag">Standard deduction (46 %, max 99 550 kr)</span><b id="resultMinstefradrag">0 kr</b></li>
+                <li class="sub"><span>Own deductions</span><b id="resultEgneFradrag">0 kr</b></li>
+                <li class="sum"><span>Ordinary income<small>Gross income minus the deductions above</small></span><b id="resultAlminnelig">0 kr</b></li>
+                <li><span>Personal allowance<small>Subtracted from ordinary income before the 22 % tax is calculated</small></span><b id="resultPersonfradrag">0 kr</b></li>
+            </ul>
+        </section>
 
-    <!-- Action Buttons Section -->
-    <div id="action-buttons-section" class="share-bar">
-        <h3 class="share-bar-title">Share and save</h3>
-        <div class="share-bar-actions">
-            <button type="button" class="share-btn share-btn-primary" onclick="downloadPDF()">Download PDF</button>
-            <button type="button" class="share-btn share-btn-primary" onclick="emailResults()">Send by email</button>
-        </div>
-        <p class="share-bar-hint">Share the calculator with others:</p>
-        <div class="share-bar-social">
-            <button type="button" class="share-btn" onclick="shareToX()">X</button>
-            <button type="button" class="share-btn" onclick="shareToFacebook()">Facebook</button>
-            <button type="button" class="share-btn" onclick="shareToLinkedIn()">LinkedIn</button>
-            <button type="button" class="share-btn" onclick="copyToClipboard()">Copy</button>
-        </div>
-    </div>
-</div>
+        <section id="kSammen" class="kr kr-card" style="display: none;">
+            <h2 id="kSammenTittel" data-t-tekst="Compared with {aar}"></h2>
+            <p class="kr-lead" id="kSammenTekst" data-t-lavere="With the same income, you pay {kr} less tax in {nytt} than in {gammelt} ({pst})." data-t-hoyere="With the same income, you pay {kr} more tax in {nytt} than in {gammelt} ({pst})." data-t-samme="With the same income, you pay the same tax in {nytt} as in {gammelt}."></p>
+            <div class="kr-pair">
+                <div><div class="t" id="kSammenA" data-t-tekst="Tax in {aar}"></div><div class="v" id="kSkattForrige">0 kr</div></div>
+                <div><div class="t" id="kSammenB" data-t-tekst="Tax in {aar}"></div><div class="v" id="kSkattNaa">0 kr</div></div>
+            </div>
+        </section>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Link copied" data-t-ikke-kopiert="Could not copy the link" style="display: none;">
+            <h2>Save or share</h2>
+            <p class="kr-lead">Your result, or the link to the calculator.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="downloadPDF()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"></path></svg>Download PDF</button>
+                    <button type="button" class="kr-btn" onclick="emailResults()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Send by email</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>Share</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Share on X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Share on Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Share on LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></button>
+                </div>
+            </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <!-- Hva betyr skatten for 2027 for deg? (tall fra js/kalk-core.js via js/skatt-forklaring.js) -->
         <section class="skf" id="skatt-2027-for-deg" aria-labelledby="skf-tittel" data-t-more="With a salary of {lonn} you get <strong>{mnd} more</strong> paid out per month in 2027." data-t-less="With a salary of {lonn} you get <strong>{mnd} less</strong> paid out per month in 2027." data-t-sub-less="That is {aar} less tax a year than in 2026, with the same salary in both years." data-t-sub-more="That is {aar} more tax a year than in 2026, with the same salary in both years." data-t-bar="Of {lonn} you keep {behold}, and {skatt} goes to tax." data-t-hundred="Of every 100 kroner you earn, you keep <strong>{kr} kroner</strong>." data-l-keep="You keep" data-l-t22="Tax on ordinary income (22 %)" data-l-tryg="National insurance (7.5 %)" data-l-trinn="Bracket tax">
@@ -740,15 +697,18 @@
     
     <!-- JavaScript -->
     <script src="/js/kalk-core.js?v=20261222"></script>
+    <script src="/js/del.js?v=20261223" defer=""></script>
     <script src="/js/skatt-forklaring.js?v=20261222" defer=""></script>
     <script>
+        // Desimaltegn etter sidens språk (engelsk: punktum)
+        const NUM_LOCALE = (document.documentElement.lang || '').startsWith('en') ? 'en-GB' : 'nb-NO';
         // Satsene og regnestykket ligger i js/kalk-core.js, felles for alle språkversjoner.
         const TAX_RATES_BY_YEAR = KalkCore.TAX_RATES_BY_YEAR;
         let TAX_YEAR = KalkCore.DEFAULT_TAX_YEAR;
         let TAX_RATES = KalkCore.rates(TAX_YEAR);
 
         function formatNumber(num) {
-            return Math.round(num).toLocaleString('no-NO') + ' kr';
+            return Math.round(num).toLocaleString('no-NO') + '\u00a0kr';
         }
 
         // Samlet skatt for et inntektsår (brukes til sammenligningen med året før)
@@ -757,13 +717,13 @@
         }
 
         function formatPercent(rate) {
-            return (Math.round(rate * 1000) / 10).toLocaleString('nb-NO') + '%';
+            return (Math.round(rate * 1000) / 10).toLocaleString(NUM_LOCALE) + '\u00a0%';
         }
 
         function calculateTax() {
             TAX_YEAR = Number(document.getElementById('taxYear').value) || 2027;
             TAX_RATES = KalkCore.rates(TAX_YEAR);
-            document.getElementById('labelMinstefradrag').textContent = 'Standard deduction (46%, max ' + TAX_RATES.minstefradragMax.toLocaleString('nb-NO') + ' kr)';
+            document.getElementById('labelMinstefradrag').textContent = 'Standard deduction (46 %, max ' + formatNumber(TAX_RATES.minstefradragMax) + ')';
             document.getElementById('labelTrygdeavgift').textContent = 'National insurance contribution (' + formatPercent(TAX_RATES.trygdeavgift) + ')';
             const income = parseFloat(document.getElementById('income').value) || 0;
             const extraDeductions = parseFloat(document.getElementById('deductions').value) || 0;
@@ -784,9 +744,12 @@
             const nettoMaaned = nettoAar / 12;
             
             document.getElementById('resultBrutto').textContent = formatNumber(income);
-            document.getElementById('resultMinstefradrag').textContent = '-' + formatNumber(minstefradrag);
-            document.getElementById('resultPersonfradrag').textContent = '-' + formatNumber(TAX_RATES.personfradrag);
-            document.getElementById('resultEgneFradrag').textContent = extraDeductions > 0 ? '-' + formatNumber(extraDeductions) : '0 kr';
+            document.getElementById('kBrutto').textContent = formatNumber(income);
+            document.getElementById('kNetto').textContent = formatNumber(nettoAar);
+            document.getElementById('resultSkatteprosent').textContent = (totalSkatt / income * 100).toLocaleString(NUM_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0%';
+            document.getElementById('resultMinstefradrag').textContent = '−' + formatNumber(minstefradrag);
+            document.getElementById('resultPersonfradrag').textContent = '−' + formatNumber(TAX_RATES.personfradrag);
+            document.getElementById('resultEgneFradrag').textContent = extraDeductions > 0 ? '−' + formatNumber(extraDeductions) : formatNumber(0);
             document.getElementById('resultAlminnelig').textContent = formatNumber(alminneligInntekt);
             document.getElementById('resultTrinnskatt').textContent = formatNumber(trinnskatt);
             document.getElementById('resultKommuneskatt').textContent = formatNumber(skattAlminnelig);
@@ -796,16 +759,13 @@
             document.getElementById('resultNettoMaaned').textContent = formatNumber(nettoMaaned);
             
             document.getElementById('results').style.display = 'block';
-            document.getElementById('tax-breakdown-section').style.display = 'block';
+            document.getElementById('kFradrag').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             // Sammenligning med året før (2027 mot 2026, eller 2026 mot 2025)
             const tax2025 = totalTaxForYear(TAX_YEAR - 1, income, extraDeductions);
-            const difference = totalSkatt - tax2025;
-            const percentChange = ((difference / tax2025) * 100).toFixed(1);
-
-            // Add chart visualization
-            showTaxBreakdown(skattAlminnelig, trinnskatt, trygdeavgift, tax2025, difference, percentChange, income, totalSkatt);
+            showTaxBreakdown(skattAlminnelig, trinnskatt, trygdeavgift, tax2025, income, totalSkatt);
             
         }
 
@@ -843,116 +803,39 @@
             if (document.getElementById('results').style.display === 'block') calculateTax();
         });
 
-        // Chart visualization function
-        function showTaxBreakdown(kommuneskatt, trinnskatt, trygdeavgift, tax2025, difference, percentChange, income, totalSkatt) {
-            // Destroy existing chart if it exists
-            if (window.taxChart) {
-                window.taxChart.destroy();
-                window.taxChart = null;
-            }
-            kommuneskatt = Math.round(kommuneskatt);
-            trinnskatt = Math.round(trinnskatt);
-            trygdeavgift = Math.round(trygdeavgift);
-            const chartBox = document.getElementById('taxChartBox');
+        // Tekstmaler står i data-t-*-attributtene i HTML-en ({navn} byttes ut)
+        function setTemplate(id, key, values) {
+            const el = document.getElementById(id);
+            el.textContent = (el.getAttribute('data-t-' + key) || '').replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+        }
 
-            // Ingen skatt (lav inntekt): ingen graf med tomme deler og ingen deling på null
-            if (kommuneskatt + trinnskatt + trygdeavgift === 0) {
-                chartBox.style.display = 'none';
-                const prevZero = Math.round(tax2025) === 0;
-                document.getElementById('breakdown-details').innerHTML = `
-                <div style="padding: 1rem; background: var(--color-success-bg); border-left: 4px solid var(--color-success); border-radius: 4px; font-family: Inter, sans-serif;">
-                    <strong style="color: var(--color-success);">You pay no tax in ${TAX_YEAR}</strong>
-                    <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary);">Your income is below the limit for national insurance contributions (99 650 kr), and after the standard deduction it is lower than the personal allowance. ${prevZero ? 'The same applied in ' + (TAX_YEAR - 1) + '.' : 'With the rates for ' + (TAX_YEAR - 1) + ' the tax was ' + Math.round(tax2025).toLocaleString('nb-NO') + ' kr.'}</p>
-                </div>`;
-                return;
-            }
-            chartBox.style.display = '';
-            
-            // Create the chart
-            const ctx = document.getElementById('taxBreakdownChart').getContext('2d');
-            window.taxChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Tax on ordinary income', 'Bracket tax', 'National insurance contribution'],
-                    datasets: [{
-                        data: [kommuneskatt, trinnskatt, trygdeavgift],
-                        backgroundColor: KalkTheme.segmentColor,
-                        borderWidth: 2,
-                        borderColor: KalkTheme.surfaceColor
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: {
-                                    family: "'Inter', sans-serif",
-                                    size: 13
-                                },
-                                padding: 15
-                            }
-                        },
-                        tooltip: {
-                            backgroundColor: '#333',
-                            titleFont: {
-                                family: "'Inter', sans-serif",
-                                size: 14
-                            },
-                            bodyFont: {
-                                family: "'Inter', sans-serif",
-                                size: 13
-                            },
-                            padding: 12,
-                            displayColors: true,
-                            callbacks: {
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = context.parsed || 0;
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((value / total) * 100).toFixed(1);
-                                    return label + ': ' + value.toLocaleString('nb-NO') + ' kr (' + percentage + '%)';
-                                }
-                            }
-                        }
-                    }
-                }
+        // Fordeling og sammenligning med året før
+        function showTaxBreakdown(skattAlminnelig, trinnskatt, trygdeavgift, taxPrev, income, totalSkatt) {
+            [['kbNetto', income - totalSkatt], ['kbAlm', skattAlminnelig], ['kbTrinn', trinnskatt], ['kbTryg', trygdeavgift]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                el.hidden = Math.round(v) <= 0;
+                el.style.width = (v / income * 100) + '%';
             });
-            
-            // Add text breakdown below chart
-            const totalTax = kommuneskatt + trinnskatt + trygdeavgift;
-            const breakdownHTML = `
-                <div style="text-align: left; padding: 1rem; background: var(--color-background); border-radius: 6px; margin-top: 1rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <strong>Tax on ordinary income:</strong> ${kommuneskatt.toLocaleString('nb-NO')} kr 
-                        <span style="color: var(--color-text-secondary);">(${((kommuneskatt/totalTax)*100).toFixed(1)}%)</span>
-                    </div>
-                    <div style="margin-bottom: 0.5rem;">
-                        <strong>Bracket tax:</strong> ${trinnskatt.toLocaleString('nb-NO')} kr 
-                        <span style="color: var(--color-text-secondary);">(${((trinnskatt/totalTax)*100).toFixed(1)}%)</span>
-                    </div>
-                    <div>
-                        <strong>National insurance:</strong> ${trygdeavgift.toLocaleString('nb-NO')} kr 
-                        <span style="color: var(--color-text-secondary);">(${((trygdeavgift/totalTax)*100).toFixed(1)}%)</span>
-                    </div>
-                </div>
-            `;
-            document.getElementById('breakdown-details').innerHTML = breakdownHTML;
-
-            // Add year-over-year comparison
-            const comparisonHTML = `<div style="margin-top: 1.5rem; padding: 1rem; background: ${difference > 0 ? 'var(--color-error-bg)' : 'var(--color-success-bg)'}; border-left: 4px solid ${difference > 0 ? 'var(--color-primary)' : 'var(--color-success)'}; border-radius: 4px;">
-                <strong style="color: ${difference > 0 ? 'var(--color-primary)' : 'var(--color-success)'}; font-family: Inter, sans-serif;">
-                    ${Math.round(difference) === 0 ? `Same tax in ${TAX_YEAR} as in ${TAX_YEAR - 1}` : difference > 0 ? `Higher tax in ${TAX_YEAR} than in ${TAX_YEAR - 1}` : `Lower tax in ${TAX_YEAR} than in ${TAX_YEAR - 1}`} (same income)
-                </strong>
-                <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--color-text-secondary); font-family: Inter, sans-serif;">
-                    ${TAX_YEAR - 1}: ${Math.round(tax2025).toLocaleString('nb-NO')} kr | ${TAX_YEAR}: ${Math.round(kommuneskatt + trinnskatt + trygdeavgift).toLocaleString('nb-NO')} kr
-                    <br><strong>${difference > 0 ? '+' : ''}${Math.round(difference).toLocaleString('nb-NO')} kr (${percentChange}%)</strong>
-                </p>
-            </div>`;
-            document.getElementById('breakdown-details').innerHTML += comparisonHTML;
-
+            const prev = TAX_YEAR - 1;
+            const zero = Math.round(totalSkatt) === 0;
+            const zeroNote = document.getElementById('kIngenSkatt');
+            zeroNote.hidden = !zero;
+            if (zero) {
+                setTemplate('kIngenSkatt', Math.round(taxPrev) === 0 ? 'samme' : 'forrige', {
+                    aar: TAX_YEAR, gammelt: prev, grense: formatNumber(TAX_RATES.trygdeavgiftNedreGrense), kr: formatNumber(taxPrev)
+                });
+            }
+            const diff = Math.round(totalSkatt) - Math.round(taxPrev);
+            setTemplate('kSammenTittel', 'tekst', { aar: prev });
+            setTemplate('kSammenA', 'tekst', { aar: prev });
+            setTemplate('kSammenB', 'tekst', { aar: TAX_YEAR });
+            document.getElementById('kSkattForrige').textContent = formatNumber(taxPrev);
+            document.getElementById('kSkattNaa').textContent = formatNumber(totalSkatt);
+            const pst = taxPrev > 0 ? (diff > 0 ? '+' : '−') + Math.abs(diff / taxPrev * 100).toLocaleString(NUM_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0%' : '';
+            setTemplate('kSammenTekst', diff === 0 ? 'samme' : diff > 0 ? 'hoyere' : 'lavere', { kr: formatNumber(Math.abs(diff)), nytt: TAX_YEAR, gammelt: prev, pst: pst });
+            const st = document.getElementById('kSammenTekst');
+            st.textContent = st.textContent.replace(' ()', '');
+            document.getElementById('kSammen').style.display = zero && Math.round(taxPrev) === 0 ? 'none' : 'block';
         }
 
         function downloadPDF() {
@@ -1015,36 +898,6 @@
             
             // Download
             doc.save('skattekalkulator-' + TAX_YEAR + '.pdf');
-        }
-
-        // Social Sharing Functions
-        function shareToX() {
-            const text = 'I worked out my tax for ' + TAX_YEAR + ' with Kalkulatornorge.no – free and simple!';
-            const url = 'https://kalkulatornorge.no/skatt.html';
-            const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-            window.open(xUrl, '_blank');
-        }
-
-        function shareToFacebook() {
-            const url = 'https://kalkulatornorge.no/skatt.html';
-            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-            window.open(facebookUrl, '_blank');
-        }
-
-        function shareToLinkedIn() {
-            const text = 'I worked out my tax for ' + TAX_YEAR + ' with Kalkulatornorge.no';
-            const url = 'https://kalkulatornorge.no/skatt.html';
-            const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-            window.open(linkedinUrl, '_blank');
-        }
-
-        function copyToClipboard() {
-            const text = 'Work out your tax for 2027 with Kalkulatornorge.no – free and simple! https://kalkulatornorge.no/en/tax-calculator.html';
-            navigator.clipboard.writeText(text).then(() => {
-                alert('The text has been copied to the clipboard!');
-            }).catch(err => {
-                console.error('Could not copy:', err);
-            });
         }
 
         // Email Results Function
