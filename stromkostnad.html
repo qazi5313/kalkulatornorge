@@ -4,7 +4,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4100900262694764" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strømkostnad Kalkulator 2026 – Beregn strømregningen</title>
+    <title>Strømkostnad Kalkulator 2027 – Beregn strømregningen</title>
     <meta name="description" content="Gratis strømkostnadskalkulator. Beregn strømregningen basert på forbruk, spotpris og nettleie. Se strømstøtte og Norgespris-alternativet.">
     <meta name="keywords" content="strømkostnad, strømkalkulator, strømpris, strømregning, nettleie, strømstøtte, Norgespris, kWh pris">
     <link rel="canonical" href="https://kalkulatornorge.no/stromkostnad.html">
@@ -22,10 +22,11 @@
     <link rel="stylesheet" href="css/design-system.css?v=20261117">
     <link rel="stylesheet" href="css/components.css?v=20261222">
     <link rel="stylesheet" href="css/calculator.css?v=20261112">
+    <link rel="stylesheet" href="/css/resultat.css?v=20261223">
     <script src="js/theme.js?v=20261222"></script>
     <script src="/js/lang.js?v=20261222" defer></script>
-    <script src="js/share.js?v=20261223c" defer></script>
-    <meta property="og:title" content="Strømkostnad Kalkulator 2026 | Kalkulatornorge.no">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <meta property="og:title" content="Strømkostnad Kalkulator 2027 | Kalkulatornorge.no">
     <meta property="og:description" content="Beregn strømregningen basert på forbruk, spotpris og nettleie.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kalkulatornorge.no/stromkostnad.html">
@@ -34,29 +35,14 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Hva er Norgespris på strøm?", "acceptedAnswer": {"@type": "Answer", "text": "Norgespris er en valgfri ordning fra oktober 2025 hvor du betaler fast 50 øre/kWh (inkl. mva) uansett spotpris. Bindingstiden er ut 2026. Ordningen passer best for husholdninger i Sør-Norge hvor spotprisen ofte er høyere."}},
-        {"@type": "Question", "name": "Hvor mye strøm bruker en gjennomsnittlig norsk husholdning?", "acceptedAnswer": {"@type": "Answer", "text": "En gjennomsnittlig norsk husholdning bruker ca. 16 000 kWh per år. Forbruket varierer med boligtype: leiligheter bruker 8 000-12 000 kWh, mens eneboliger bruker 18 000-25 000 kWh årlig."}},
-        {"@type": "Question", "name": "Hvordan fungerer strømstøtten i 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Strømstøtten dekker 90% av spotprisen som overstiger 77 øre/kWh (eks. mva). Støtten beregnes time for time og trekkes automatisk fra på nettleiefakturaen. Maks støttet forbruk er 5 000 kWh per måned."}}
+        {"@type": "Question", "name": "Hva er Norgespris på strøm?", "acceptedAnswer": {"@type": "Answer", "text": "Norgespris er en valgfri ordning der du betaler en fast kraftpris uansett spotpris. I 2027 er prisen 45 øre/kWh uten mva (40 øre i 2026), for opptil 5 000 kWh per måned for en bolig. Du må bestille på nytt for 2027."}},
+        {"@type": "Question", "name": "Hvordan fungerer strømstøtten i 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Strømstøtten dekker 90 % av spotprisen som er over 79 øre/kWh uten mva (77 øre i 2026). Støtten beregnes time for time og trekkes automatisk fra på nettleiefakturaen. Maks støttet forbruk er 5 000 kWh per måned."}}
       ]
     }
     </script>
     <style>
         .form-input, .form-select { width: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: border-box; background: var(--color-surface); }
         .form-input:focus, .form-select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
-        .results-table tr.highlight td { background: rgba(196, 83, 58, 0.04); }
-        .results-table tr.highlight td:last-child { color: var(--color-primary); }
-        .results-table tr.support td { background: var(--color-success-bg); }
-        .results-table tr.support td:last-child { color: var(--color-success); }
-        .results-total { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%); border-radius: 0 0 12px 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .total-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 4px; }
-        .total-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
-        .total-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
-        .total-right .monthly-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .total-right .monthly-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-        @media (max-width: 480px) {
-            .results-total { flex-direction: column; text-align: center; gap: 16px; }
-            .total-value { font-size: 1.75rem; }
-        }
         .info-box-header svg { color: var(--color-primary); }
         .info-box-header h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin: 0; }
         .info-box p { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px 0; }
@@ -150,18 +136,27 @@
         
         <div class="calc-header">
             <div class="calc-icon"><svg viewBox="0 0 16 18" fill="none"><path d="M5.07715 4.44238H10.1543V0H11.8457V4.44238H15.2305V6.21973H14.3848V8.33496C14.3847 11.7866 11.8007 14.6321 8.46191 15.0488V17.7695H6.76953V15.0498C3.43037 14.6335 0.845797 11.7869 0.845703 8.33496V6.21973H0V4.44238H3.38477V0H5.07715V4.44238Z" fill="#C4533A"/></svg></div>
-            <h1>Strømkostnad Kalkulator 2026</h1>
+            <h1>Strømkostnad Kalkulator 2027</h1>
             <p>Beregn strømregningen basert på forbruk, spotpris og nettleie</p>
         </div>
         
         <div class="calc-box">
+            <div class="form-group">
+                <label class="form-label" for="year">Satser for</label>
+                <select class="form-select" id="year" onchange="updateYearLabels()">
+                    <option value="2027" selected>2027 (fra 1. januar 2027)</option>
+                    <option value="2026">2026</option>
+                </select>
+                <span class="form-hint">Elavgift, strømstønad og Norgespris endres 1. januar 2027.</span>
+            </div>
+
             <div class="section-title">Forbruk og priser</div>
             
             <div class="form-row">
                 <div class="form-group">
                     <label class="form-label" for="consumption">Månedlig forbruk (kWh)</label>
                     <input type="number" class="form-input" id="consumption" placeholder="f.eks. 1500" value="1500" min="0">
-                    <span class="form-hint">Snitt enebolig: 1 500-2 000 kWh/mnd</span>
+                    <span class="form-hint">Står på strømregningen eller hos nettselskapet</span>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="spotPrice">Spotpris (øre/kWh)</label>
@@ -174,32 +169,33 @@
             
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label" for="gridVariable">Nettleie variabel (øre/kWh)</label>
+                    <label class="form-label" for="gridVariable">Nettleie, energiledd (øre/kWh uten avgifter og mva)</label>
                     <input type="number" class="form-input" id="gridVariable" placeholder="f.eks. 35" value="35" min="0" step="1">
-                    <span class="form-hint">Typisk 33-40 øre/kWh</span>
+                    <span class="form-hint">Fra nettselskapets prisliste. Elavgift, Enova og mva legges til under.</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="gridFixed">Nettleie fast (kr/mnd)</label>
+                    <label class="form-label" for="gridFixed">Nettleie, fastledd (kr/mnd uten mva)</label>
                     <input type="number" class="form-input" id="gridFixed" placeholder="f.eks. 350" value="350" min="0">
-                    <span class="form-hint">Typisk 300-400 kr/mnd</span>
+                    <span class="form-hint">Fra nettselskapets prisliste, for ditt kapasitetstrinn</span>
                 </div>
             </div>
             
             <div class="section-title">Region og støtte</div>
             
             <div class="form-group">
-                <label class="form-label" for="region">Prisområde</label>
+                <label class="form-label" for="region">Hvor bor du?</label>
                 <select class="form-select" id="region">
-                    <option value="south">Sør-Norge (NO1, NO2, NO5) — MVA 25%</option>
-                    <option value="mid">Midt-Norge (NO3) — MVA 25%</option>
-                    <option value="north">Nord-Norge (NO4) — MVA-fritak</option>
+                    <option value="south">Sør-Norge — mva 25 %</option>
+                    <option value="mid">Midt-Norge — mva 25 %</option>
+                    <option value="north">Nordland og Troms — uten mva</option>
+                    <option value="innsats">Finnmark og Nord-Troms (innsatssonen) — uten mva og elavgift</option>
                 </select>
-                <span class="form-hint">Nord-Norge har fritak for mva på strøm</span>
+                <span class="form-hint">Nordland, Troms og Finnmark har fritak for mva på strøm. I innsatssonen er det heller ikke elavgift for husholdninger.</span>
             </div>
             
             <div class="checkbox-group">
-                <input type="checkbox" id="useNorgespris" onchange="toggleNorgespris()">
-                <label for="useNorgespris">Bruk Norgespris (fast 50 øre/kWh inkl. mva)</label>
+                <input type="checkbox" id="useNorgespris">
+                <label for="useNorgespris" id="norgesprisLabel">Jeg har Norgespris (45 øre per kWh uten mva i 2027)</label>
             </div>
             
             <button class="calc-btn" onclick="calculate()">
@@ -207,30 +203,25 @@
                 Beregn strømkostnad
             </button>
             
-            <div class="results-section" id="results">
-                <table class="results-table">
-                    <thead><tr><th>Kostnadspost</th><th>Beløp</th></tr></thead>
-                    <tbody>
-                        <tr><td>Kraftpris (<span id="priceTypeLabel">spotpris</span>)</td><td id="resultPower">0 kr</td></tr>
-                        <tr><td>Nettleie (variabel)</td><td id="resultGridVar">0 kr</td></tr>
-                        <tr><td>Nettleie (fast)</td><td id="resultGridFixed">0 kr</td></tr>
-                        <tr><td>Forbruksavgift (7,13 øre/kWh)</td><td id="resultTax">0 kr</td></tr>
-                        <tr><td>Enova-avgift (1 øre/kWh)</td><td id="resultEnova">0 kr</td></tr>
-                        <tr class="highlight"><td>Sum før mva</td><td id="resultSubtotal">0 kr</td></tr>
-                        <tr><td>MVA (<span id="mvaLabel">25%</span>)</td><td id="resultMva">0 kr</td></tr>
-                        <tr class="support" id="rowSupport" style="display: none;"><td>− Strømstøtte (90% over terskel)</td><td id="resultSupport">0 kr</td></tr>
-                    </tbody>
-                </table>
-                <div class="results-total">
-                    <div class="total-left">
-                        <div class="total-label">Din strømregning</div>
-                        <div class="total-value" id="resultTotal">0 kr</div>
-                        <div class="total-sub" id="resultPerKwh">0 øre/kWh totalt</div>
+            <div class="results-section kr" id="results">
+                <div class="kr-card kr-svar">
+                    <p class="kr-k" id="kStK">Strømregning for måneden</p>
+                    <p class="kr-big" id="resultTotal">0 kr</p>
+                    <p class="kr-sub">Det er <b id="resultPerKwh">0 øre</b> per kWh alt inkludert, eller omtrent <b id="resultYearly">0 kr</b> i året med samme forbruk og priser.</p>
+                    <div class="kr-bar" role="img" aria-label="Kraftpris, nettleie, avgifter og mva">
+                        <i class="kr-c1" id="kbStKraft"></i><i class="kr-c2" id="kbStNett"></i><i class="kr-c4" id="kbStAvg"></i><i class="kr-c3" id="kbStMva"></i>
                     </div>
-                    <div class="total-right">
-                        <div class="monthly-label">Årlig kostnad</div>
-                        <div class="monthly-value" id="resultYearly">0 kr</div>
-                    </div>
+                    <ul class="kr-rows">
+                        <li><span class="dot kr-c1"></span><span>Kraftpris<small id="kStKraftSub"></small></span><b id="resultPower">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Nettleie, energiledd</span><b id="resultGridVar">0 kr</b></li>
+                        <li><span class="dot kr-c2"></span><span>Nettleie, fastledd</span><b id="resultGridFixed">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span>Elavgift<small id="kStElSub"></small></span><b id="resultTax">0 kr</b></li>
+                        <li><span class="dot kr-c4"></span><span>Enova-påslag<small>1 øre per kWh</small></span><b id="resultEnova">0 kr</b></li>
+                        <li><span class="dot kr-c3"></span><span>Mva<small id="mvaLabel"></small></span><b id="resultMva">0 kr</b></li>
+                        <li id="rowSupport" hidden><span class="dot kr-cn"></span><span>Strømstønad<small id="kStStotteSub"></small></span><b id="resultSupport">0 kr</b></li>
+                        <li class="sum"><span></span><span>Å betale</span><b id="kStTotal">0 kr</b></li>
+                    </ul>
+                    <p class="kr-note" id="kStNote"></p>
                 </div>
                 <!-- AD UNIT 1 GOES HERE -->
                 <div class="ad-container">
@@ -247,26 +238,31 @@
                 </script>
                 </div>
 
-                <div class="share-bar">
-                    <h3 class="share-bar-title">Del og lagre</h3>
-                    <div class="share-bar-actions">
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.pdf()">Last ned PDF</button>
-                        <button type="button" class="share-btn share-btn-primary" onclick="KalkShare.email()">Send på e-post</button>
-                    </div>
-                    <p class="share-bar-hint">Del kalkulatoren med andre:</p>
-                    <div class="share-bar-social">
-                        <button type="button" class="share-btn" onclick="KalkShare.x()">X</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.facebook()">Facebook</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.linkedin()">LinkedIn</button>
-                        <button type="button" class="share-btn" onclick="KalkShare.copy()">Kopier</button>
-                    </div>
-                </div>
             </div>
         </div>
+
+        <section id="action-buttons-section" class="kr kr-card kr-delbar" data-t-kopiert="Lenken er kopiert" data-t-ikke-kopiert="Kunne ikke kopiere lenken" style="display: none;">
+            <h2>Lagre eller del</h2>
+            <p class="kr-lead">Resultatet ditt, eller lenken til kalkulatoren.</p>
+            <div class="kr-share">
+                <div class="grp">
+                    <button type="button" class="kr-btn" onclick="KalkShare.pdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Last ned PDF</button>
+                    <button type="button" class="kr-btn" onclick="KalkShare.email()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send på e-post</button>
+                </div>
+                <div class="grp soc">
+                    <button type="button" class="kr-btn pri" data-del="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Del</button>
+                    <a class="kr-btn icon" data-del="x" aria-label="Del på X"><span class="kr-logo x"></span></a>
+                    <a class="kr-btn icon" data-del="fb" aria-label="Del på Facebook"><span class="kr-logo fb"></span></a>
+                    <a class="kr-btn icon" data-del="li" aria-label="Del på LinkedIn"><span class="kr-logo li"></span></a>
+                    <button type="button" class="kr-btn icon" data-del="copy" aria-label="Kopier lenke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+                </div>
+            </div>
+            <p class="kr-status" role="status" aria-live="polite"></p>
+        </section>
         
         <div class="info-box">
             <div class="info-box-header"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Om beregningen</h3></div>
-            <p>Strømregningen består av <strong>kraftpris</strong>, <strong>nettleie</strong> og <strong>avgifter</strong>. Strømstøtte gis automatisk når spotprisen overstiger 77 øre/kWh (eks. mva).</p>
+            <p>Strømregningen består av <strong>kraftpris</strong>, <strong>nettleie</strong> og <strong>avgifter</strong>. Strømstønad gis automatisk når spotprisen er over 79 øre/kWh uten mva i 2027 (77 øre i 2026).</p>
             <p><strong>Kilde:</strong> <a href="https://www.nve.no/reguleringsmyndigheten/stromkunde/strom-og-nettleiepriser/" target="_blank" rel="noopener">NVE – Strøm og nettleiepriser</a></p>
         </div>
         
@@ -277,40 +273,29 @@
             <div class="callout info">
                 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <div class="callout-content">
-                    <div class="callout-title">Norgespris — nytt fra oktober 2025!</div>
-                    <p class="callout-text">Du kan velge fast strømpris på <strong>50 øre/kWh</strong> (inkl. mva) ut 2026. Bestilles via minside.elhub.no. Passer best for deg i Sør-Norge hvor spotprisen ofte er høyere.</p>
+                    <div class="callout-title">Norgespris i 2027</div>
+                    <p class="callout-text">Norgesprisen er <strong>45 øre/kWh uten mva</strong> i 2027 (40 øre i 2026). Du må bestille Norgespris på nytt for 2027. Bestillingen åpner 5. januar 2027, og bestiller du innen 20. januar, gjelder den fra 1. januar.</p>
                 </div>
             </div>
             
-            <h2>📊 Strømprisens oppbygging</h2>
+            <h2>📊 Avgifter og støtte i 2026 og 2027</h2>
             <table class="info-table">
-                <thead><tr><th>Komponent</th><th>Typisk pris</th><th>Andel</th></tr></thead>
+                <thead><tr><th>Sats</th><th>2026</th><th>2027</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Kraftpris (spotpris)</strong></td><td>50-80 øre/kWh</td><td><span class="rate-badge">40-45%</span></td></tr>
-                    <tr><td><strong>Nettleie (variabel)</strong></td><td>33-40 øre/kWh</td><td>25-30%</td></tr>
-                    <tr><td><strong>Nettleie (fast)</strong></td><td>300-400 kr/mnd</td><td>—</td></tr>
-                    <tr><td><strong>Forbruksavgift</strong></td><td>7,13 øre/kWh</td><td>3-5%</td></tr>
-                    <tr><td><strong>Enova-avgift</strong></td><td>1,00 øre/kWh</td><td>1%</td></tr>
-                    <tr><td><strong>MVA (25%)</strong></td><td>På alt</td><td>20%</td></tr>
+                    <tr><td><strong>Elavgift</strong></td><td>7,13 øre/kWh</td><td><span class="rate-badge">7,32 øre/kWh</span></td></tr>
+                    <tr><td><strong>Enova-påslag</strong></td><td>1 øre/kWh</td><td>1 øre/kWh</td></tr>
+                    <tr><td><strong>Strømstønad</strong></td><td>90 % over 77 øre</td><td><span class="rate-badge">90 % over 79 øre</span></td></tr>
+                    <tr><td><strong>Norgespris</strong></td><td>40 øre/kWh</td><td><span class="rate-badge">45 øre/kWh</span></td></tr>
+                    <tr><td><strong>Mva</strong></td><td>25 % (fritak i Nord-Norge)</td><td>25 % (fritak i Nord-Norge)</td></tr>
                 </tbody>
             </table>
-            
-            <h2>🏠 Gjennomsnittlig strømforbruk</h2>
-            <table class="info-table">
-                <thead><tr><th>Boligtype</th><th>Årlig forbruk</th><th>Månedlig snitt</th></tr></thead>
-                <tbody>
-                    <tr><td>Leilighet (50-70 m²)</td><td>8 000-12 000 kWh</td><td>670-1 000 kWh</td></tr>
-                    <tr><td>Rekkehus (100-120 m²)</td><td>15 000-18 000 kWh</td><td>1 250-1 500 kWh</td></tr>
-                    <tr><td>Enebolig (120-150 m²)</td><td>18 000-25 000 kWh</td><td>1 500-2 100 kWh</td></tr>
-                    <tr><td>Stor enebolig (200+ m²)</td><td>25 000-35 000 kWh</td><td>2 100-2 900 kWh</td></tr>
-                </tbody>
-            </table>
+            <p>Øresatsene for strømstønad og Norgespris er uten mva. Begge gjelder for opptil 5 000 kWh per måned for en bolig. Spotprisen og nettleien varierer, så dem fyller du inn selv.</p>
             
             <div class="callout warning">
                 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <div class="callout-content">
                     <div class="callout-title">Velg riktig for din situasjon</div>
-                    <p class="callout-text">Norgespris lønner seg i Sør-Norge (NO1, NO2, NO5) hvor prisene ofte er over 50 øre. I Nord-Norge (NO3, NO4) er spotprisen ofte lavere, så vanlig strømstøtte kan være bedre.</p>
+                    <p class="callout-text">Med Norgespris betaler du samme kraftpris hver time. Med strømstønad betaler du spotprisen, men får 90 % av det som er over terskelen tilbake. Hva som lønner seg, avhenger av spotprisen der du bor og når du bruker strøm.</p>
                 </div>
             </div>
             
@@ -321,8 +306,8 @@
                     <ul>
                         <li><strong>Time-for-time:</strong> Støtten beregnes for hver time hvor spotprisen overstiger terskelen</li>
                         <li><strong>Automatisk:</strong> Du trenger ikke søke — støtten trekkes fra på nettleiefakturaen</li>
-                        <li><strong>Maks forbruk:</strong> 5 000 kWh/mnd for bolig, 1 000 kWh/mnd for fritidsbolig</li>
-                        <li><strong>Terskel:</strong> 77 øre/kWh (eks. mva) = 96,25 øre/kWh (inkl. mva)</li>
+                        <li><strong>Maks forbruk:</strong> 5 000 kWh per måned for en bolig. Fritidsboliger får ikke strømstønad.</li>
+                        <li><strong>Terskel:</strong> 79 øre/kWh uten mva i 2027 (98,75 øre med mva). I 2026: 77 øre.</li>
                         <li><strong>Støttesats:</strong> 90% av prisen over terskelen</li>
                     </ul>
                 </div>
@@ -332,7 +317,7 @@
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4533A" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Tips for å spare strøm</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
                 <div class="collapsible-content">
                     <ul>
-                        <li>Senk innetemperaturen 1-2 grader (sparer 5-10%)</li>
+                        <li>Senk innetemperaturen litt, særlig om natten og når du ikke er hjemme</li>
                         <li>Bruk varmepumpe i stedet for panelovner</li>
                         <li>Vask klær på 30-40 grader</li>
                         <li>Slå av lys i rom du ikke bruker</li>
@@ -346,13 +331,9 @@
             <h2>❓ Ofte stilte spørsmål</h2>
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Hva er forskjellen på Norgespris og vanlig strømstøtte?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-                <div class="collapsible-content"><p>Med Norgespris betaler du fast 50 øre/kWh uansett spotpris, med bindingstid ut 2026. Vanlig strømstøtte gir deg 90% dekket av det som overstiger 77 øre/kWh, men du betaler spotpris resten.</p></div>
+                <div class="collapsible-content"><p>Med Norgespris betaler du 45 øre/kWh uten mva i 2027, uansett spotpris, ut året. Med strømstønad betaler du spotpris, men får 90 % av det som er over 79 øre/kWh uten mva tilbake. Du kan ikke ha begge på samme målepunkt.</p></div>
             </div>
             
-            <div class="collapsible" onclick="toggleCollapsible(this)">
-                <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Hvor mye strøm bruker en gjennomsnittlig husholdning?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-                <div class="collapsible-content"><p>En gjennomsnittlig norsk husholdning bruker ca. <strong>16 000 kWh per år</strong>, eller ca. 1 333 kWh per måned. Dette varierer mye med boligtype, isolasjon og vaner.</p></div>
-            </div>
             
             <div class="collapsible" onclick="toggleCollapsible(this)">
                 <button class="collapsible-header" aria-expanded="false"><span class="collapsible-title">Må jeg betale mva på strøm i Nord-Norge?</span><svg class="collapsible-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -363,7 +344,7 @@
                 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                 <div class="callout-content">
                     <div class="callout-title">Sjekk prisområdet ditt</div>
-                    <p class="callout-text">Norge har 5 prisområder (NO1-NO5). Sør-Norge (NO1, NO2, NO5) har ofte høyere priser enn Midt- og Nord-Norge (NO3, NO4).</p>
+                    <p class="callout-text">Norge har fem prisområder (NO1–NO5), og spotprisen kan være svært forskjellig mellom dem. Sjekk prisen for ditt område hos strømleverandøren.</p>
                 </div>
             </div>
             
@@ -371,10 +352,16 @@
             <section class="sources-box" aria-labelledby="kilder-tittel">
                 <div class="sources-box-header">
                     <h2 id="kilder-tittel">Kilder</h2>
-                    <span class="sources-updated">Sist oppdatert desember 2025</span>
+                    <span class="sources-updated">Sist oppdatert desember 2026</span>
                 </div>
                 <ul>
                 <li><a href="https://www.nve.no/reguleringsmyndigheten/stromkunde/strom-og-nettleiepriser/" target="_blank" rel="noopener">NVE: Strøm- og nettleiepriser</a> – hvordan strømregningen er satt sammen</li>
+                <li><a href="https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-003s.pdf" target="_blank" rel="noopener">Stortinget: Innst. 3 S (2026–2027)</a> – elavgift 7,32 øre/kWh i 2027</li>
+                <li><a href="https://www.regjeringen.no/no/aktuelt/endringar-i-lover-og-regler-fra-1.-januar-2027-fra-energidepartementet/id3197963/" target="_blank" rel="noopener">Regjeringen: Endringar frå 1. januar 2027</a> – terskel for strømstønad 79 øre</li>
+                <li><a href="https://www.regjeringen.no/no/tema/energi/strom/id2900232/" target="_blank" rel="noopener">Regjeringen: Strømtiltak</a> – 90 % over terskelen, opptil 5 000 kWh per måned</li>
+                <li><a href="https://www.regjeringen.no/id3089310/" target="_blank" rel="noopener">Regjeringen: Spørsmål og svar om Norgespris</a> – ikke strømstønad i fritidsbolig, ikke både Norgespris og strømstønad</li>
+                <li><a href="https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/" target="_blank" rel="noopener">Regjeringen: Norgespris for 2027</a> – 45 øre/kWh uten mva, bestilling fra 5. januar 2027</li>
+                <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/avgifter/saravgifter/om/elektrisk-kraft/" target="_blank" rel="noopener">Skatteetaten: Avgift på elektrisk kraft</a> – fritak for husholdninger i innsatssonen</li>
                 </ul>
                 <p class="sources-box-footer">Kalkulatornorge.no er ikke tilknyttet Skatteetaten, NAV eller andre offentlige etater, og resultatene er estimater. Fant du en feil? <a href="kontakt.html">Gi beskjed</a> · <a href="om-oss.html">Slik lages kalkulatorene</a></p>
             </section>
@@ -419,26 +406,24 @@
         </div>
     </footer>
     
+    <script src="/js/kalk-core.js?v=20261223"></script>
+    <script src="js/share.js?v=20261223c" defer></script>
+    <script src="/js/del.js?v=20261223" defer></script>
     <script>
-        // Constants
-        const CONSUMPTION_TAX = 0.0713; // 7,13 øre/kWh (Skatteetaten, alminnelig sats 2026)
-        const ENOVA_TAX = 0.01; // 1 øre/kWh
-        const SUPPORT_THRESHOLD = 77; // øre/kWh eks. mva (Regjeringen, fra 1. januar 2026)
-        const SUPPORT_RATE = 0.90; // 90% over terskel
-        const NORGESPRIS = 50; // øre/kWh inkl. mva (= 40 øre eks. mva)
-
+        // Satsene og regnestykket ligger i js/kalk-core.js (KalkCore.strom), med kontroll mot fasiten.
         function formatNumber(num) {
             return Math.round(num).toLocaleString('nb-NO');
         }
-        
-        function toggleNorgespris() {
-            const useNorgespris = document.getElementById('useNorgespris').checked;
-            document.getElementById('spotPrice').disabled = useNorgespris;
-            if (useNorgespris) {
-                document.getElementById('spotPrice').value = '40'; // 50 øre inkl mva = 40 øre eks mva
-            }
+        function kr(num) {
+            return formatNumber(num) + '\u00a0kr';
         }
-
+        function ore(num) {
+            return num.toLocaleString('nb-NO', { maximumFractionDigits: 2 }) + '\u00a0øre';
+        }
+        function updateYearLabels() {
+            const s = KalkCore.STROM[document.getElementById('year').value];
+            document.getElementById('norgesprisLabel').textContent = 'Jeg har Norgespris (' + ore(s.norgespris) + ' per kWh uten mva i ' + document.getElementById('year').value + ')';
+        }
         function calculate() {
             const consumption = parseFloat(document.getElementById('consumption').value) || 0;
             const spotPrice = parseFloat(document.getElementById('spotPrice').value) || 0;
@@ -446,60 +431,46 @@
             const gridFixed = parseFloat(document.getElementById('gridFixed').value) || 0;
             const region = document.getElementById('region').value;
             const useNorgespris = document.getElementById('useNorgespris').checked;
+            const year = Number(document.getElementById('year').value);
             
             if (consumption <= 0) {
                 alert('Vennligst oppgi forbruk i kWh');
                 return;
             }
+            const r = KalkCore.strom({ kwh: consumption, spot: spotPrice, nettVar: gridVariable, nettFast: gridFixed,
+                mva: region !== 'north' && region !== 'innsats', elavgiftFritak: region === 'innsats', norgespris: useNorgespris, year: year });
+            const s = r.sats;
             
-            // Calculate MVA rate based on region
-            const mvaRate = region === 'north' ? 0 : 0.25;
-            document.getElementById('mvaLabel').textContent = region === 'north' ? '0% (fritak)' : '25%';
+            document.getElementById('resultTotal').textContent = kr(r.total);
+            document.getElementById('kStTotal').textContent = kr(r.total);
+            document.getElementById('resultPerKwh').textContent = ore(Math.round(r.perKwh));
+            document.getElementById('resultYearly').textContent = kr(r.total * 12);
+            document.getElementById('resultPower').textContent = kr(r.kraft);
+            document.getElementById('kStKraftSub').textContent = useNorgespris
+                ? 'Norgespris ' + ore(s.norgespris) + ' per kWh' + (r.overTak > 0 ? ', spotpris for ' + formatNumber(r.overTak) + ' kWh over 5 000' : '')
+                : 'Spotpris ' + ore(spotPrice) + ' per kWh';
+            document.getElementById('resultGridVar').textContent = kr(r.nettVar);
+            document.getElementById('resultGridFixed').textContent = kr(r.nettFast);
+            document.getElementById('resultTax').textContent = kr(r.elavgift);
+            document.getElementById('kStElSub').textContent = region === 'innsats' ? 'Fritak for husholdninger i innsatssonen' : ore(s.elavgift) + ' per kWh i ' + year;
+            document.getElementById('resultEnova').textContent = kr(r.enova);
+            document.getElementById('resultMva').textContent = kr(r.mva);
+            document.getElementById('mvaLabel').textContent = region === 'north' || region === 'innsats' ? 'Fritak i Nord-Norge' : '25 %';
+            document.getElementById('rowSupport').hidden = r.stotte <= 0;
+            document.getElementById('resultSupport').textContent = '−' + kr(r.stotte);
+            document.getElementById('kStStotteSub').textContent = '90 % av spotprisen over ' + ore(s.terskel) + ', for opptil 5 000 kWh';
+            const vat = r.mva;
+            [['kbStKraft', r.kraft], ['kbStNett', r.nettVar + r.nettFast], ['kbStAvg', r.elavgift + r.enova], ['kbStMva', vat]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                el.hidden = v <= 0;
+                el.style.width = (v / (r.sum + r.mva) * 100) + '%';
+            });
+            document.getElementById('kStNote').textContent = useNorgespris
+                ? 'Med Norgespris får du ikke strømstønad. Nettleie og avgifter kommer i tillegg til Norgesprisen.'
+                : 'Strømstønaden regnes egentlig time for time. Her er den regnet av snittprisen du oppga, så den faktiske støtten kan bli litt annerledes.';
             
-            // Price type label
-            document.getElementById('priceTypeLabel').textContent = useNorgespris ? 'Norgespris' : 'spotpris';
-            
-            // Calculate costs in kroner
-            const powerCost = consumption * (spotPrice / 100); // øre to kr
-            const gridVarCost = consumption * (gridVariable / 100);
-            const taxCost = consumption * CONSUMPTION_TAX;
-            const enovaCost = consumption * ENOVA_TAX;
-            
-            const subtotal = powerCost + gridVarCost + gridFixed + taxCost + enovaCost;
-            const mvaCost = subtotal * mvaRate;
-            const totalBeforeSupport = subtotal + mvaCost;
-            
-            // Calculate strømstøtte (only if not using Norgespris and spotprice > threshold)
-            let supportAmount = 0;
-            const rowSupport = document.getElementById('rowSupport');
-            
-            if (!useNorgespris && spotPrice > SUPPORT_THRESHOLD) {
-                const overThreshold = spotPrice - SUPPORT_THRESHOLD;
-                supportAmount = consumption * (overThreshold / 100) * SUPPORT_RATE * (1 + mvaRate);
-                rowSupport.style.display = '';
-            } else {
-                rowSupport.style.display = 'none';
-            }
-            
-            const total = totalBeforeSupport - supportAmount;
-            const perKwh = consumption > 0 ? (total / consumption) * 100 : 0;
-            const yearly = total * 12;
-            
-            // Update results
-            document.getElementById('resultPower').textContent = formatNumber(powerCost) + ' kr';
-            document.getElementById('resultGridVar').textContent = formatNumber(gridVarCost) + ' kr';
-            document.getElementById('resultGridFixed').textContent = formatNumber(gridFixed) + ' kr';
-            document.getElementById('resultTax').textContent = formatNumber(taxCost) + ' kr';
-            document.getElementById('resultEnova').textContent = formatNumber(enovaCost) + ' kr';
-            document.getElementById('resultSubtotal').textContent = formatNumber(subtotal) + ' kr';
-            document.getElementById('resultMva').textContent = formatNumber(mvaCost) + ' kr';
-            document.getElementById('resultSupport').textContent = '−' + formatNumber(supportAmount) + ' kr';
-            document.getElementById('resultTotal').textContent = formatNumber(total) + ' kr';
-            document.getElementById('resultPerKwh').textContent = perKwh.toFixed(0) + ' øre/kWh totalt';
-            document.getElementById('resultYearly').textContent = formatNumber(yearly) + ' kr';
-            
-            // Show results
             document.getElementById('results').style.display = 'block';
+            document.getElementById('action-buttons-section').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
@@ -533,7 +504,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Strømkostnad Kalkulator 2026",
+  "name": "Strømkostnad Kalkulator 2027",
   "description": "Beregn strømregningen basert på forbruk, spotpris og nettleie. Inkluderer Norgespris-alternativet.",
   "url": "https://kalkulatornorge.no/stromkostnad.html",
   "applicationCategory": "FinanceApplication",

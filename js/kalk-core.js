@@ -269,6 +269,53 @@
                  skattBeregnet: !(o.skattProsent > 0) };
     }
 
+
+    // Strømregning for én måned. Elavgift: avgiftsvedtaket for elektrisk kraft § 2 (2026: 7,13 øre; 2027: 7,32 øre,
+    // Innst. 3 S (2026–2027)). Strømstønad: 90 % over terskelen, for de første 5 000 kWh per måned (forskrift om strømstønad § 5;
+    // 2027: FOR-2026-12-15-2909, 79 øre). Norgespris: 40 øre (2026) og 45 øre (2027) uten mva, opp til 5 000 kWh per måned.
+    // Enova-påslaget er 1 øre per kWh for husholdninger.
+    var STROM = {
+        2026: { elavgift: 7.13, enova: 1, terskel: 77, grad: 0.9, norgespris: 40, tak: 5000 },
+        2027: { elavgift: 7.32, enova: 1, terskel: 79, grad: 0.9, norgespris: 45, tak: 5000 }
+    };
+    function strom(o) {
+        var s = STROM[o.year];
+        var underTak = Math.min(o.kwh, s.tak), overTak = Math.max(0, o.kwh - s.tak);
+        var kraft = o.norgespris ? (underTak * s.norgespris + overTak * o.spot) / 100 : o.kwh * o.spot / 100;
+        var nettVar = o.kwh * o.nettVar / 100;
+        // Husholdninger i innsatssonen (Finnmark og Nord-Troms) har fritak for elavgift (Skatteetaten: avgift på elektrisk kraft)
+        var elavgift = o.elavgiftFritak ? 0 : o.kwh * s.elavgift / 100;
+        var enova = o.kwh * s.enova / 100;
+        var sum = kraft + nettVar + o.nettFast + elavgift + enova;
+        var mvaSats = o.mva ? 0.25 : 0;
+        var mva = sum * mvaSats;
+        var stotte = !o.norgespris && o.spot > s.terskel ? underTak * (o.spot - s.terskel) / 100 * s.grad * (1 + mvaSats) : 0;
+        var total = sum + mva - stotte;
+        return { year: o.year, kwh: o.kwh, kraft: kraft, nettVar: nettVar, nettFast: o.nettFast, elavgift: elavgift, enova: enova,
+                 sum: sum, mva: mva, stotte: stotte, total: total, perKwh: o.kwh > 0 ? total / o.kwh * 100 : 0, sats: s,
+                 overTak: overTak };
+    }
+
+
+    // Bilkostnad per år. Trafikkforsikringsavgift per døgn (avgiftsvedtaket om trafikkforsikringer § 2):
+    // forsikringer med hovedforfall 1.3.2026–28.2.2027: elbil 9,16, personbil 6,52, diesel uten partikkelfilter 8,10;
+    // fra 1.3.2027: 9,41 / 6,70 / 8,32 (Innst. 3 S (2026–2027); Regjeringen: Avgiftssatser 2027). Regnet med 365 dager.
+    // Alle andre tall (forbruk, priser, forsikring, verditap) er brukerens egne anslag.
+    var TRAFIKKFORSIKRING = {
+        '2026': { elbil: 9.16, personbil: 6.52, dieselUtenFilter: 8.10 },
+        '2027': { elbil: 9.41, personbil: 6.70, dieselUtenFilter: 8.32 }
+    };
+    function bilkostnad(o) {
+        var klasse = o.biltype === 'elbil' ? 'elbil' : o.biltype === 'diesel-uten-filter' ? 'dieselUtenFilter' : 'personbil';
+        var perDogn = TRAFIKKFORSIKRING[o.periode] && TRAFIKKFORSIKRING[o.periode][klasse];
+        var avgift = perDogn * 365;
+        var energi = o.km / 10 * o.forbruk * o.pris;
+        var verditap = o.kjopspris * o.verditapProsent / 100;
+        var total = verditap + energi + o.forsikring + avgift + o.service + o.andre;
+        return { klasse: klasse, perDogn: perDogn, avgift: avgift, energi: energi, verditap: verditap, forsikring: o.forsikring,
+                 service: o.service, andre: o.andre, total: total, perMaaned: total / 12, perKm: o.km > 0 ? total / o.km : 0 };
+    }
+
     // ---------------------------------------------------------------------------------------
     // KONTROLL: ingen tall vises hvis regnestykket ikke stemmer.
     // 1) Før første beregning regnes hele fasiten (tests/cases.json) på nytt her i nettleseren.
@@ -325,12 +372,24 @@
         {"f":"arbeidsgiveravgift","a":[500000,"1a",3],"e":{"aga":159000,"agaPerAnsatt":53000,"total":1659000}},
         {"f":"arbeidsgiveravgift","a":[30000000,"1a",1],"e":{"aga":3380000}},
         {"f":"arbeidsgiveravgift","a":[700000,"3",2],"e":{"aga":89600,"agaPerAnsatt":44800}},
-        {"f":"arbeidsgiveravgift","a":[450000,"5",1],"e":{"aga":0,"total":450000}}
+        {"f":"arbeidsgiveravgift","a":[450000,"5",1],"e":{"aga":0,"total":450000}},
+        {"f":"strom","a":[{"kwh":1000,"spot":150,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2026}],"e":{"elavgift":71,"mva":545,"stotte":821,"total":1905}},
+        {"f":"strom","a":[{"kwh":1000,"spot":70,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2026}],"e":{"total":1727}},
+        {"f":"strom","a":[{"kwh":1000,"spot":150,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2027}],"e":{"elavgift":73,"stotte":799,"total":1930}},
+        {"f":"strom","a":[{"kwh":1000,"spot":70,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2027}],"e":{"total":1729}},
+        {"f":"strom","a":[{"kwh":1500,"spot":150,"nettVar":30,"nettFast":300,"mva":false,"elavgiftFritak":false,"norgespris":true,"year":2027}],"e":{"total":1550,"mva":0}},
+        {"f":"strom","a":[{"kwh":1000,"spot":70,"nettVar":30,"nettFast":300,"mva":false,"elavgiftFritak":true,"norgespris":false,"year":2027}],"e":{"elavgift":0,"total":1310}},
+        {"f":"strom","a":[{"kwh":6000,"spot":150,"nettVar":30,"nettFast":300,"mva":true,"elavgiftFritak":false,"norgespris":false,"year":2027}],"e":{"stotte":3994,"total":10505}},
+        {"f":"bilkostnad","a":[{"biltype":"elbil","periode":"2026","kjopspris":500000,"verditapProsent":12,"km":15000,"forbruk":2,"pris":2,"forsikring":10000,"service":4000,"andre":5000}],"e":{"verditap":60000,"energi":6000,"avgift":3343,"total":88343}},
+        {"f":"bilkostnad","a":[{"biltype":"elbil","periode":"2027","kjopspris":500000,"verditapProsent":12,"km":15000,"forbruk":2,"pris":2,"forsikring":10000,"service":4000,"andre":5000}],"e":{"avgift":3435,"total":88435}},
+        {"f":"bilkostnad","a":[{"biltype":"bensin","periode":"2026","kjopspris":400000,"verditapProsent":12,"km":15000,"forbruk":0.7,"pris":20,"forsikring":10000,"service":6000,"andre":5000}],"e":{"energi":21000,"avgift":2380,"total":92380}},
+        {"f":"bilkostnad","a":[{"biltype":"diesel-uten-filter","periode":"2027","kjopspris":300000,"verditapProsent":10,"km":20000,"forbruk":0.6,"pris":21,"forsikring":9000,"service":7000,"andre":4000}],"e":{"avgift":3037,"total":78237}},
+        {"f":"bilkostnad","a":[{"biltype":"hybrid","periode":"2026","kjopspris":350000,"verditapProsent":8,"km":12000,"forbruk":0.5,"pris":20,"forsikring":8000,"service":5000,"andre":3000}],"e":{"avgift":2380,"total":58380}}
     ];
     // FASIT-SLUTT
 
     var raw = { skatt: skatt, bruttoFraNetto: bruttoFraNetto, feriepenger: feriepenger, sykepenger: sykepenger, overtid: overtid,
-        arbeidsgiveravgift: arbeidsgiveravgift, reisefradrag: reisefradrag, mva: mva, frilanser: frilanser };
+        arbeidsgiveravgift: arbeidsgiveravgift, reisefradrag: reisefradrag, mva: mva, frilanser: frilanser, strom: strom, bilkostnad: bilkostnad };
     var state = { checked: false, ok: true, reason: '' };
 
     var PAUSE_TEXT = {
@@ -456,6 +515,23 @@
             if (r.timer > 0 && !near(r.timeprisEks * r.timer, r.omsetning, 0.05)) return 'frilanser: timepris × timer ≠ omsetning';
             return null;
         },
+        strom: function (r) {
+            if (!r.sats) return 'strøm: ukjent år';
+            var bad = allNums(r, ['kraft', 'nettVar', 'nettFast', 'elavgift', 'enova', 'sum', 'mva', 'stotte']);
+            if (bad) return 'strøm: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.sum, r.kraft + r.nettVar + r.nettFast + r.elavgift + r.enova)) return 'strøm: delene summerer ikke';
+            if (!near(r.total, r.sum + r.mva - r.stotte)) return 'strøm: total ≠ sum + mva − støtte';
+            if (r.stotte > r.kraft * 1.25 + 0.01) return 'strøm: støtten er større enn kraftprisen';
+            return null;
+        },
+        bilkostnad: function (r) {
+            if (!(r.perDogn > 0)) return 'bilkostnad: ukjent periode for trafikkforsikringsavgiften';
+            var bad = allNums(r, ['avgift', 'energi', 'verditap', 'forsikring', 'service', 'andre', 'total']);
+            if (bad) return 'bilkostnad: ' + bad + ' er ikke et gyldig beløp';
+            if (!near(r.total, r.verditap + r.energi + r.forsikring + r.avgift + r.service + r.andre)) return 'bilkostnad: delene summerer ikke';
+            if (!near(r.avgift, r.perDogn * 365)) return 'bilkostnad: trafikkforsikringsavgiften stemmer ikke';
+            return null;
+        },
         bruttoFraNetto: function (b, a) {
             if (!isNum(b)) return 'brutto fra netto: ikke et gyldig beløp';
             if (raw.skatt(b, 0, a[1]).netto < a[0] - 1 || raw.skatt(b - 1, 0, a[1]).netto >= a[0]) return 'brutto fra netto: bruttolønna gir ikke ønsket nettolønn';
@@ -506,6 +582,10 @@
         reisefradrag: guarded('reisefradrag'),
         mva: guarded('mva'),
         frilanser: guarded('frilanser'),
+        strom: guarded('strom'),
+        bilkostnad: guarded('bilkostnad'),
+        TRAFIKKFORSIKRING: TRAFIKKFORSIKRING,
+        STROM: STROM,
         AGA_SATSER: AGA_SATSER,
         REISE: REISE,
         kontroll: state
