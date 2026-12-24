@@ -361,9 +361,10 @@
         var foerSamvaer = Math.min(andelsbelop, maks56, evne, maks25);
         var grense = foerSamvaer === andelsbelop ? 'andel' : foerSamvaer === evne ? 'evne' : foerSamvaer === maks25 ? '25' : '56';
         var samvaer = B.samvaer[o.alder][o.samvaer];
-        var bidrag = Math.max(0, foerSamvaer - samvaer);
+        var eksakt = Math.max(0, foerSamvaer - samvaer);
+        var bidrag = Math.round(eksakt / 10) * 10; // Navs bidragskalkulator runder bidraget til nærmeste 10 kr
         return { foer: foer, barnetrygd: B.barnetrygd, u: u, andel: andel, andelsbelop: andelsbelop, maks56: maks56, maks25: maks25,
-                 evne: evne, skatt: skatt + trinn + trygd, foerSamvaer: foerSamvaer, grense: grense, samvaer: samvaer, bidrag: bidrag, aar: bidrag * 12 };
+                 evne: evne, skatt: skatt + trinn + trygd, foerSamvaer: foerSamvaer, grense: grense, samvaer: samvaer, eksakt: eksakt, bidrag: bidrag, aar: bidrag * 12 };
     }
 
     // ---------------------------------------------------------------------------------------
@@ -435,13 +436,14 @@
         {"f":"bilkostnad","a":[{"biltype":"bensin","periode":"2026","kjopspris":400000,"verditapProsent":12,"km":15000,"forbruk":0.7,"pris":20,"forsikring":10000,"service":6000,"andre":5000}],"e":{"energi":21000,"avgift":2380,"total":92380}},
         {"f":"bilkostnad","a":[{"biltype":"diesel-uten-filter","periode":"2027","kjopspris":300000,"verditapProsent":10,"km":20000,"forbruk":0.6,"pris":21,"forsikring":9000,"service":7000,"andre":4000}],"e":{"avgift":3037,"total":78237}},
         {"f":"bilkostnad","a":[{"biltype":"hybrid","periode":"2026","kjopspris":350000,"verditapProsent":8,"km":12000,"forbruk":0.5,"pris":20,"forsikring":8000,"service":5000,"andre":3000}],"e":{"avgift":2380,"total":58380}},
-        {"f":"barnebidrag","a":[{"alder":"6-10","bpInntekt":600000,"bmInntekt":400000,"samvaer":2,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":9322,"andelsbelop":5593,"samvaer":1690,"bidrag":3903}},
+        {"f":"barnebidrag","a":[{"alder":"6-10","bpInntekt":600000,"bmInntekt":400000,"samvaer":2,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":9322,"andelsbelop":5593,"samvaer":1690,"bidrag":3900}},
         {"f":"barnebidrag","a":[{"alder":"0-5","bpInntekt":300000,"bmInntekt":0,"samvaer":0,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":7669,"bidrag":0}},
-        {"f":"barnebidrag","a":[{"alder":"11-14","bpInntekt":700000,"bmInntekt":300000,"samvaer":1,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":10588,"bidrag":6785}},
+        {"f":"barnebidrag","a":[{"alder":"11-14","bpInntekt":700000,"bmInntekt":300000,"samvaer":1,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":10588,"bidrag":6780}},
         {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":500000,"bmInntekt":500000,"samvaer":4,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":11563,"bidrag":0}},
-        {"f":"barnebidrag","a":[{"alder":"0-5","bpInntekt":500000,"bmInntekt":200000,"samvaer":1,"bpSamboer":true,"egneBarn":1,"utvidet":true}],"e":{"u":7669,"andelsbelop":5247,"bidrag":4861}},
-        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":400000,"bmInntekt":100000,"samvaer":0,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":11563,"andelsbelop":9250,"foerSamvaer":1808,"bidrag":1808}},
-        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":420000,"bmInntekt":0,"samvaer":3,"bpSamboer":true,"egneBarn":0,"utvidet":false}],"e":{"foerSamvaer":8750,"samvaer":4684,"bidrag":4066}}
+        {"f":"barnebidrag","a":[{"alder":"0-5","bpInntekt":500000,"bmInntekt":200000,"samvaer":1,"bpSamboer":true,"egneBarn":1,"utvidet":true}],"e":{"u":7669,"andelsbelop":5247,"bidrag":4860}},
+        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":400000,"bmInntekt":100000,"samvaer":0,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":11563,"andelsbelop":9250,"foerSamvaer":1808,"bidrag":1810}},
+        {"f":"barnebidrag","a":[{"alder":"15-18","bpInntekt":420000,"bmInntekt":0,"samvaer":3,"bpSamboer":true,"egneBarn":0,"utvidet":false}],"e":{"foerSamvaer":8750,"samvaer":4684,"bidrag":4070}},
+        {"f":"barnebidrag","a":[{"alder":"6-10","bpInntekt":600000,"bmInntekt":100000,"samvaer":0,"bpSamboer":false,"egneBarn":0,"utvidet":false}],"e":{"u":9322,"foerSamvaer":7768,"bidrag":7770}}
     ];
     // FASIT-SLUTT
 
@@ -586,7 +588,8 @@
             if (bad) return 'barnebidrag: ' + bad + ' er ikke et gyldig beløp';
             if (!(r.andel >= 0 && r.andel <= 1)) return 'barnebidrag: andelen er utenfor 0–100 %';
             if (r.foerSamvaer > r.maks56 + 0.01 || r.foerSamvaer > r.maks25 + 0.01 || r.foerSamvaer > r.evne + 0.01) return 'barnebidrag: bidraget er over en av grensene';
-            if (!near(r.bidrag, Math.max(0, r.foerSamvaer - r.samvaer))) return 'barnebidrag: samværsfradraget er ikke trukket riktig';
+            if (!near(r.eksakt, Math.max(0, r.foerSamvaer - r.samvaer))) return 'barnebidrag: samværsfradraget er ikke trukket riktig';
+            if (Math.abs(r.bidrag - r.eksakt) > 5 || r.bidrag % 10 !== 0) return 'barnebidrag: avrundingen til nærmeste 10 kr stemmer ikke';
             return null;
         },
         bilkostnad: function (r) {

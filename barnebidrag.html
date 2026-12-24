@@ -171,12 +171,12 @@
                     <span class="form-hint">Personinntekt, altså lønn, næringsinntekt og trygd før skatt</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="payerHousehold">Bor sammen med</label>
+                    <label class="form-label" for="payerHousehold">Boforhold</label>
                     <select class="form-select" id="payerHousehold">
                         <option value="enslig">Bor alene</option>
-                        <option value="samboer">Ektefelle eller samboer</option>
+                        <option value="samboer">Deler bolig med andre voksne</option>
                     </select>
-                    <span class="form-hint">Påvirker hvor mye NAV setter av til egne utgifter</span>
+                    <span class="form-hint">For eksempel ektefelle, samboer eller voksne barn. Påvirker hvor mye NAV setter av til egne utgifter.</span>
                 </div>
             </div>
             <div class="form-row">
@@ -439,7 +439,7 @@
             document.getElementById('kBbSamvaer').textContent = samvaer === 0 ? 'Ikke samvær etter klassene' : 'Samværsklasse ' + samvaer;
             document.getElementById('kBbNote').textContent = r.grense === 'evne' && r.foerSamvaer <= 0
                 ? 'Etter NAVs satser har den som betaler ikke bidragsevne. Da blir det ikke fastsatt bidrag, men den barnet bor hos kan søke bidragsforskudd fra NAV.'
-                : 'Et anslag etter NAVs satser fra ' + KalkCore.BARNEBIDRAG.gjelderFra + '. NAV kan komme til et annet beløp, blant annet ved barnetilsyn, delt bosted eller inntekt som ikke er lønn.';
+                : 'Etter NAVs satser fra ' + KalkCore.BARNEBIDRAG.gjelderFra + ', rundet til nærmeste 10 kr som i NAVs bidragskalkulator. NAV kan komme til et annet beløp, blant annet ved barnetilsyn, delt bosted eller inntekt som ikke er lønn.';
             document.getElementById('results').style.display = 'block';
             document.getElementById('action-buttons-section').style.display = 'block';
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -902,9 +902,9 @@
         "resultNetCost": 9322,
         "resultShare": 5593,
         "resultCustody": -1690,
-        "resultMonthly": 3903
+        "resultMonthly": 3900
       },
-      "kilde": "NAV-sjablong fra 1. juli 2026 (Lovdata, vedlegg 1 til barnelova): forbruk 7 523 + bo 3 811; barnetrygd 2 012 (NAV, fra 1. feb 2026); samværsfradrag klasse 2, 6-10 år: 1 690. Kryssjekk: 9 322 kr er også oppgitt av fokusnorge.com."
+      "kilde": "NAV-sjablong fra 1. juli 2026 (Lovdata, vedlegg 1 til barnelova): forbruk 7 523 + bo 3 811; barnetrygd 2 012 (NAV, fra 1. feb 2026); samværsfradrag klasse 2, 6-10 år: 1 690. Kryssjekk: 9 322 kr er også oppgitt av fokusnorge.com. Rundet til nærmeste 10 kr: 3900. Kontrollert mot Navs bidragskalkulator 24.12.2026: alle linjer like (trygdeavgift 45 600, skattefradrag 103 049, bidragsevne 12 875, underholdskostnad 9 322, 60 % = 5 593, samvær 1 690, 3 903 → 3 900)."
     },
     {
       "page": "barnebidrag.html",
@@ -932,9 +932,9 @@
       },
       "expect": {
         "resultNetCost": 10588,
-        "resultMonthly": 6785
+        "resultMonthly": 6780
       },
-      "kilde": "Forbruk 8 789 + bo 3 811 − barnetrygd 2 012 = 10 588; 70 % = 7 412; samværsfradrag klasse 1, 11-14 år: 627."
+      "kilde": "Forbruk 8 789 + bo 3 811 − barnetrygd 2 012 = 10 588; 70 % = 7 412; samværsfradrag klasse 1, 11-14 år: 627. Rundet til nærmeste 10 kr: 6780."
     },
     {
       "page": "barnebidrag.html",
@@ -966,9 +966,9 @@
       "expect": {
         "resultNetCost": 7669,
         "resultShare": 5247,
-        "resultMonthly": 4861
+        "resultMonthly": 4860
       },
-      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Mottakers inntekt 200 000 + 30 864 = 230 864; andel 500 000 / 730 864; 7 669 × andel = 5 246,53. Evne: netto 384 951,40 / 12 = 32 079,28 − 10 442 − 7 833 − 4 652 = 9 152,28. 5 246,53 − 386 = 4 860,53."
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Mottakers inntekt 200 000 + 30 864 = 230 864; andel 500 000 / 730 864; 7 669 × andel = 5 246,53. Evne: netto 384 951,40 / 12 = 32 079,28 − 10 442 − 7 833 − 4 652 = 9 152,28. 5 246,53 − 386 = 4 860,53. Rundet til nærmeste 10 kr: 4860."
     },
     {
       "page": "barnebidrag.html",
@@ -983,9 +983,9 @@
         "resultNetCost": 11563,
         "resultShare": 9250,
         "resultLimited": 1808,
-        "resultMonthly": 1808
+        "resultMonthly": 1810
       },
-      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Andel 80 % × 11 563 = 9 250,40. Evne: skatt 22 % × 210 060 = 46 213,20; trinnskatt 1 567,40 + 81 700 × 4 % = 4 835,40; trygdeavgift 30 400; netto 318 551,40 / 12 = 26 545,95 − 24 738 = 1 807,95."
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Andel 80 % × 11 563 = 9 250,40. Evne: skatt 22 % × 210 060 = 46 213,20; trinnskatt 1 567,40 + 81 700 × 4 % = 4 835,40; trygdeavgift 30 400; netto 318 551,40 / 12 = 26 545,95 − 24 738 = 1 807,95. Rundet til nærmeste 10 kr: 1810."
     },
     {
       "page": "barnebidrag.html",
@@ -1000,9 +1000,25 @@
       "expect": {
         "resultLimited": 8750,
         "resultCustody": -4684,
-        "resultMonthly": 4066
+        "resultMonthly": 4070
       },
-      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Andel 100 % = 11 563; 5/6 = 9 635,83; 25 % av 420 000 / 12 = 8 750; evne: netto 331 831,40 / 12 = 27 652,62 − 18 275 = 9 377,62. Laveste er 8 750; minus samværsfradrag klasse 3 (4 684) = 4 066."
+      "kilde": "Forskrift om fastsetjing og endring av fostringstilskot §§ 2, 6, 7, 9; sjablonger fra 1. juli 2026 i Nav-rundskriv V1-55-02. Bidragsevne: inntekt − 22 % av (inntekt − minstefradrag 40 % maks 75 400 − personfradrag 114 540) − trinnskatt 2026 − trygdeavgift 7,6 %, delt på 12, minus eget underhold og boutgifter (enslig 12 330 + 12 408, samboer 10 442 + 7 833) og 4 652 per eget barn. Andel 100 % = 11 563; 5/6 = 9 635,83; 25 % av 420 000 / 12 = 8 750; evne: netto 331 831,40 / 12 = 27 652,62 − 18 275 = 9 377,62. Laveste er 8 750; minus samværsfradrag klasse 3 (4 684) = 4 066. Rundet til nærmeste 10 kr: 4070."
+    },
+    {
+      "page": "barnebidrag.html",
+      "name": "Barnebidrag 6-10 år, 600k/100k: begrenset til 5/6 (Navs kalkulator)",
+      "set": {
+        "childAge": "6-10",
+        "payerIncome": 600000,
+        "receiverIncome": 100000,
+        "custody": "0"
+      },
+      "expect": {
+        "resultNetCost": 9322,
+        "resultLimited": 7768,
+        "resultMonthly": 7770
+      },
+      "kilde": "Forskriften § 2 (maks 5/6 av underholdskostnaden). Andel 600 000 / 700 000 av 9 322 = 7 990,29 > 5/6 × 9 322 = 7 768,33; bidragsevne 12 875 og 25 % (12 500) er høyere. Rundet: 7 770. Kontrollert mot Navs bidragskalkulator 24.12.2026: 7 768 → 7 770."
     },
     {
       "page": "tilhengervekt.html",
