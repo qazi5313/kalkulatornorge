@@ -167,7 +167,7 @@ Object.assign(CHECKS, {
   'barnebidrag.html': (r, p) => {
     const v = r.v; const e = [];
     const limit = v.resultLimited !== undefined ? v.resultLimited : v.resultShare;
-    if (!near(v.resultMonthly, Math.max(0, limit + v.resultCustody), 1)) e.push('bidrag ≠ (andel eller grense) − samværsfradrag');
+    if (!near(v.resultMonthly, Math.max(0, limit + v.resultCustody), 6) || v.resultMonthly % 10 !== 0) e.push('bidrag ≠ (andel eller grense) − samværsfradrag, rundet til 10 kr');
     if (limit > p.payerIncome * 0.25 / 12 + 1) e.push('bidraget er over 25 % av inntekten');
     if (limit > v.resultNetCost * 5 / 6 + 1) e.push('bidraget er over 5/6 av underholdskostnaden');
     if (!near(v.resultYearly, v.resultMonthly * 12, 12)) e.push('per år ≠ per måned × 12');
